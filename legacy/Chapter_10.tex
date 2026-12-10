@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,bm,mathrsfs,mathtools,booktabs,tabularx,array,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\definecolor{navy}{HTML}{183B56}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Quantum Gravity Dynamics - Chapter 10 - Quantum Master Metric and Generalized Gravitational Field Equations},pdfsubject={Consolidated edition v1.3 - QN008 and cross-chapter integration}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small QGD \textbar\ Chapter 10}\rhead{\small Quantum dynamics v1.3}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.8em}}\makeatother
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{3}\renewcommand{\thesection}{10.\arabic{section}}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\eps}{\epsilon}\newcommand{\GN}{G_N}\newcommand{\lp}{\ell_{\mathrm P}}\newcommand{\Ec}{\mathscr E_0}\newcommand{\Hq}{\mathcal H}\newcommand{\sg}{\sqrt{-g}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\begin{document}
+\begin{center}
+{\Large\color{navy}\bfseries Quantum Gravity Dynamics}\\[8pt]
+{\huge\bfseries Chapter 10}\\[5pt]
+{\LARGE The Quantum Master Metric and\\[2pt] Generalized Gravitational Field Equations}\\[8pt]
+{\large The all-order natural-invariant hierarchy}\\[7pt]
+{\small Consolidated edition v1.3 \quad | \quad 1 December 2026}
+\end{center}
+\hrule\vspace{6pt}
+\textbf{Abstract.} The natural invariants of QGD originate as a selected macroscopic gravitational structure motivated by relativistic quantum matter, not as independently postulated microscopic gravitons. We consolidate the action-defined gravitational theory of Chapters 1--8, the clock and action correspondence of Chapter 9, and the subsequent R002 and QN006 investigations. The operative master metric is a signed quadratic construction in quantum-corrected natural invariants. Its formal expansion yields a classical metric and a hierarchy of quantum responses. We derive the general natural-invariant field equations and their all-order perturbative recursion, exhibit a regular signed-frame lift at every order, and establish the conditions for Einsteinian equivalence. The original derivative metric slot is retained in the record as an optional, unmatched extension; neither it nor a microscopic derivation of the gravitational variables is required by the calculated quantum action. We collect the QN004 massive Dirac/Hartree form factors, their retarded continuum cuts and all derivative coefficients. New deductions give a quantitative spectral remainder bound, the spatial decay of the massive tensor kernel and its radial derivative, a closed all-order feedback series for the conformal-anomaly FLRW constraint, and the natural-invariant correspondence for quantum clock correlations. Schwarzschild, leading spin, cosmology and gravitational waves supply distinct verification targets. We distinguish explicit quantum matter effects, derivative order, loop order, nonlinear feedback and stochastic fluctuations. The resulting theory is a controlled quantum-effective extension of the classical QGD equations; no all-loop calculation, metric quantization or experimentally distinct prediction beyond the matched metric theory is asserted.
+
+\textbf{v1.1 extension (QN007).} Sections~\ref{sec:ctp007}--\ref{sec:strong007} give the normalized causal state-dependent effective action, an exact finite Gaussian fermion determinant, joint Hartree response/noise elimination, finite-population scalar pair cuts, a spectral-work identity verified against nonlinear free-Dirac evolution on prescribed FLRW pulses, and exact horizon-regular spherical mass/flux equations. They distinguish an evaluable matter functional from a completed self-consistent quantum spacetime. The v1.1 results are retained; Section~10.3 explicitly displays the QGD--120 action.
+
+\textbf{v1.2 extension (QN008).} The explicit QGD--120 Einstein--Hilbert, boundary and F1 action is consolidated with the generalized field equations in Section~10.3. Sections~\ref{sec:medium008}--\ref{sec:target008} calculate the finite-density, nonzero-momentum Dirac shear influence kernel including its contact and noncommuting infrared limits, the first scalar-contact exchange contribution in a defined normal-ordering scheme, and the conformal anomaly action in natural-invariant variables. These extend the physically justified matter functional, without a new metric operator or a claim of general interacting strong-field completion.
+
+\textbf{Reading key.} [E] established external physics; [D] deduction from the specified equations; [C] conditional on approximation, state, regulator or matching; [O] outstanding. This chapter is a synthesis and extension; earlier chapters are now updated in the consolidated edition, with prior derivations and labels retained. All-order statements refer to a formal regular perturbation series unless convergence is independently proved. No literature-priority claim is made for the deductions.
+\clearpage\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\clearpage
+
+
+\section*{Consolidated reading guide (1 December 2026)}
+\addcontentsline{toc}{section}{Consolidated reading guide (1 December 2026)}
+\noindent\textbf{Reading convention for the December 2026 consolidated edition.} The natural invariants are selected macroscopic gravitational covectors, motivated by the four-mode Dirac solution and its physical matter observables (energy, momentum, pressure, stress). Their promotion is a choice of effective geometric variables, not the assertion that they must emerge as new microscopic particles. They are not generally identical to the dimensionless spinor ratios, nor are signed gravitational sectors spinor-component labels. Chapter~10 now organizes their response in formal quantum orders. The operative regular fixed-reference metric is $g=T^{\mathsf T}(\eta+\sum_s s_s\sigma^{(s)}\otimes\sigma^{(s)})T$, $s_s=-\varepsilon_s$. The historical $-\lambda\mathcal Q_{ab}$ extension remains documented but is not independently active in the supported theory. Higher-derivative and nonlocal quantum terms belong to the renormalized action and affect the solutions of the natural-invariant equations, even at $\lambda\mathcal Q=0$. Thus ``classical specialization'' in retained historical passages describes the classical dynamics or the historical algebraic restriction, not a prohibition on quantum corrections in that metric map. Axiom~II remains an unproved optional deeper correspondence programme, not a prerequisite for defining or calculating the effective theory. No microscopic induction of $G_N$ or of the Einstein--Hilbert action is required. All comparisons beyond classical GR must use the same quantum matter, state, couplings and boundary data; equality with the corresponding metric effective theory on regular branches is not a defect, but it limits claims of new observable physics.\par
+
+\section{The place of Chapter 10 in QGD}
+The starting point of the present theory is the macroscopic Dirac construction of Chapter 1, not an assertion that the covectors $\sigma_a^{(s)}$ are new microscopic particles. In the controlled local positive-energy Dirac regime the lower and upper spinor blocks obey
+\begin{equation}
+u_B=\boldsymbol\tau\cdot\boldsymbol\zeta\,u_A,\qquad
+\boldsymbol\zeta=\frac{c\boldsymbol\pi}{E_++Mc^2},\qquad E_+=\sqrt{c^2\boldsymbol\pi^2+M^2c^4}.
+\end{equation}
+The full four-mode structure motivates the selection and generalization of macroscopic gravitational covectors. It does not give the pointwise identity $\sigma_i=\zeta_i$ in an arbitrary state, nor identify the four spinor columns with four signed gravitational sectors. A normalized ratio alone cannot encode total source energy. Macroscopic source observables, including energy, momentum, pressure, anisotropic stress and quantum correlations, come from the specified state and matter dynamics. For a free positive-energy kinetic ensemble, for example,
+\begin{equation}
+\mathcal E=\int\frac{\dd^3p}{(2\pi\hbar)^3}E_{\bm p}f(\bm p),\qquad
+P_{ij}=\int\frac{\dd^3p}{(2\pi\hbar)^3}\frac{c^2p_i p_j}{E_{\bm p}}f(\bm p),
+\end{equation}
+where occupations include the appropriate degeneracies. Interactions, renormalized vacuum contributions and coherent terms require their own stress tensor. The promotion of a useful structure to gravitational variables is a defining choice of effective theory. The subsequent gravitational equations, source and boundary data determine allowed configurations.
+
+The founding Q061 action-first formulation explicitly separates the effective dynamics from Axiom II, the open independent microscopic correspondence-existence postulate. Chapters 2--4 give the metric map, normalization and variational dynamics; Chapter 5 relates the static response to Newtonian gravity; Chapter 6 computes quantum action coefficients and kernels; Chapters 7--8 apply the dynamics to compact objects and cosmology; Chapter 9 reconstructs physical geometry through calibrated clock rates and action. The present chapter develops their common quantum hierarchy. It does not require any particular candidate microscopic composite-gravity model to succeed. Newton's constant and the renormalized cosmological constant remain measured or matched parameters.
+
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}l X@{}}
+\toprule
+Earlier chapters & Role in the quantum hierarchy \\\midrule
+1--2 & Macroscopic quantum motivation; signed natural-invariant map and regular representations.\\
+3--5 & Classical normalization, variational equations and Newtonian correspondence.\\
+6 & Renormalized quantum action, Hartree elimination and nonlocal response.\\
+7--8 & State-specific quantum stress, physical energy and cosmological response.\\
+9 & Quantum phase, calibrated clocks and operational metric reconstruction.\\
+10 & Order-by-order dynamics, causal response and tests of quantum information.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{The general quantum master metric}
+\subsection{Operative geometry and the status of the historical slot [D,C]}
+The complete founding proposal of Axiom I was
+\begin{equation}\label{eq:original}
+g_{\mu\nu}=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sigma_a^{(s)}\sigma_b^{(s)}-\lambda\mathcal Q_{ab}\right],\qquad \varepsilon_s=\pm1.
+\end{equation}
+Here $T^a{}_{\mu}$ is the invertible reference coframe, distinct from the matter stress tensor. In the present chapter it is fixed, $\eta=\operatorname{diag}(-1,1,1,1)$, and we work on smooth nondegenerate Lorentzian branches. The derivative slot $\mathcal Q_{ab}$ was not uniquely determined. QN006 demonstrates that the tested derivative prescriptions do not supply the general calculated quantum response; Section~\ref{sec:slot} records the evidence. The operative form selected here is therefore
+\begin{equation}\boxed{g_{\mu\nu}(\hbar)=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_{s=1}^N\varepsilon_s\sigma_a^{(s)}(\hbar)\sigma_b^{(s)}(\hbar)\right].}\label{eq:master}\end{equation}
+This is the regular $\lambda\mathcal Q=0$ theory, with quantum dynamics retained. Equation~\eqref{eq:original} is preserved as the original more general proposal, not asserted to be a proved physically distinct completion. No amendment to the wording of the earlier axioms is made here. We do not require a nonzero independent metric term to account for known quantum backreaction.
+
+\subsection{Quantum expansion [D]}
+Let $\sigma_a^{(s)}(\hbar)=\sum_{n\ge0}\hbar^n\sigma_{a,n}^{(s)}$. This notation is formal: coefficients carry the compensating units of inverse action to power $n$. Equivalently one may insert a dimensionless bookkeeping parameter $\eps$ multiplying every loop order at fixed physical $\hbar$, with $\eps=1$ at the end. The latter is convenient when the matter state itself has explicit $\hbar$ dependence. A smooth classical limit of the specified source family and regular solution branch is assumed; a singular limit, logarithms of $\hbar$ or nonperturbative contributions need separate treatment.
+\begin{equation}\boxed{g_{\mu\nu}(\hbar)=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sum_{n=0}^{\infty}\hbar^n\sum_{k=0}^{n}\sigma_{a,k}^{(s)}\sigma_{b,n-k}^{(s)}\right].}\label{eq:masterseries}\end{equation}
+In particular, through second quantum order,
+\begin{equation}\boxed{\begin{aligned}
+g_{\mu\nu}=T^a{}_{\mu}T^b{}_{\nu}\Bigg[&\eta_{ab}-\sum_s\varepsilon_s\Big(\sigma_{a,0}^{(s)}\sigma_{b,0}^{(s)}\\
+&+2\hbar\,\sigma_{(a,0}^{(s)}\sigma_{b),1}^{(s)}\\
+&+\hbar^2\big[2\sigma_{(a,0}^{(s)}\sigma_{b),2}^{(s)}+\sigma_{a,1}^{(s)}\sigma_{b,1}^{(s)}\big]+\cdots\Big)\Bigg].
+\end{aligned}}\label{eq:secondmaster}\end{equation}
+Symmetrization has weight $1/2$. The coefficients of $g=g^{(0)}+\hbar g^{(1)}+\hbar^2g^{(2)}+\cdots$ are determined by a Cauchy product. Only the full metric is invariant under the corresponding metric-preserving sector reparametrizations; the split into sector coefficients is not a separate observable in the metric-only theory.
+
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Symbol & Meaning \\\midrule
+$T^a{}_{\mu}$ & Reference coframe; $\bar g=T^{\mathsf T}\eta T$ \\
+$\eta_{ab}$ & Minkowski reference metric in the internal frame \\
+$\varepsilon_s$ & Sector sign; $s_s=-\varepsilon_s$ \\
+$N$ & Number of natural-invariant sectors, not a particle count \\
+$\sigma_{a,0}^{(s)}$ & Classical natural-invariant representative \\
+$\sigma_{a,1}^{(s)}$ & Coefficient of the first quantum response \\
+$\sigma_{a,n}^{(s)}$ & Coefficient at quantum order $n$ \\
+$g^{(n)}_{\mu\nu}$ & Metric coefficient at order $n$ \\\bottomrule
+\end{tabularx}
+
+\subsection{An all-order lift and the role of regularity [D]}
+Write the rows of $Y$ as signed natural-invariant covectors and $C_s=\operatorname{diag}(s_s)$; the subscript distinguishes this matrix from the Weyl tensor $C_{\mu\nu\rho\sigma}$. In the internal frame let $h=T^{-\mathsf T}gT^{-1}-\eta=Y^{\mathsf T}C_sY$. At a rank-four $Y_0$, the differential is
+\begin{equation}J_0Z=Z^{\mathsf T}C_sY_0+Y_0^{\mathsf T}C_sZ.\end{equation}
+Because $C_s^2=I$, an explicit right inverse on symmetric $H$ is
+\begin{equation}\boxed{R_0(H)=\tfrac12 C_sY_0(Y_0^{\mathsf T}Y_0)^{-1}H,\qquad J_0R_0(H)=H.}\label{eq:rightinverse}\end{equation}
+At order $n\ge1$, if $H_n$ is the internal coefficient of the desired metric,
+\begin{equation}\boxed{Y_n=R_0\left(H_n-\sum_{k=1}^{n-1}Y_k^{\mathsf T}C_sY_{n-k}\right)+Z_n,\qquad J_0Z_n=0.}\label{eq:liftrecursion}\end{equation}
+The sum is symmetric by interchanging $k$ and $n-k$. This proves the existence of a formal lift around any regular representative. In the universal eight-sector chart $Y_\pm=vI\pm h/(4v)$, constant $v\ne0$, the signed Gram identity holds exactly, $Y_++Y_-=2vI$, and higher products of perturbation coefficients cancel between the two signs. Thus there is an explicitly regular lift of any sufficiently regular metric series, not just solutions close to a preferred single sector. This is a representation theorem; dynamics still determines $H_n$.
+
+At the all-zero sector configuration $J_0=0$. In that coordinate chart a metric change of order $\hbar$ can require a sector of order $\sqrt{\hbar}$, and linearized sector equations can lose metric equations. Hence Eq.~\eqref{eq:secondmaster} is not a universal analytic statement about every representation. The nonzero cancelling regular chart avoids this singularity. The 22 local null directions of the regular 32-to-10 map are representation dimensions, not 22 new physical waves.
+
+\section{Generalized QGD Einstein field equations}
+\subsection{A single renormalized variational principle [D,C]}
+We use $c=\hbar=1$ in detailed loop formulas except where units or formal quantum order are displayed. With physical couplings fixed, the ordinary Einstein--matter normalization in the chapters is recovered from
+\begin{equation}\Gamma_0=\frac{c^3}{16\pi\GN}\int \dd^4x\sg(R-2\Lambda_{\rm ren})+S_{\rm GHY}+S_{\rm matter,0},\end{equation}
+Here we use physical action units with $x^0=ct$; multiplying the entire action by $c$ gives the energy-normalized convention used in some earlier chapter formulas. Both conventions yield the same $8\pi\GN/c^4$ Einstein coupling. Classical matter and any zeroth-order matched state sources must be specified consistently. The generalized action is organized as
+\begin{equation}\boxed{\Gamma_{\rm QGD}^{\rm ren}=\Gamma_0+\sum_{n\ge1}\hbar^n\Gamma_n^{\rm ren}.}\label{eq:action}\end{equation}
+\paragraph{The complete QGD--120 action, explicitly retained.} In natural-unit normalization the defining renormalized action of Chapters 4--6 is
+\begin{equation}\boxed{\begin{aligned}
+\Gamma_{\rm QGD}^{\rm ren}[\sigma,\psi,A;\rho]
+={}&\frac{1}{16\pi G_N}\int_{\mathcal M}\dd^4x\sqrt{-g(\sigma)}\,[R(g(\sigma))-2\Lambda_{\rm ren}]\\
+&+S_{\rm GHY}[g(\sigma)]+S_{\rm F1}^{\rm cl}[\psi,A;g(\sigma)]\\
+&+\sum_{n\ge1}\hbar^n\Gamma_n^{\rm ren}[g(\sigma),\psi,A;\rho],
+\end{aligned}}\label{eq:fullaction008}\end{equation}
+with the full original matter action
+\begin{equation}\boxed{\begin{aligned}
+S_{\rm F1}^{\rm cl}=\int_{\mathcal M}\dd^4x\sqrt{-g}\bigg[&\frac{i}{2}\bar\psi\gamma^\mu\overleftrightarrow D_\mu\psi-m_0\bar\psi\psi\\
+&+G_4(\bar\psi\psi)^2-\frac14F_{\mu\nu}F^{\mu\nu}\bigg],
+\end{aligned}}\label{eq:F1008}\end{equation}
+where $D_\mu=\partial_\mu+\Gamma_\mu+ie A_\mu$, $F=\dd A$, $\gamma^\mu=e_a{}^\mu\gamma^a$ uses a vierbein of $g$ (not the fixed reference coframe), and $\{\gamma^\mu,\gamma^\nu\}=-2g^{\mu\nu}$. $G_4$ denotes the original scalar-contact coupling, not Newton's constant. The Gibbons--Hawking--York term on smooth non-null boundary pieces is $S_{\rm GHY}=(8\pi G_N)^{-1}\int_{\partial\mathcal M}\dd^3y\,\epsilon_{\partial}\sqrt{|h_{\partial}|}\,K$, with $\epsilon_{\partial}=n_\mu n^\mu$, compatible orientation and Dirichlet boundary data; joints and null boundaries require the appropriate additional terms. The renormalized higher-derivative terms have their own compatible boundary prescription. With $x^0=ct$, the EH and GHY prefactors in physical action units are $c^3/(16\pi G_N)$ and $c^3/(8\pi G_N)$; the entire matter action is restored in the same convention, not multiplied by an extra independent $c$. The $\hbar$ powers in Eq.~\eqref{eq:fullaction008} are formal quantum-order labels in the stated natural-unit normalization.
+
+The retained fields in $S_{\rm F1}^{\rm cl}$ and the quantum terms must belong to one consistent split into background and quantum fields. If a full population is integrated out via $W_D$ or the interacting influence functional, its mean stress is obtained from that functional; it is not also supplied as an independent copy of $S_{\rm F1}^{\rm cl}$. Independently matched local curvature terms are included once at the declared order. The CTP action is the branch difference of the retained local action plus the renormalized influence functional (Section~\ref{sec:ctp007}), not an in-out determinant substituted into a retarded equation.
+
+This is an order-by-order quantum-effective functional, not a proof of a fundamental quantum path integral over $\sigma$. Matter is quantized in the currently calculated loops; quantization of the gravitational field, its measure and its additional loops would be further input. The finite local Wilson coefficients are matching data; if included in $\Gamma_0$ rather than higher orders, the classical-limit convention changes. Here the zeroth-order gravitational sector is EH. Explicit powers of $\hbar$ in a chosen wave stress, e.g. $\hbar^2|\nabla\rho|^2/(8m\rho)$ in the controlled Chapter 3 limit, need not be loop orders. They are assigned consistently to the expansion of the chosen matter family, not counted as a second loop solely because they contain $\hbar^2$.
+
+For nonlocal time-dependent response the action in Eq.~\eqref{eq:action} is shorthand for the closed-time-path (CTP) action with two metric and matter histories and specified initial density operator $\rho$. The physical variation is performed with respect to the forward history before setting the histories equal. One must not vary the functional restricted to equal histories, which vanishes for a normalized influence functional. The two-branch treatment supplies retarded response with state and initial conditions \cite{hu,parker}. Local terms can be written using single-history notation. In formulas below $\delta\Gamma_n/\delta g$ means this physical variational derivative wherever needed.
+
+Define the complete metric residual using variation with respect to the covariant metric,
+\begin{align}
+\mathscr E_{\mu\nu}(g,\Psi,\rho;\hbar)&=G_{\mu\nu}+\Lambda_{\rm ren}g_{\mu\nu}-\frac{8\pi\GN}{c^4}T^{\rm cl}_{\mu\nu}+\sum_{n\ge1}\hbar^n\Hq^{(n)}_{\mu\nu},\\
+\Hq_{(n)}^{\mu\nu}&=-\frac{16\pi\GN}{c^3\sg}\frac{\delta\Gamma_n^{\rm ren}}{\delta g_{\mu\nu}}.
+\end{align}
+In this convention $T_{\rm cl}^{\mu\nu}=2c(\sg)^{-1}\delta S_{\rm matter,0}/\delta g_{\mu\nu}$. All source terms and finite counterterms must be counted once. One may instead put the quantum stress $T_q^{\mu\nu}=2c(\sg)^{-1}\delta\Gamma_q/\delta g_{\mu\nu}$ on the right, with the same total residual. On a regular branch the generalized QGD metric equation is
+\begin{equation}\boxed{G_{\mu\nu}[g(\sigma)]+\Lambda_{\rm ren}g_{\mu\nu}(\sigma)+\sum_{n\ge1}\hbar^n\Hq_{\mu\nu}^{(n)}[g(\sigma),\Psi,\rho]=\frac{8\pi\GN}{c^4}T_{\mu\nu}^{\rm cl}.}\label{eq:qgdefe}\end{equation}
+Each $\Hq^{(n)}$ is to be derived or matched in a specified theory. The notation does not fix unknown coefficients. Diffeomorphism invariance of the complete effective action, with the consistent matter equations and state prescription, implies the appropriate combined Ward identity $\nabla_\mu\mathscr E^{\mu\nu}=0$. Individual terms in a renormalization split need not be separately conserved when matter variables exchange energy or momentum.
+
+\subsection{The natural-invariant Euler equation [D]}
+Define $\mathscr R^{ab}=T^a{}_{\mu}T^b{}_{\nu}\mathscr E^{\mu\nu}$. The complete chain rule at fixed $T$ gives
+\begin{equation}\boxed{\frac{\delta\Gamma_{\rm QGD}^{\rm ren}}{\delta\sigma_a^{(s)}}=0\quad\Longleftrightarrow\quad \mathscr R^{ab}\sigma_b^{(s)}(\hbar)=0,\quad s=1,\ldots,N.}\label{eq:ni}\end{equation}
+For a single varied sector, the two derivatives are
+\begin{equation*}\delta g_{\mu\nu}=2s_sT^a{}_{\mu}T^b{}_{\nu}\sigma_{(a}^{(s)}\delta\sigma_{b)}^{(s)},\qquad \frac{\delta\Gamma}{\delta g_{\mu\nu}}=-\frac{c^3\sg}{16\pi\GN}\mathscr E^{\mu\nu}.\end{equation*} The constant nonzero sign factors may be divided out. Independent matter equations and admissible boundary conditions are also imposed. Equation~\eqref{eq:ni} is the operative Option F pullback, and coincides with the Option C equation in the controlled zero-slot branch. For clarity the preferred general Option C equation is retained in full, with the actual quantum residual of Eq.~\eqref{eq:qgdefe}:
+\begin{equation}\boxed{\begin{aligned}
+\Pi_{\rm QGD}^{ab}&=\frac{T^a{}_{\mu}T^b{}_{\nu}}{\sqrt{-g}}\frac{\delta\Gamma_{\rm QGD}^{\rm ren}}{\delta g_{\mu\nu}}=-\frac{c^3}{16\pi G_N}\mathscr R^{ab},\\
+2s_s\Pi_{\rm QGD}^{ab}\sigma_b^{(s)}&=\lambda\left[(D_s\mathcal Q)^*_{\sqrt{-g}}\Pi_{\rm QGD}\right]^a.
+\end{aligned}}\label{eq:optionc008}\end{equation}
+The second line is conditional on a specified differentiable historical operator in Eq.~\eqref{eq:original}, and uses the full functional adjoint, with boundary conditions as in Chapter 4. It reduces to the operative $2s_s\Pi_{\rm QGD}^{ab}\sigma_b^{(s)}=0$ in the current zero-slot theory. The left side retains every calculated quantum term. The right side is a derivative of the metric map, not an additional independently propagating quantum source.
+
+\begin{theorem}[Metric completeness and quantum equivalence]\label{thm:eq}
+For a metric-mediated action and a regular admissible metric map with a right inverse on compactly supported metric test variations, the full sector equations are equivalent to Eq.~\eqref{eq:qgdefe}, order by order as well as at a stationary full solution. They give the same physical metric observables as the same effective metric action with matched state, couplings and boundary data.
+\end{theorem}
+\begin{proof}The forward implication follows by lifting arbitrary metric test variations with the right inverse and using the fundamental lemma. The converse follows from the chain rule. Apply this to each coefficient of the formal perturbative residual, or to the full action. If two descriptions solve the same equations on the same admissible metric domain with matching physical state and boundary data, any common metric observable agrees. The result is about metric-mediated dynamics, not the quantum measure of a hypothetical quantized sector theory.\end{proof}
+The Hessian on metric shell is $H_\sigma=J^*H_gJ$; off shell there is also the term $\langle D\Gamma_g,D^2g\rangle$. Higher derivatives in $H_g$ do not by themselves give a kinetic term to the metric-preserving directions. This is why new quantum terms can be genuine relative to classical GR without being independently distinguishable from the corresponding GR+QFT effective theory. A new sector-sensitive observable or action would be a further physical hypothesis, not an automatic consequence of the series expansion.
+
+\subsection{Classical limit and the complete recursion [D]}
+Let $X=(g,\Psi)$ stand for the coupled unknowns (or use an already reduced matter response with fixed initial data). Write the complete field residual as $\mathscr E(X;\hbar)=\sum_{k\ge0}\hbar^k\mathscr E_k(X)$, including matter equations if not eliminated. For the metric block, $\Ec=G+\Lambda_{\rm ren}g-8\pi\GN T_{\rm cl}/c^4$ and $\mathscr E_k=\Hq^{(k)}$ for $k\ge1$ in the given split. Let $X_0$ satisfy $\Ec(X_0)=0$. Under a formal regular expansion $X=X_0+\sum_{n\ge1}\hbar^nX_n$, one obtains
+\begin{align}
+\Ec(X_0)&=0,\\
+L X_1&=-\mathscr E_1(X_0),\\
+L X_2&=-\tfrac12D^2\Ec(X_0)[X_1,X_1]-D\mathscr E_1(X_0)[X_1]-\mathscr E_2(X_0),\\
+L X_3&=-D^2\Ec[X_1,X_2]-\tfrac16D^3\Ec[X_1,X_1,X_1]\notag\\
+&\quad-D\mathscr E_1[X_2]-\tfrac12D^2\mathscr E_1[X_1,X_1]-D\mathscr E_2[X_1]-\mathscr E_3(X_0),
+\end{align}
+where $L=D\Ec(X_0)$ and unlabeled derivatives are evaluated at $X_0$. The general coefficient equation is
+\begin{equation}\boxed{\begin{aligned}
+L X_n=-\!\!\sum_{\substack{0\le k\le n,\ p\ge0\\(k,p)\ne(0,1)}}\frac{1}{p!}\!
+\sum_{\substack{i_1,\ldots,i_p\ge1\\i_1+\cdots+i_p=n-k}}\!D^p\mathscr E_k(X_0)[X_{i_1},\ldots,X_{i_p}].
+\end{aligned}}\label{eq:allrecursion}\end{equation}
+For $p=0$, the inner sum contributes only when $k=n$. This formula follows by Taylor expansion of each $\mathscr E_k$. All unknowns on the right have order below $n$, except the genuinely new input $\mathscr E_n(X_0)$. With fixed gauge, compatible constraints and initial/boundary conditions, a right inverse of $L$ determines $X_n$ up to permitted homogeneous data; then Eq.~\eqref{eq:liftrecursion} determines a representative of the natural-invariant response. Existence of a well-posed inverse must be checked on each physical background. A formal identity is not a global existence theorem.
+
+At formal order zero, the metric block is precisely the classical EFE. At higher orders, Eq.~\eqref{eq:allrecursion} distinguishes nonlinear feedback from a new loop functional. Neither replacing $\hbar$ by zero in nature nor quantizing a classical metric by a power-series ansatz is implied. The physical state may contain quantum matter already at the leading order (e.g. a degenerate gas); the precise classical limit depends on which state family and observables are held fixed.
+
+\section{A calculational grammar for the hierarchy [D]}
+For clarity, denote the matrix of metric coefficients by $g_n$. Its inverse coefficients $b_n$ are determined without re-solving a nonlinear inverse problem:
+\begin{equation}b_0=g_0^{-1},\qquad b_n=-b_0\sum_{k=1}^ng_k b_{n-k}.\end{equation}
+In a fixed chart the connection coefficients are the convolution
+\begin{equation}(\Gamma^\rho{}_{\mu\nu})_n=\tfrac12\sum_{k=0}^n (b_k)^{\rho\lambda}\left(\partial_\mu(g_{n-k})_{\lambda\nu}+\partial_\nu(g_{n-k})_{\lambda\mu}-\partial_\lambda(g_{n-k})_{\mu\nu}\right).
+\end{equation}
+Then the curvature coefficients follow by applying the ordinary derivative and quadratic connection formula order by order. For example,
+\begin{align}
+(R_{\mu\nu})_n&=\partial_\rho(\Gamma^\rho{}_{\mu\nu})_n-\partial_\nu(\Gamma^\rho{}_{\mu\rho})_n\\
+&\quad+\sum_{k=0}^n\big[(\Gamma^\rho{}_{\rho\lambda})_k(\Gamma^\lambda{}_{\mu\nu})_{n-k}-(\Gamma^\rho{}_{\nu\lambda})_k(\Gamma^\lambda{}_{\mu\rho})_{n-k}\big],\notag\\
+R_n&=\sum_{k=0}^n(b_k)^{\mu\nu}(R_{\mu\nu})_{n-k},\qquad
+(G_{\mu\nu})_n=(R_{\mu\nu})_n-\tfrac12\sum_{k=0}^n(g_k)_{\mu\nu}R_{n-k}.
+\end{align}
+Together with the signed-sector recursion these give an implementable all-order scheme for the local classical part. Nonlocal $\mathscr E_k$ must be evaluated with their genuine causal kernel, not merely with a polynomial differential approximation. For effective-field-theory (EFT) dynamics, the perturbative order-reduction procedure avoids treating high-frequency solutions of a truncated derivative equation as new predicted modes \cite{parker,hu}. If an actual new pole lies within a controlled full response, it must be examined separately rather than removed by fiat.
+
+\section{The calculated first quantum action: QN004 and QN006}
+\subsection{One common regulator [C]}
+For one four-component Dirac species at stationary Hartree mass $M_v=M>0$, the flat Euclidean weak-curvature calculation in Chapter 6 uses the same covariant proper-time cutoff $L=\Lambda_{\rm PT}$ for all kernels. Put $z=k_E^2$ and
+\begin{align}
+f(\xi)&=\int_0^1\dd y\,e^{-\xi y(1-y)},\\
+B_C(\xi)&=\frac{3\xi f(\xi)+12f(\xi)-\xi-12}{6\xi^2},\\
+B_R(\xi)&=\frac{3\xi f(\xi)+30f(\xi)+2\xi-30}{36\xi^2},\\
+\mathcal F_{C,R}^L(z)&=\frac{1}{32\pi^2}\int_{L^{-2}}^\infty\frac{\dd t}{t}e^{-M^2t}B_{C,R}(tz),\\
+\mathcal V_L(z)&=\frac{M}{8\pi^2}\int_{L^{-2}}^\infty\frac{\dd t}{t}e^{-M^2t}\frac{1-f(tz)}{tz}.
+\end{align}
+With $I_j=\int_{L^{-2}}^\infty\dd t\,t^{-j-1}e^{-M^2t}$, the stationary interacting branch $0\le m_0<M$ gives
+\begin{equation}K_L(z)=\frac{m_0 I_1}{4\pi^2(M-m_0)}+\frac{4M^2+z}{8\pi^2}\int_0^1\dd y\,E_1\!\left(\frac{M^2+y(1-y)z}{L^2}\right),\end{equation}
+where $E_1(x)=\Gamma(0,x)$. The mixed term and mass fluctuation are eliminated once by the Gaussian Schur complement. In the declared approximation the curvature-quadratic action is
+\begin{align}
+\Gamma_{1,E}^{(2)}&=\int\frac{\dd^4k_E}{(2\pi)^4}\left[C^{(1)}(-k)\mathcal F_2(z)C^{(1)}(k)+R^{(1)}(-k)\mathcal F_0(z)R^{(1)}(k)\right],\label{eq:qn004}\\
+\mathcal F_2&=\alpha_C^{\rm fin}+\mathcal F_C^L,\qquad \mathcal F_0=\alpha_R^{\rm fin}+\mathcal F_R^L-\frac{\mathcal V_L^2}{2K_L}.
+\end{align}
+Tensor contraction of both Weyl tensors is understood. The notation $(2)$ here is quadratic curvature order, not two-loop order. Topological/boundary and other matched terms are retained when relevant. The local heat coefficient $a_4=11E_4/360-C^2/20-\Box R/30$ in the chapter's determinant convention, and the curvature-linear and volume terms, belong to the same matching. A local finite coefficient in the matched action must not be added a second time as a loop contribution. Higher curvature (cubic and beyond), arbitrary state-dependent nonlocal terms and higher loops are not supplied by Eq.~\eqref{eq:qn004}. Covariant heat-kernel methods also distinguish curvature from derivative expansion \cite{bv,cz}.
+
+\subsection{The all-derivative coefficient law [D]}
+Let $b_n=(-1)^n n!/(2n+1)!$. Integrating the power series of $f$ gives $f(\xi)=\sum_{n\ge0}b_n\xi^n$ by the beta integral. The ratio $b_{n+2}/b_{n+1}=-1/[2(2n+5)]$ yields
+\begin{equation}\boxed{[B_C]_n=\frac{2n+3}{2(2n+5)}b_{n+1},\qquad [B_R]_n=\frac{n}{6(2n+5)}b_{n+1}.}\end{equation}
+In particular, $[B_R]_n/[B_C]_n=n/[3(2n+3)]$. Each integrated coefficient is $[B]_n I_{-n}/(32\pi^2)$. The first terms are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Derivatives & $[B_C]_n$ & $[B_R]_n$\\\midrule
+0&4&$-1/20$&0\\
+1&6&$1/168$&$1/2520$\\
+2&8&$-1/2160$&$-1/22680$\\
+3&10&$1/36960$&$1/332640$\\
+4&12&$-1/786240$&$-1/6486480$\\\bottomrule
+\end{tabular}
+\end{center}
+These are the direct-loop coefficients before the scalar relaxation and independent local matching. In the regulator-removed subtracted massive nonlocal kernel for $n\ge1$, $I_{-n}=\Gamma(n)/M^{2n}$. The operators are schematically $C(-\Box)^nC$ and $R(-\Box)^nR$, with the appropriate continuation and curvature order. Around a constant regular flat sector, $h=J\delta\sigma$, so their quadratic sector kernels are of order $J^*\partial^{4+2n}J$. All these higher derivative orders occur already in the same quantum matter loop. They do not arise from $\mathcal Q_{ab}$ and must not be identified with successive loop orders. The factorial anchors $\kappa_n^2=(2n+1)!/4^n$ give $b_n=(-1)^nn!/(4^n\kappa_n^2)$, an exact coefficient identity, not a derivation of a discrete gravitational enhancement.
+
+\section{Causal response, spectral bounds and the range of the quantum terms}\label{sec:spectral}
+\subsection{The common vacuum cut [D,C]}
+R002 continues the calculated quadratic kernels to $z=|\mathbf k|^2-(\omega+i0)^2$, $s=\omega^2-|\mathbf k|^2$, for $\omega>0$. Put $\beta=\sqrt{1-4M^2/s}$ above $s_0=4M^2$. The absorptive parts are
+\begin{equation}\boxed{\begin{aligned}
+\operatorname{Im}\mathcal F_C^R&=-\frac{\beta^3(5-2\beta^2)}{1920\pi},&\quad\operatorname{Im}\mathcal F_R^R&=-\frac{\beta^3(1-\beta^2)}{2304\pi},\\
+\operatorname{Im}\mathcal V^R&=\frac{M\beta^3}{48\pi},&\operatorname{Im}K^R&=-\frac{s\beta^3}{8\pi}.
+\end{aligned}}\label{eq:cuts}\end{equation}
+The continuum cuts vanish below threshold. The scalar--mass Hessian $\mathbb K=\bigl(\begin{smallmatrix}2\mathcal F_R&\mathcal V\\\mathcal V&K\end{smallmatrix}\bigr)$ satisfies the exact factorization
+\begin{equation}-\operatorname{Im}\mathbb K^R=\frac{s\beta^3}{8\pi}\begin{pmatrix}-M/(6s)\\1\end{pmatrix}\begin{pmatrix}-M/(6s)&1\end{pmatrix}.\end{equation}
+Thus the absorptive matrix is positive semidefinite and rank one above threshold. Its Schur complement obeys
+\begin{equation}-\operatorname{Im}\left(2\mathcal F_R^R-\frac{(\mathcal V^R)^2}{K^R}\right)=\frac{s\beta^3}{8\pi}\left|\frac{M}{6s}+\frac{\mathcal V^R}{K^R}\right|^2\ge0\end{equation}
+where $K^R\ne0$. These are signs of the continuum inverse-kernel response, not an all-channel proof of propagator positivity or microscopic unitarity. The subtracted nonlocal response has the causal retarded resolvent representation; a finite Euclidean proper-time cutoff has additional analytic terms and its exact Lorentzian continuation need not be polynomially bounded. We use matched local coefficients plus the subtracted nonlocal response, not an asserted complete finite-cutoff Lorentzian regulator.
+
+\subsection{A quantitative derivative-truncation theorem [D; new extension]}
+Define the direct-loop densities $\rho_j(s)=-\operatorname{Im}\mathcal F_j^R(s)/\pi$ for $j=C,R$ from Eq.~\eqref{eq:cuts}. Both are nonnegative. For either subtracted direct loop (after UV subtraction; extra independent local polynomials excluded),
+\begin{equation}\Delta F(z)=F(z)-F(0)=z\int_{s_0}^\infty\frac{\rho(s)}{s(s+z)}\dd s.\label{eq:disp}\end{equation}
+Let $A_n=\int_{s_0}^\infty\rho(s)s^{-n-1}\dd s$ for $n\ge1$. Then $A_{n+1}\le A_n/s_0$. Expanding the denominator with the exact finite geometric remainder gives
+\begin{equation}\boxed{\begin{aligned}
+\Delta F(z)&=\sum_{n=1}^{N}(-1)^{n-1}A_n z^n+\mathcal R_N(z),\\
+\mathcal R_N(z)&=(-1)^N z^{N+1}\int_{s_0}^\infty\frac{\rho(s)}{s^{N+1}(s+z)}\dd s.
+\end{aligned}}\end{equation}
+Consequently,
+\begin{equation}\boxed{\begin{array}{ll}
+|\mathcal R_N(z)|\le z^{N+1}A_{N+1},& z\ge0,\\[2pt]
+|\mathcal R_N(z)|\le\dfrac{|z|^{N+1}A_{N+1}}{1-|z|/s_0},& |z|<s_0.
+\end{array}}\label{eq:bound}\end{equation}
+The exact remainder formula fixes the Euclidean remainder sign to $(-1)^N$; the first bound controls its size. The second establishes convergence inside the massive pair threshold, with a branch point at $z=-4M^2$; the massive Taylor series cannot be used unchanged at $M=0$. Independent local matching polynomials may be added explicitly, but are not bounded by this spectral estimate. The Hartree-reduced scalar kernel requires its own matching and pole analysis, not an unqualified use of the direct-loop theorem. Equation~\eqref{eq:bound} provides an actual quantitative test of the derivative truncation used in natural-invariant dynamics. The accompanying calculation verifies the moments independently using the Taylor coefficients and spectral integrals, and verifies the exact remainders against the weighted-log representation for positive and subthreshold negative $z$.
+
+\subsection{The exterior massive response [D; new extension]}
+The same spectral density determines the separated-point spatial kernel at zero frequency. With Fourier convention $\int\dd^3k\,e^{i\mathbf k\cdot\mathbf r}/(2\pi)^3$, the transform of $(|\mathbf k|^2+s)^{-1}$ is $e^{-\sqrt{s}r}/(4\pi r)$. The subtraction and all finite polynomials give only contact terms. For $r>0$ the tensor form-factor kernel is therefore
+\begin{equation}\boxed{\mathcal K_C(r;M)=-\frac{1}{4\pi r}\int_{4M^2}^\infty\dd s\,\rho_C(s)e^{-\sqrt{s}r}.}\label{eq:static}
+\end{equation}
+In the massless case $\rho_C=1/(640\pi^2)$, giving $\mathcal K_C(r;0)=-1/(1280\pi^3r^3)$. Write $x=Mr$ (restore $x=M_{\rm physical}cr/\hbar$ when $M$ is a particle mass) and $t=\sqrt{s}r$. The ratio to the massless result is
+\begin{equation}\boxed{\mathscr D(x)=\int_{2x}^{\infty}\dd t\,t e^{-t}\frac{\beta^3(5-2\beta^2)}3,\qquad \beta=\sqrt{1-4x^2/t^2}.}\end{equation}
+The weight $\beta^3(5-2\beta^2)/3$ increases monotonically from zero to one on $0\le\beta\le1$. Thus $\mathscr D$ decreases monotonically with $x$, with $\mathscr D(0)=1$ and
+\begin{equation}\boxed{0<\mathscr D(x)\le(1+2x)e^{-2x}.}\end{equation}
+For large $x$, put $t=2x+y$, so $\beta^2=y(4x+y)/(2x+y)^2$. Expanding at fixed $y$ and integrating the exponentially weighted threshold region yields
+\begin{equation}\mathscr D(x)\sim \frac{10\Gamma(5/2)}{3\sqrt{x}}e^{-2x},\qquad
+\mathcal K_C(r;M)\sim-\frac{\Gamma(5/2)e^{-2Mr}}{384\pi^3\sqrt M\,r^{7/2}}.
+\end{equation}
+The analogous ratio of radial derivatives is
+\begin{equation}\mathscr D_{\partial}(x)=\frac13\int_{2x}^\infty \dd t\,t(1+t)e^{-t}\frac{\beta^3(5-2\beta^2)}3\le\left(1+2x+\frac43x^2\right)e^{-2x}.
+\end{equation}
+It also decreases monotonically by the same positive-weight argument. This derivative is useful for stationary spin-dipole contributions. These formulas concern the direct tensor form factor, not the complete source-to-metric propagator, which includes the projector, other channels and boundary data. They establish why a finite local momentum polynomial cannot reproduce the entire separated-point response of the quantum loop. They also show explicitly that this gapped vacuum kernel cannot provide a long-distance enhancement of galaxy-scale gravity. No statement about general nonvacuum or nonlinear QGD response follows from that restriction.
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{massive_kernel.pdf}
+\caption{Calculated direct fermion tensor kernel and its radial derivative, each normalized to its own massless value. Both are suppressed at distances large compared with the inverse mass. The bound is for the undifferentiated kernel. The data are numerical quadratures of the stated spectral formulas, not galaxy observations.}\label{fig:massive}\end{figure}
+
+\section{Physical tests on the established gravitational backgrounds}\label{sec:tests}
+These tests use the same operative master metric and the same variational organization. Their quantum inputs are state- and model-specific. A massive flat-vacuum Hartree kernel must not be identified with the massless Boulware stress or with the conformal FLRW state simply because they are all fermionic calculations.
+\subsection{Schwarzschild: quantum splitting of the natural invariants [C]}
+In the positive one-sector, static spherical branch of Chapters 2--3, use $x^0=ct$, $\sigma=A(r)\dd x^0+B(r)\dd r$, $F=1-A^2$, $D=1+B^2-A^2$. After removing the radial-time cross term, $\dd s^2=-F(\dd x^0)^2+(D/F)\dd r^2+r^2\dd\Omega^2$. Classically $A^2=B^2=2m/r$, $m=\GN M_{\rm src}/c^2$. Chapter 7's state-specific massless Dirac Boulware far-field benchmark, at fixed ADM mass and with $\lp^2=\GN\hbar/c^3$, gives
+\begin{equation}\boxed{\begin{aligned} A^2&=\frac{2m}{r}+\frac{4m\lp^2}{15\pi r^3}+\cdots,\\ B^2&=\frac{2m}{r}+\frac{6m\lp^2}{15\pi r^3}+\cdots.\end{aligned}}\end{equation}
+Thus $B^2-A^2=2m\lp^2/(15\pi r^3)+\cdots$. This is a concrete first quantum deformation of the selected natural invariants. For the positive-amplitude exterior, expansion of the square roots gives
+\begin{equation}\boxed{A=\sqrt{2m/r}\left(1+\frac{\lp^2}{15\pi r^2}+\cdots\right),\quad B=\sqrt{2m/r}\left(1+\frac{\lp^2}{10\pi r^2}+\cdots\right).}\end{equation} The difference has physical meaning through $D$ in the stated coordinate and sector convention. It is not a gauge-invariant comparison of arbitrary sector representatives. The static clock and Killing-energy potential are
+\begin{equation}\frac{\delta\tau_q}{\tau_{q,0}}=\frac{2m\lp^2}{15\pi r^3(1-2m/r)}+\cdots,\qquad
+\delta\Phi_{\rm stat}=\frac{-c^2\delta(A^2)}{2\sqrt{1-2m/r}},\end{equation}
+where $\Phi_{\rm stat}=c^2(\sqrt F-1)$, and the leading far-field potential correction is $-2\GN^2M_{\rm src}\hbar/(15\pi c^3r^3)$. The energy tests of Chapter 9 give
+\begin{equation}\delta E_K=\frac{2\GN M_{\rm src}\hbar}{5\pi c r^2}+\cdots,\quad
+\delta E_{\rm MS}=\frac{\GN M_{\rm src}\hbar}{5\pi c r^2}+\cdots,\quad
+\delta E_K-\delta E_{\rm MS}=4\pi r^3p_{r,q}+\cdots.
+\end{equation}
+All describe one backreacted solution. The Boulware state is singular at the horizon; these results apply in the weak far field, not to horizon dynamics. They are shared semiclassical results expressed in QGD variables.
+
+\subsection{Rotation: an independent weak-field quantum check [C]}
+The corrected spinning-source calculation of Fr\"ob \cite{frob} gives for one massless Dirac species the leading spin correction in stationary weak-field coordinates, with $a=J_{\rm src}/(M_{\rm src}c)$,
+\begin{equation}g_{0\phi}=-\frac{2ma}{r}\sin^2\theta\left(1+\frac{3\lp^2}{10\pi r^2}\right)+\cdots.\end{equation}
+This is a result to first order in the weak stationary source and spin dipole, not a complete strong-field quantum Kerr metric. It is compatible with the regular natural-invariant lift. Chapter 9's two opposite circular clocks with coordinate angular velocity $\pm\Omega$ ($\Omega=\dd\phi/\dd x^0$) satisfy $\alpha_+^2-\alpha_-^2=-4\Omega g_{0\phi}$, so
+\begin{equation}\boxed{\delta(\alpha_+^2-\alpha_-^2)=\frac{12ma\Omega\lp^2}{5\pi r^3}\sin^2\theta+\cdots.}\end{equation}
+The clock trajectories must be timelike, and the common coordinates and physical comparisons must be specified. Chapter 7's trace anomaly on the full Ricci-flat Kerr background is a separate check, $\delta R=-7\lp^2 R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}/(720\pi)$ for the stated massless conformal field. It cannot determine the entire rotating stress or metric. No new Kerr coefficient is inferred from the trace alone.
+
+\subsection{FLRW: a calculable all-order feedback series [D,C; new extension]}
+In the conformal state and anomaly convention of Chapter 8, in natural units, the Dirac contribution is $\rho_q=11H^4/(960\pi^2)+C_\rho/a_{\rm F}^4$, with pressure $p_q=-11H^4/(960\pi^2)-11H^2\dot H/(720\pi^2)+C_\rho/(3a_{\rm F}^4)$. Here $a_{\rm F}$ is the FLRW scale factor. The two satisfy $\dot\rho_q+3H(\rho_q+p_q)=0$. For the chosen conformal vacuum $C_\rho=0$ (or absorbing a fixed radiation contribution in the leading specified radiation source), write the truncated Friedmann constraint with formal loop marker $\eps$ as
+\begin{equation}X=X_{\rm cl}(a_{\rm F})+\eps\alpha X^2,\qquad X=H^2,\quad X_{\rm cl}=\frac{8\pi\GN\rho_{\rm cl}+\Lambda_{\rm ren}}3,\quad \alpha=\frac{11\GN}{360\pi}.\label{eq:flrw}\end{equation}
+The branch connected to the classical limit is
+\begin{equation}\boxed{\frac{X}{X_{\rm cl}}=\frac{2}{1+\sqrt{1-4u}}=\sum_{n=0}^\infty\frac{1}{n+1}\binom{2n}{n}u^n,\qquad u=\eps\alpha X_{\rm cl}.}\label{eq:catalan}\end{equation}
+The coefficients are Catalan numbers, obeying $C_{n+1}=\sum_{k=0}^nC_kC_{n-k}$. This follows directly by substituting the series into $X/X_{\rm cl}=1+u(X/X_{\rm cl})^2$. Thus $H^2=X_{\rm cl}+\eps\alpha X_{\rm cl}^2+2\eps^2\alpha^2X_{\rm cl}^3+5\eps^3\alpha^3X_{\rm cl}^4+\cdots$. The series converges for $|u|<1/4$; physical EFT control generally requires $|u|\ll1$ and all other corrections small. The other algebraic root is not analytic at zero loop marker. In vacuum it has $H^2=1/(\eps\alpha)$, outside the controlled low-curvature regime at $\eps=1$. It does not explain observed dark energy.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{flrw_feedback.pdf}
+\caption{Exact classical-connected root of the truncated one-loop Friedmann constraint compared with its successive feedback truncations. Proximity to the formal branch point is not claimed to be a physically controlled regime.}\label{fig:flrw}\end{figure}
+For independently conserved classical matter, differentiating Eq.~\eqref{eq:flrw} yields $\dot H=-4\pi\GN(\rho_{\rm cl}+p_{\rm cl})/(1-2\eps\alpha H^2)$ for the expanding branch, consistently with the stated anomaly pressure. This checks conservation, not an independent field equation inserted into the constraint.
+
+A further explicit natural-invariant example is a radiation universe with $X_{\rm cl}=K^2/a_{\rm F}^4$, $K>0$, $\Lambda_{\rm ren}=0$, cosmic proper time $\tau$, and reference $a_{\rm F}(\tau_*)=1$. Let $U=a_{\rm F}^2=1+\Xi_\sigma$, $p=\eps\alpha K^2$ and $w=2K(\tau-\tau_*)$. Expanding $1/H$ from Eq.~\eqref{eq:catalan} and integrating $\dd\tau=\dd a_{\rm F}/(a_{\rm F}H)$ gives
+\begin{equation}w=U-1+\frac p2(U^{-1}-1)+\frac{5p^2}{24}(U^{-3}-1)+O(p^3).\end{equation}
+Set $U_0=1+w>0$. Inverting the relation at fixed $w$ gives
+\begin{equation}\boxed{\begin{aligned}
+\Xi_\sigma&=w+p U_1+p^2 U_2+O(p^3),\\
+U_1&=\tfrac12(1-U_0^{-1}),\\
+U_2&=\frac{U_1}{2U_0^2}+\tfrac5{24}(1-U_0^{-3}).
+\end{aligned}}\label{eq:flrwsigma}\end{equation}
+The first term reproduces Chapter 8's normalized radiation result. For example, the spatial cancelling-pair section has rows $Y_{\pm,i}=(v\pm\Xi_\sigma/(4v))\dd x^i$ with $v\ne0$, so the coefficients of the two quantum orders in Eq.~\eqref{eq:flrwsigma} enter each spatial pair with opposite signs. The temporal pair may be chosen constant and cancelling. The second term is the calculable nonlinear feedback of the same one-loop anomaly. In a complete second-order quantum calculation, additional $\mathscr E_2$ terms, if present in the physical model, must be included at the same order. Equation~\eqref{eq:flrwsigma} is not a prediction of a two-loop anomaly. The lapse combination $\Upsilon_\sigma=1-N_{\rm lapse}^2$ is zero in cosmic proper-time gauge. The reference $a_{\rm F}=1$ is a coordinate normalization, not a physical singularity; the regular signed lift makes the entire metric series smooth there. The formal anomaly correction at present cosmological curvature is negligibly small in the Chapter 8 comparison.
+
+\subsection{Gravitational radiation and the perturbative pole [C]}
+The transverse-traceless quadratic inverse-action coefficient about Minkowski vacuum in the QN005 normalization is
+\begin{equation}\mathcal A_2^R(z)=\frac{z}{64\pi\GN}+\frac{\eps z^2}{2}\mathcal F_2^R(z)=\frac{z}{64\pi\GN}\big[1+32\pi\GN\eps z\mathcal F_2^R(z)\big].\end{equation}
+Here $\eps$ explicitly marks the calculated loop and matching terms assigned to it. For massive matter the subtracted function is regular at zero; the massless logarithm still obeys $z\log z\to0$. Therefore the massless tensor pole survives with its Einstein normalization after matching. There is no extra zero on a domain satisfying $|32\pi\GN\eps z\mathcal F_2^R(z)|<1$. Off the pole the retarded inverse can be expanded by a geometric series; keeping terms beyond first loop from that series is feedback, not new diagrams. Higher-order polynomial extrapolations can introduce spurious roots outside EFT control. The flat on-shell graviton has no continuum absorption at this loop order because $z^2\operatorname{Im}\mathcal F_2$ vanishes there; this statement does not apply to a curved background or material medium. The existing two physical Einstein tensor polarizations are recovered on the regular metric-mediated branch. The QGD map does not by itself prove additional propagating sector modes.
+
+\section{What should happen to the independent quantum metric slot?}\label{sec:slot}
+The original one-sector derivative trial was $Q^{(1)}_{ab}=(\bar\nabla_a\sigma_c)(\bar\nabla_b\sigma^c)$, with the fixed reference derivative. Chapter 4 showed that on the classical Schwarzschild representative it gives the right dimensional falloff but fails the independent temporal and radial tensor test. QN006 additionally tested $Q^{(2)}_{ab}=(\bar\nabla_c\sigma_a)(\bar\nabla^c\sigma_b)$, with $\lambda=\lp^2$. The fitted combination $Q=a_1Q^{(1)}+a_2Q^{(2)}$ with $a_1=1/(2\pi)$ and $a_2=-8/(15\pi)$ reproduces both leading spherical corrections on the fixed representative. It then predicts $\delta g_{0\phi}=-4ma\lp^2\sin^2\theta/(5\pi r^3)$ at first spin order instead of the independent matter-loop coefficient $-3ma\lp^2\sin^2\theta/(5\pi r^3)$ \cite{frob}. The trial overpredicts the magnitude by a factor $4/3$. This rejects this additive prescription as a universal representation of the matched loop, not every possible derivative operator or altered field equation.
+
+The signed multisector extensions of both quadratic derivative tensors vanish on the exact eight-sector section $Y_\pm=vI\pm h/(4v)$ since $\bar\nabla Y_+=-\bar\nabla Y_-$ in a reference-parallel frame. This works for arbitrary smooth metric deformation, including the loop-corrected solutions. The differential right inverse persists along the section. Conversely a nonconstant local internal rotation can preserve the algebraic Gram metric but change these derivative tensors. The difference is not physical without a separate selection rule: with the derivative term included the full metrics need not agree. A nonzero $\mathcal Q$ is not sufficient evidence of new physics. No universal requirement for an active derivative slot follows from these results.
+
+A legitimate \emph{solution-level} split may always be written $g=g^{(0)}+q$, with $q$ the calculated response. At leading order $D\mathscr E_0 q=8\pi\GN T_q/c^4$ if the quantum stress is collected on the right. Given consistent gauge, matter response and retarded data, $q=(8\pi\GN/c^4)L^{-1}_{\rm ret}T_q$ plus specified homogeneous terms. One may label its reference-frame pullback $-\lambda\mathcal Q^{\rm eff}$ while keeping the classical sectors fixed for that bookkeeping. This is the same quantum backreaction, not a new independently varied operator. Alternatively, use the quantum-corrected sectors of Eq.~\eqref{eq:master}. Do not do both. The present chapter adopts the latter, simpler representation. If a future independent operator is derived and justified, the original broader proposal remains available.
+
+\section{Beyond the mean geometry: quantum information and physical time}\label{sec:noise}
+\subsection{Two distinct expansions [D,C]}
+Chapter 9 establishes the ideal metric-clock relation at a calibrated positive-energy probe branch: $\alpha_w=\partial H_{\rm eff}/\partial e$ at fixed canonical momentum evaluated on the trajectory, and $\alpha_w^2=-g_{\mu\nu}w^\mu w^\nu$ for $w^\mu=(1,v^i/c)$. Common metricity, universality and the geometric-optics limit are assumptions of the operational correspondence, not consequences of differentiating every quantum Hamiltonian. For a fixed timelike velocity and background, define $b_n=-w^\mu w^\nu g^{(n)}_{\mu\nu}$ for $n\ge1$, $\alpha_0^2=-g^{(0)}_{\mu\nu}w^\mu w^\nu$. The deterministic expansion is
+\begin{equation}\boxed{\alpha_w=\alpha_0+\hbar\frac{b_1}{2\alpha_0}+\hbar^2\left(\frac{b_2}{2\alpha_0}-\frac{b_1^2}{8\alpha_0^3}\right)+\cdots.}\end{equation}
+The quadratic term is an additional example of feedback from a first-order metric correction, not a new two-loop input. A physical comparison at changed velocity, clock state or location also requires the corresponding perturbations in the trajectory and reference calibration.
+
+Mean quantum stress is not all the information in a matter state. In the renormalized stochastic semiclassical approximation \cite{hu}, define the noise kernel as the symmetrized connected stress correlation,
+\begin{equation}N_{\mu\nu\rho\sigma}(x,y)=\tfrac12\langle\{\Delta\hat T_{\mu\nu}(x),\Delta\hat T_{\rho\sigma}(y)\}\rangle.\end{equation}
+It is a distribution requiring smooth smearing and a consistent state; it is positive semidefinite on real smeared stress observables. In an Einstein--Langevin approximation with zero-mean stochastic source $\xi$ of covariance $N$, the linear response about the mean is $L_{\rm ret}\delta g=(8\pi\GN/c^4)\xi$ with the specified causal, possibly dissipative, linearized mean equation. The induced metric covariance (homogeneous or intrinsic fluctuations may also be present) is
+\begin{equation}\boxed{C_g^{\rm ind}=\left(\frac{8\pi\GN}{c^4}\right)^2G_{\rm ret}N G_{\rm ret}^*,}\label{eq:noise}\end{equation}
+where $G_{\rm ret}$ is the constrained gauge-fixed response inverse, and the adjoint and integrations use consistent measures. This defines a positive covariance on real physical smeared probes. It describes stochastic or symmetrized fluctuations at this approximation, not a derivation of a full operator algebra of quantum geometry. The noise order is determined by the state and approximation, not automatically by the deterministic loop-series index. The matter influence functional supplies both causal response and noise in the consistent CTP treatment; they are not arbitrary separate interactions.
+
+\subsection{A natural-invariant lift of correlations [D; new extension]}
+On a regular branch let $J=D_\sigma g$ in the declared frame and $R$ be a right inverse. A representative of the induced linear stochastic sector fluctuations is $\delta\sigma=R\delta g$, with covariance $C_\sigma^{\rm ind}=RC_g^{\rm ind}R^*$. Then
+\begin{equation}J C_\sigma^{\rm ind}J^*=C_g^{\rm ind}.\end{equation}
+Adding arbitrary fibre components $\zeta$ with $J\zeta=0$ does not change the projected covariance at linear order. Hence only the projected sector covariance is physical in the metric-only theory, just as for the deterministic equations. For two fixed ideal trajectories and common relational reference data, the linearized clock rates obey $\delta\alpha_A=-w_A^\mu w_A^\nu\delta g_{\mu\nu}/(2\alpha_A)$, so
+\begin{equation}\boxed{\operatorname{Cov}(\alpha_A,\alpha_B)=\frac{w_A^\mu w_A^\nu w_B^\rho w_B^\sigma}{4\alpha_A\alpha_B} C_{g,\mu\nu\rho\sigma}(x_A,x_B)}\end{equation}
+with smearing, gauge fixing and physical trajectory variations understood. A coordinate-point metric correlator is not an invariant observable by itself. For proper-time readings $\delta\tau_A=\int\dd t\,f_A(t)\delta\alpha_A(t)$, integrate this covariance against $f_A f_B$. Smooth time and spatial sampling is needed in field theory; point-coincident variance need not exist. For a small zero-mean rate-square perturbation $b=-ww\,\delta g$ at fixed trajectory, the mean rate is $\langle\alpha\rangle=\alpha_0-\langle b^2\rangle/(8\alpha_0^3)+\cdots$ at fixed mean metric. A full second-order mean backreaction additionally includes the induced change of the mean metric and of the worldline, rather than double counting this readout bias as a new source.
+
+An illustrative static weak-field comparison isolates what additional information can be observed. Consider compact, supported spherical sources of identical normalized mass-density profile but different number statistics, in the leading nonrelativistic approximation at fixed boundary reference. A fixed-mass ensemble and a two-mass statistical mixture of equal weights $M_{\rm src}\pm\Delta M$ have the same mean mass $M_{\rm src}$, but variances zero and $(\Delta M)^2$. Their mean leading exterior potential is the same; the mass-fluctuation contribution to the second ensemble's clock-rate covariance at $r_A,r_B$ is
+\begin{equation}\operatorname{Cov}(\alpha_A,\alpha_B)=\frac{\GN^2(\Delta M)^2}{c^4 r_A r_B\alpha_A\alpha_B}+\cdots.\end{equation}
+For constant mass over the duration $T$ this contribution to clock-reading covariance is $T^2$ times the rate covariance. This comparison assumes small fluctuations, a specified conserved source including any support, common areal radii and asymptotic time, and neglects other noise sources. It tests state variance beyond mean stress; it neither distinguishes coherent superpositions from corresponding mixtures nor proves a new quantum gravitational interaction. Ordinary stochastic gravity predicts the same effect under the same assumptions.
+
+\subsection{If the natural invariants were themselves quantum operators [O]}
+There is a separate, conditional algebraic observation. For self-adjoint operator-valued natural invariants with well-defined symmetrized renormalized products (not constructed here),
+\begin{equation}\tfrac12\langle\{\hat\sigma_a^{(s)},\hat\sigma_b^{(s)}\}\rangle=\langle\hat\sigma_a^{(s)}\rangle\langle\hat\sigma_b^{(s)}\rangle+\operatorname{Cov}_{\rm sym}(\hat\sigma_a^{(s)},\hat\sigma_b^{(s)}).
+\end{equation}
+Thus even the mean of a quadratic composite could differ from the product of means. It would not be justified to declare this covariance an independent $\lambda\mathcal Q$ term without a physical sector measure, renormalized operator prescription and a test against double counting. No such quantization is needed for the present mean-field master metric. The distinction between a state-dependent effective field and a quantum field operator is essential.
+
+\clearpage
+\section{QN007: The state-dependent causal action}\label{sec:ctp007}
+\textbf{Purpose.} This extension supplies a real-time computational completion of the variational prescription, at the level of a free Dirac determinant and the scalar-contact Hartree approximation, not an all-orders evaluation of the interacting quantum theory. It uses the operative master metric of Eq.~\eqref{eq:master}, with no independently active historical $\mathcal Q$. Set $c=\hbar=1$ in Sections~\ref{sec:ctp007}--\ref{sec:strong007}. Assume an oriented, time-oriented, globally hyperbolic spin spacetime (or an appropriate domain with specified boundary conditions), a common initial Cauchy surface and compatible final identification of the two histories. The matter state is part of the physical input. A local flat-space vacuum kernel is not a substitute for this state.
+
+\subsection{A normalized real-time matter functional [E,D]}
+Write $g_\pm=g[\sigma_\pm]$, and let $X_\pm$ denote the geometric and retained matter backgrounds on the two branches. The CTP prescription is
+\begin{equation}\boxed{\begin{aligned}
+\Gamma_{\rm QGD}^{\rm CTP,ren}[X_+,X_-;\rho]
+&=S_{\rm loc}^{\rm ren}[X_+]-S_{\rm loc}^{\rm ren}[X_-]+W_{\rm m}^{\rm ren}[X_+,X_-;\rho],\\
+\exp(i W_{\rm m})&=\operatorname{Tr}_{\mathscr H}(U_+\rho U_-^\dagger).
+\end{aligned}}\label{eq:ctp007}\end{equation}
+The second line is the regulated matter influence functional before local subtractions; $U_\pm$ are the matter evolution operators on the specified histories, and $\Tr\rho=1$. In physical units $\exp(iW_{\rm m}/\hbar)$ replaces $\exp(iW_{\rm m})$. The construction satisfies $W[X,X]=0$ locally with the continuous logarithm at equal histories, $W[X_-,X_+]=-W[X_+,X_-]^*$ modulo logarithm branches, and $|\exp(iW)|\le1$ for a positive normalized state and unitary regulated evolutions. Zeros of the overlap can obstruct a global single-valued logarithm; functional derivatives near the physical diagonal are the relevant quantities. Real local branch differences preserve normalization and the overlap magnitude. The identity is an exact definition for a specified matter theory, not its evaluation for arbitrary interactions. The functional approach and its causal and stochastic consequences are established in semiclassical gravity \cite{hu}.
+
+For any retained variable the physical equation is $\delta_+\Gamma|_{+=-}=0$; equivalently take the derivative in the difference variable $X_\Delta=X_+-X_-$ at fixed $X_c=(X_++X_-)/2$. Restricting to equal histories \emph{before} variation would instead give zero identically. In the covariant-metric convention of Section~10.3,
+\begin{equation}\boxed{\begin{aligned}
+T_q^{\mu\nu}(x)&=\left.\frac{2}{\sqrt{-g}}\frac{\delta W_{\rm m}^{\rm ren}}{\delta g_{+\mu\nu}(x)}\right|_{+=-},\\
+\Pi^{ab}&=\left.\frac{T^a{}_{\mu}T^b{}_{\nu}}{\sqrt{-g}}\frac{\delta\Gamma_{\rm QGD}^{\rm CTP,ren}}{\delta g_{+\mu\nu}}\right|_{+=-},\\
+0&=2s_s\Pi^{ab}\sigma_b^{(s)},\qquad s_s=-\varepsilon_s.
+\end{aligned}}\label{eq:ctpEuler}\end{equation}
+The earlier factor $c$ in $T_q$ is restored with physical action units. If a specified nonzero historical operator is ever reinstated, the right-hand side of the last line is $\lambda[(D_s\mathcal Q)^*_{\sqrt{-g}}\Pi]^a$. No such term is necessary here. On the regular metric-mediated branch the metric equation is $G+\Lambda_{\rm ren}g=8\pi G_N(T_{\rm retained}+T_q+T_{\rm local,high})$, where the local higher-curvature variation is collected on the right for this convention. The same local variation must not also appear on the left. With physical fields and matched initial data the variation is causal, since a change later than the insertion cannot affect its in-in expectation value.
+
+\subsection{An evaluable fermion determinant at finite mode number [D,C]}
+A free Dirac field with prescribed metric, electromagnetic potential and real scalar effective mass has a quadratic Hamiltonian. Work first in a finite common one-particle space, with a charge-preserving Fock representation of the fermion field (the negative-energy sea is encoded in the initial covariance; a normal-ordering c-number phase is treated consistently on both histories). Let $u_\pm$ be the one-particle evolution matrices and $n$ the initial one-body density matrix of a gauge-invariant quasifree state, $0\le n\le I$. For this regularized model,
+\begin{equation}\boxed{Z_{\rm m}[X_+,X_-;n]=\det\left(I-n+n u_-^\dagger u_+\right).}\label{eq:fockdet}\end{equation}
+This is a practical alternative to an in-out determinant of a four-dimensional Dirac operator. The two history evolutions use the full Dirac Hamiltonian; no weak-curvature expansion is needed at this algebraic step. A finite common mode truncation is only an algebraic/numerical regulator and is not by itself a covariant UV definition of the continuum theory.
+
+\begin{proof}[Proof of Eq.~\eqref{eq:fockdet}]
+Diagonalize $n$ in the initial one-particle space. Each occupied subset $S$ has probability $\prod_{i\in S}n_i\prod_{i\notin S}(1-n_i)$. In the antisymmetric Fock representation the diagonal matrix element of the second-quantized $u_-^\dagger u_+$ on this subset is its principal minor $\det(u_-^\dagger u_+)_{S,S}$, including the empty minor equal to one. The weighted sum of minors is exactly the determinant on the right of Eq.~\eqref{eq:fockdet}, by multilinearity in rows. Pure quasifree states follow by continuity at $n_i=0,1$. This proof also checks the correct fermion occupation factors without invoking a classical probability distribution over metric configurations.
+\end{proof}
+For a finite one-body Hermitian probe $o$ inserted as $u_-^\dagger u_+=e^{-i\vartheta o}$, the same determinant gives
+\begin{equation}\ln Z=-i\vartheta\Tr(no)-\tfrac12\vartheta^2\Tr[no(I-n)o]+O(\vartheta^3).\end{equation}
+The second coefficient is minus one half the variance of the Fock bilinear, nonpositive since $\Tr[no(I-n)o]=\|(I-n)^{1/2}on^{1/2}\|_{\rm HS}^2$. The accompanying verification computes Eq.~\eqref{eq:fockdet} independently as the entire Fock trace for 100 four-mode examples and checks the variance by finite differences. These are finite-space algebra checks, not an ultraviolet continuum simulation.
+
+For two time-dependent bilinear insertions $\hat O_A(t)=d\Gamma(o_A(t))$, the one-particle matrices are evolved back to the common initial surface. The exact Gaussian separated-point kernels are
+\begin{equation}\boxed{\begin{aligned}
+\langle\hat O_A(t)\rangle&=\Tr[n o_A(t)],\\
+\chi_{AB}^R(t,t')&=-i\theta(t-t')\Tr[n[o_A(t),o_B(t')]],\\
+N_{AB}(t,t')&=\tfrac12\Tr[n o_A(t)(I-n)o_B(t')+n o_B(t')(I-n)o_A(t)].
+\end{aligned}}\label{eq:gausskernels}\end{equation}
+Here the response convention is $\delta H=+q_A\hat O_A$, so $\delta\langle O_A\rangle=\chi^R_{AB}\delta q_B$. The mean formula assumes any normal-ordering subtraction is included. The commutator follows from $[d\Gamma(o_A),d\Gamma(o_B)]=d\Gamma([o_A,o_B])$, and the last line follows by fermionic Wick contraction. Functional variations of the operators themselves give additional local contact (seagull) terms, required especially for stress and current Ward identities. For real smooth smeared probes the noise kernel is positive semidefinite. These formulas are valid for nonstationary histories with no Fourier time-translation assumption. In the continuum they stand for Hadamard-renormalized one-point quantities and distributional connected kernels, not unsmeared products at coincident points. A conserved renormalized stress requires a locally covariant prescription, as in established curved-spacetime Dirac renormalization \cite{landete,delrio}.
+
+\subsection{Retaining the original interacting matter model [C]}
+For the scalar-contact interaction of Chapters 1 and 5, introduce the Hartree mass $M$ and $U(M)=(M-m_0)^2/(4G_4)$ in the conventions of the Chapter 5 gap equation. With an external classical electromagnetic field $A$, the quadratic fermion operator is the curved-space Dirac operator $\mathcal D[g,A,M]$ with mass $M$ and the standard metric-compatible spin connection. One explicit model for the leading Hartree CTP functional is
+\begin{equation}\boxed{\begin{aligned}
+\Gamma_H^{\rm CTP,ren}&=\Delta S_{\rm loc}^{\rm ren}[g,A,M,\Psi_{\rm ret}]
+ +W_D^{\rm ren}[g_+,A_+,M_+;g_-,A_-,M_-;\rho],\\
+S_{\rm loc}^{\rm ren}&=S_{\rm grav}^{\rm ren}+S_{\rm EM}^{\rm ren}
+ -\int\dd^4x\sqrt{-g}\,U(M)+S_{\rm match}+S_{\rm retained} .
+\end{aligned}}\label{eq:hartreectp}\end{equation}
+The symbol $\Delta S=S[+]-S[-]$. $S_{\rm grav}^{\rm ren}$ includes EH, the boundary terms and matched curvature-squared terms; $S_{\rm match}$ stands for the remaining independent permitted counterterms. $W_D$ is evaluated with Eq.~\eqref{eq:fockdet} or the corresponding continuum in-in Green functions. The symbol $\Psi_{\rm ret}$ refers only to matter variables retained independently; the same fermions must not be counted as both a full integrated determinant and an additional independent classical source. One may use the determinant alone for the quantum Dirac population. This model treats the Hartree variable by a saddle, and later by its quadratic response, not by an additional scalar graviton. The contact interaction is an EFT with a cutoff/matching domain; the formula does not imply a UV-complete four-fermion theory. A systematic expansion of the interaction beyond Hartree and quantum photon loops requires additional real-time diagrams or a symmetry-consistent many-body effective action. The original model supplies the interaction, not arbitrary new gravitational couplings.
+
+The UV subtractions must use one covariant prescription: volume, $R$, $C^2$, $R^2$, Euler and boundary terms, and, for varying mass and electromagnetic background, local operators including $M^4$, $M^2 R$, $(\nabla M)^2$ and $F_{\mu\nu}F^{\mu\nu}$ with the allowed matching coefficients. This lists the relevant types of terms, not a new determination of all their coefficients. For the contact EFT additional symmetry-allowed operators may be needed at higher orders. The known QN004 Euclidean loop coefficients provide matching data, not a substitute for a Lorentzian regulator. The state must have the appropriate short-distance Hadamard behavior; changing the finite local terms changes the matching, not the initial state. Fixed initial-state/boundary terms must be specified where needed. In particular, a formal analytic continuation of a finite Euclidean proper-time cutoff is not assumed to be a globally causal regulator.
+
+\subsection{Ward identity and energy transfer [D]}
+Define $j^\mu=(\sqrt{-g})^{-1}\delta_+W_D/\delta A_{+\mu}$ and $S=-(\sqrt{-g})^{-1}\delta_+W_D/\delta M_+$ on the physical diagonal. In the standard sign convention $S=\langle\bar\psi\psi\rangle_{\rm ren}$. A gauge-invariant renormalization gives $\nabla_\mu j^\mu=0$. A diffeomorphism with support away from the initial and final boundaries varies $A_\mu$ by $\xi^\nu F_{\nu\mu}+\nabla_\mu(\xi\cdot A)$, $M$ by $\xi^\nu\partial_\nu M$, and $g$ by $2\nabla_{(\mu}\xi_{\nu)}$. Integration by parts gives
+\begin{equation}\boxed{\nabla_\mu T_D^{\mu}{}_{\nu}=F_{\nu\mu}j^\mu-S\partial_\nu M.}\label{eq:ward007}\end{equation}
+The independent Hartree mass equation in the simple potential split is $U'(M)+S=0$ (other matched derivatives enter when present). The divergence of $T_U{}^\mu{}_{\nu}=-U\delta^\mu{}_{\nu}$ cancels the mass term of Eq.~\eqref{eq:ward007} on that equation. The Maxwell and retained-matter equations account for the electromagnetic work, and all covariant matched terms supply their own variational Ward contributions. Thus the total renormalized source is conserved when the coupled matter equations hold. Applying the natural-invariant metric map does not change this identity. Dropping the mass equation or using different subtractions in the gap and stress equations can violate conservation even if the individual kernels appear finite. This is an important implementation criterion for Option F.
+
+\section{QN007: Causal elimination of interacting quantum matter}\label{sec:schur007}
+\subsection{The complete quadratic influence functional [E,D]}
+Let $x$ denote observable metric perturbations (or the scalar and tensor curvature channels in a flat stationary decomposition) and $y$ a retained Hartree perturbation. Use a residual convention for which the quadratic real-time action is
+\begin{equation}\Gamma^{(2)}=-\langle q_\Delta,K^R q_c\rangle+\frac{i}{2}\langle q_\Delta,N q_\Delta\rangle,\qquad q=(x,y).\label{eq:quadraticctp}\end{equation}
+Tadpoles vanish on the selected mean solution. The sign of the real part uses $\delta H=+q_A O_A$ and the residual $K^R q_c$; it agrees with continuation of the Euclidean inverse-response convention of Eq.~\eqref{eq:cuts} for the matter block. Local classical and contact terms are included in $K^R$, with no noise from real deterministic counterterms. Pairings include measures and all tensor indices. The kernels are not independent: the real response is obtained from commutators plus contacts and the imaginary part from connected symmetrized correlations. A Gaussian representation of the latter yields the linear stochastic residual equation $K^R q=\xi$, with $\langle\xi\xi^*\rangle=N$. It describes induced fluctuations, not the full quantum algebra of geometry. Intrinsic initial fluctuations or homogeneous solutions require their own initial covariances.
+
+\subsection{Joint Schur reduction theorem [D; new extension]}
+Suppose the causal inverse $G_y^R=(K^R_{yy})^{-1}$ exists on the specified initial/boundary-value domain and that retained homogeneous data are fixed or accounted for separately. Block elimination gives
+\begin{equation}\boxed{\begin{aligned}
+K_{\rm eff}^R&=K_{xx}^R-K_{xy}^R G_y^R K_{yx}^R,\\
+P&=(I,\ -K_{xy}^R G_y^R),\\
+\xi_{\rm eff}&=P\xi,\qquad N_{\rm eff}=PNP^*.
+\end{aligned}}\label{eq:schur007}\end{equation}
+The response is a composition of retarded operators, so the elimination preserves causal support when the individual inverses exist. The reduced noise includes all cross terms; in particular it is not just $N_{xx}$. The adjoint in its congruence is the advanced/conjugate transpose of the full projection, not another retarded factor. Positivity of $N_{\rm eff}$ follows for any smeared probe from positivity of $N$. For a stationary frequency block define $D=-(K^R-K^{R\dagger})/(2i)$, the Hermitian absorption matrix. Since $PK^R=(K_{\rm eff}^R,0)$, we have
+\begin{equation}\boxed{D_{\rm eff}=PDP^\dagger.}\label{eq:diss007}\end{equation}
+This is an algebraic identity even for nonreciprocal blocks; passivity follows when $D\succeq0$ at positive frequency in the full physical block. If a common stationary equilibrium state satisfies $N(\omega)=\coth(\omega/(2T))D(\omega)$ at nonzero frequency, the same relation holds after elimination. The zero-temperature limit at positive frequency is $N=D$. Zero-frequency statistical fluctuations, isolated poles and initial homogeneous modes must be treated with their own distributions; a cut formula alone is not an all-frequency positivity or stability proof. With $G_{\rm eff}^R=(K_{\rm eff}^R)^{-1}$, the induced covariance of $x$ is $G_{\rm eff}^R N_{\rm eff}G_{\rm eff}^{R\dagger}$. It equals the $xx$ block of the full induced covariance. These statements are verified on 160 independently generated complex dissipative block matrices, without assuming reciprocity.
+
+\subsection{Explicit QN004 scalar channel: the missing reduced noise [D,C]}
+In the stationary vacuum curvature--mass basis $(R^{(1)},\delta M)$, use the matched common kernel of Section~\ref{sec:spectral}, with the local real scalar-curvature coefficient understood. For $\omega>0$ and $s=\omega^2-\mathbf k^2>4M^2$ put $d=s\beta^3/(8\pi)$, $\beta=\sqrt{1-4M^2/s}$. Then
+\begin{equation}K^R=\begin{pmatrix}2\mathcal F_R^R+2\alpha_R^{\rm fin}&\mathcal V^R\\ \mathcal V^R&K^R_{MM}\end{pmatrix},\qquad D=d\begin{pmatrix}-M/(6s)\\1\end{pmatrix}\begin{pmatrix}-M/(6s)&1\end{pmatrix}.\end{equation}
+Using Eq.~\eqref{eq:schur007} and the vacuum fluctuation--dissipation identity gives the explicit paired result
+\begin{equation}\boxed{\begin{aligned}
+K_{R,\rm eff}^R&=2\mathcal F_R^R+2\alpha_R^{\rm fin}-\frac{(\mathcal V^R)^2}{K^R_{MM}},\\
+N_{R,\rm eff}(\omega,\mathbf k)&=\frac{s\beta^3}{8\pi}\left|\frac{M}{6s}+\frac{\mathcal V^R}{K^R_{MM}}\right|^2 .
+\end{aligned}}\label{eq:reducednoise}\end{equation}
+The second line is the continuum noise of the same reduced scalar response at positive frequency. Its even-frequency extension is understood. The corresponding direct tensor continuum noise in the Weyl curvature variable is $2[-\operatorname{Im}\mathcal F_C^R]$ for the Hessian normalization; in physical metric variables one must include the linearized curvature maps and tensor contractions, not treat Weyl components as independent fields. No Gaussian mass contribution is added again after elimination. This is the missing fluctuation counterpart of the Chapter 6 curvature Schur complement. It provides a quantitative bridge from the calculated quantum kernels to Chapter 9's smeared clock covariances. Real matched coefficients can change the transfer function; physical gap stability and the absence of unstable poles still require checking. No general interacting non-Gaussian noise law has been computed.
+
+\subsection{State-dependent pair response at nonzero frequency [D,C; new extension]}
+Consider instead a stationary homogeneous quasifree population with isotropic particle and antiparticle occupations $f_+(p),f_-(p)$ at constant mass $M$. At zero external spatial momentum and $\omega>2M$, the scalar density couples to opposite-momentum pairs with $E=\omega/2$. For a pair the forward creation probability factor is $P_c=(1-f_+)(1-f_-)$ and the annihilation factor is $P_a=f_+f_-$. The vacuum mass-channel cut of Eq.~\eqref{eq:cuts} therefore becomes
+\begin{equation}\boxed{\begin{aligned}
+D_{MM}(\omega,0)&=\frac{\omega^2}{8\pi}\left(1-\frac{4M^2}{\omega^2}\right)^{3/2}(1-f_+-f_-),\\
+N_{MM}(\omega,0)&=\frac{\omega^2}{8\pi}\left(1-\frac{4M^2}{\omega^2}\right)^{3/2}[(1-f_+)(1-f_-)+f_+f_-].
+\end{aligned}}\label{eq:thermalcut}\end{equation}
+Here $p=\sqrt{E^2-M^2}$; the difference of probabilities is the commutator response, their sum the symmetrized noise. This follows also from Eq.~\eqref{eq:gausskernels}. The occupations alter absorption and noise differently. For a thermal state $f_\pm=[e^{(E\mp\mu)/T}+1]^{-1}$, $P_c/P_a=e^{2E/T}$, so $N_{MM}=\coth(\omega/2T)D_{MM}$. The response is passive there, but a general population inversion can have negative absorption while the noise stays nonnegative. This is a concrete state-dependent extension of the vacuum mass kernel, not the full tensor response of an interacting medium. Diagonal occupation fluctuations can give zero-frequency noise; at nonzero spatial momentum additional scattering channels are present and are not computed by Eq.~\eqref{eq:thermalcut}. A self-consistent thermal Hartree solution requires the corresponding gap and stress equations; the full scalar curvature--mass block in a medium is not inferred merely by multiplying the vacuum tensor projector by an occupation factor.
+
+For clarity, the vacuum mass-channel real nonlocal response may be specified by two subtractions (in addition to independently matched local higher-derivative terms):
+\begin{equation}K^R_{MM}(z)=K_{MM}(0)+zK'_{MM}(0)-z^2\int_{4M^2}^{\infty}\frac{\dd s\,\rho_M(s)}{s^2(s+z)},\qquad \rho_M(s)=\frac{s\beta^3}{8\pi^2},\label{eq:massdisp007}\end{equation}
+where $z=\mathbf k^2-(\omega+i0)^2$. This is the subtracted continuum kernel, not the entire finite-cutoff expression. The cut sign follows from $1/(s-s_{\rm ext}-i0)$. In position time, the nonlocal retarded part for $t>0$ has the distributional representation $-\theta(t)\int\dd s\,\rho_M(s)\sin(t\sqrt{\mathbf k^2+s})/\sqrt{\mathbf k^2+s}$, with subtractions understood as local contacts. This supplies memory rather than instantaneous higher derivatives alone. It provides an implementable nonlocal kernel wherever the stationary approximation applies; Eq.~\eqref{eq:gausskernels} replaces it on genuinely time-dependent backgrounds.
+
+\section{QN007: Dynamical geometry and quantum history}\label{sec:pulse007}
+\subsection{A controlled curved-background test [D,C]}
+Consider one free Dirac species of constant physical mass $m>0$, vanishing electromagnetic potential and a prescribed spatially flat FLRW metric in conformal time $\eta$:
+\begin{equation}\dd s^2=a(\eta)^2(-\dd\eta^2+\dd\mathbf x^2),\qquad a(\eta)=1+e\,\operatorname{sech}^2(\eta/\tau),\quad e>-1,\ \tau>0.\label{eq:pulse}\end{equation}
+The letter $e$ here is a dimensionless pulse amplitude, not the loop-order marker, clock gap or electric charge. The scale factor returns to one in the remote past and future. This is an externally prescribed geometry for a matter-response test, not an isolated self-consistent cosmology. We do not assume that the quantum state returns to its initial vacuum. The conformally rescaled spinor $a^{3/2}\Psi$ evolves in each helicity sector by the exact two-level equation (after a constant unitary choice of spin basis)
+\begin{equation}\boxed{i\frac{\dd v_p}{\dd\eta}=[p\tau_1+m a(\eta)\tau_3]v_p,\qquad v_p(-\infty)=v_{p,-}^{\rm in}.}\label{eq:mode007}\end{equation}
+Here $\tau_i$ are Pauli matrices, $p=|\mathbf p|$ the conserved comoving momentum, and the negative-energy in mode is occupied. Both helicities have the same transition probability. With $E_p=\sqrt{p^2+m^2}$ and $b_p$ the positive-energy out coefficient, the out state contains particle and antiparticle populations $|b_p|^2$ per spin state. Relative to the out Minkowski vacuum, the exact produced energy and the dephased pressure are
+\begin{equation}\boxed{\rho_{\rm out}=4\int\frac{\dd^3p}{(2\pi)^3} E_p |b_p|^2,\qquad P_{\rm deph}=4\int\frac{\dd^3p}{(2\pi)^3}\frac{p^2}{3E_p}|b_p|^2.}\label{eq:out007}\end{equation}
+The factor four counts the two spin states and the particle/antiparticle contributions. The pressure of the coherent state can also contain oscillatory interference terms; Eq.~\eqref{eq:out007} gives its population contribution (or long-time dephased value). Energy is positive and $0\le P_{\rm deph}\le\rho_{\rm out}/3$. Smooth pulses have a finite out excitation energy; the vacuum subtraction at the common flat endpoints fixes the zero. During the pulse one must renormalize the full time-dependent stress, not identify it with instantaneous particles. Adiabatic subtraction for Dirac fields and scalar-dependent masses is described in Refs.~\cite{landete,delrio}. No instantaneous particle approximation is made in Eq.~\eqref{eq:mode007}.
+
+\subsection{Independent real-time spectral check [D; new extension]}
+Put $f(\eta)=\operatorname{sech}^2(\eta/\tau)$ and $\delta M(\eta)=me f(\eta)$. In the in energy basis the off-diagonal perturbation has magnitude $\delta M\,p/E_p$. First-order time-dependent perturbation theory yields
+\begin{equation}|b_p|^2=e^2m^2\frac{p^2}{E_p^2}|\widetilde f(2E_p)|^2+O(e^3),\qquad \widetilde f(\omega)=\frac{\pi\tau^2\omega}{\sinh(\pi\tau\omega/2)}.\end{equation}
+Thus the quadratic energy is
+\begin{equation}\boxed{\rho_{\rm out}^{[2]}=\frac{2e^2m^2}{\pi^2}\int_0^\infty\dd p\,\frac{p^4}{E_p}|\widetilde f(2E_p)|^2.}\label{eq:pulseenergy}\end{equation}
+The superscript here marks pulse-amplitude order, not loop order. We can calculate the same energy independently from the dissipative kernel of Chapter 6. In the homogeneous mass channel at positive frequency, $-\operatorname{Im}K_{MM}^R(\omega,0)=\omega^2(1-4m^2/\omega^2)^{3/2}/(8\pi)$ above threshold. For a real mass history, the net work of the retarded response is
+\begin{equation}\boxed{\rho_{\rm work}^{[2]}=\int_{2m}^\infty\frac{\dd\omega}{\pi}\,\omega[-\operatorname{Im}K_{MM}^R(\omega,0)]|\widetilde{\delta M}(\omega)|^2.}\label{eq:work007}\end{equation}
+Real conservative local contact terms give no net work over the returning pulse. Substitution of $\omega=2E_p$ in Eq.~\eqref{eq:work007} gives Eq.~\eqref{eq:pulseenergy} exactly. In fact this equality holds for any sufficiently regular returning weak mass history, not just the chosen pulse. It is an independent normalization and sign check on the retarded cut: a wrong sign would predict negative energy deposited in the vacuum. The conformal metric response is related to this mass response by the trace vertex $m\bar\Psi\Psi$; the massless conformal field has no particle production from this homogeneous scale history, though it has a local trace-anomaly stress during the pulse. Local Weyl and renormalization terms at the returning flat endpoints do not change the out excitation energy.
+
+At finite amplitude the mode calculation remains available. In the fixed in energy basis, with the phases $e^{\mp i E_p\eta}$ removed, let $(u,v)$ be positive/negative-energy amplitudes. The interaction-picture equation has diagonal entries $\pm(m/E_p)\delta M$ and off-diagonal entries $-(p/E_p)\delta M e^{\pm 2i E_p\eta}$. It preserves $|u|^2+|v|^2=1$. For each mode the exact work identity follows from $\dd\langle H\rangle/\dd\eta=\langle\partial_\eta H\rangle$; the final energy difference is $2E_p|u|^2$. We integrate this work separately, subtracting the initial constant vacuum expectation from the integrand (whose integrated contribution vanishes). This checks energy exchange with the prescribed background; it is not a claim that a time-dependent FLRW spacetime has a globally conserved matter energy. The covariant local energy balance follows from Eq.~\eqref{eq:ward007}; in physical FLRW variables for a prescribed varying physical mass it is $\dot\rho+3H(\rho+P)=S\dot M$. In the present example the physical mass is constant and the conformal Hamiltonian mass $ma$ changes as a consequence of the geometry; the conformal work and physical stress identities are different descriptions of that exchange.
+
+\subsection{Numerical response beyond quadratic curvature [D,C]}
+The accompanying program integrates Eq.~\eqref{eq:mode007} in the interaction picture for 18 pulses with $m\tau=0.5,1,2$ and $e=\pm0.001,\pm0.2,\pm0.8$. It uses adaptive DOP853 integration, a 128-node Gauss--Legendre momentum quadrature on $[0,\max(10,15/(m\tau))]$ in $p/m$, endpoints $\eta/\tau=\pm15$, and three independent refinements of the quadrature, endpoints and tolerance. The equation is exact in the prescribed free-field history; the numerical results are approximate. The weak-pulse coefficient is independently integrated in momentum and spectral variables. Representative results (energies in units of $m^4$) are:
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$m\tau$ & $e$ & $\rho_{\rm out}/m^4$ & $\rho_{\rm out}/\rho^{[2]}$ & $P_{\rm deph}/\rho_{\rm out}$\\\midrule
+0.5 & -0.8 & $1.38935\times10^{-1}$ & 1.70072 & 0.25034\\
+0.5 & 0.8 & $2.54857\times10^{-2}$ & 0.31198 & 0.24980\\
+1 & -0.8 & $2.75355\times10^{-2}$ & 6.70000 & 0.17396\\
+1 & 0.8 & $2.29504\times10^{-5}$ & 0.005584 & 0.21157\\
+2 & -0.8 & $4.85440\times10^{-3}$ & 369.875 & 0.09950\\
+2 & 0.8 & $7.38008\times10^{-8}$ & 0.005623 & 0.12168\\\bottomrule
+\end{tabular}\end{center}
+For $e=\pm0.001$ the symmetric average of the energy ratios differs from one by at most $9.98\times10^{-5}$; individual ratios can have odd-order amplitude corrections. The independent momentum and frequency quadratures agree to relative $6.20\times10^{-12}$ or better. Across the 21 mode runs (including refinements) the maximum normalization error is $3.35\times10^{-12}$. The relative work discrepancy is at most $5.65\times10^{-4}$ (the weakest signals require absolute as well as relative tolerances); the three refinement comparisons of out energy agree within $6.62\times10^{-14}$ relative at the tested settings. These are numerical convergence diagnostics, not certified global error bounds. For very small out signals the integrated work involves substantial cancellation; the script states both tolerances. The very large ratios for some compressed histories reflect a strongly suppressed quadratic baseline, not a new large gravitational coupling. A scale-factor compression changes the time-dependent gap substantially; a series truncated in amplitude is not generally accurate even with moderate loop order. The entire example uses the same free one-loop matter determinant (all insertions of the prescribed metric), not additional graviton or fermion loops.
+\begin{figure}[htbp]\centering\includegraphics[width=.84\linewidth]{flrw_pulse.pdf}\caption{Full mode-evolution energy relative to the quadratic response. All histories have the same flat asymptotic geometries. Compression and expansion need not create equal populations. Lines connect sampled parameter choices, not a proof of monotonicity.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.84\linewidth]{flrw_pulse_spectrum.pdf}\caption{Out occupation per spin state for selected pulses at $m\tau=1$. The finite-amplitude histories generate spectra quite different from the weak-response limit.}\end{figure}
+
+\subsection{The consequence for the natural invariants [D,C]}
+The master metric has a regular signed lift throughout Eq.~\eqref{eq:pulse}; in a flat Cartesian reference take $Y_\pm=v I\pm h/(4v)$ with $h=(a^2-1)\eta$ and $v\ne0$. The asymptotic metric deformation vanishes at both endpoints. Yet the out stress of the evolved matter is nonzero and depends on the history. In particular, for $m\tau=1$ the two histories $e=-0.8$ and $e=+0.8$ differ by more than three orders of magnitude in their produced energy although both return to the same instantaneous master metric. It follows that no stress functional depending only on the instantaneous metric (or on finitely many of its derivatives at the asymptotic endpoint) can describe both evolved states. The state $\rho$ and evolution on the intervening history are indispensable to the field equations. This is additional information beyond the mean geometry, not evidence of independent metric-preserving sector degrees of freedom. It is a concrete calculation of nonlocal state dependence, not an argument for reintroducing $\lambda\mathcal Q$.
+
+If the geometry is then evolved self-consistently, the source $\rho_{\rm out}$ must enter the constraint $3H^2=8\pi G_N\rho_{\rm total}+\Lambda_{\rm ren}+\cdots$, and the corresponding pressure and conservation equation must also be imposed. Returning to exactly flat homogeneous vacuum with positive out energy and no compensating source is not a solution of that constraint. Linearizing the Friedmann constraint about a strictly empty $H=0$ background can be singular: a positive order-$\hbar$ energy can give $H$ of order $\sqrt{\hbar}$ rather than an ordinary Taylor coefficient. This is an example of the regular-branch qualification in the Chapter 10 hierarchy. On regular backgrounds with compatible constraints the same calculated stress is a source for Eq.~\eqref{eq:allrecursion}. We have not solved the backreaction of these prescribed pulses, including their sustaining source, as an isolated universe.
+
+\section{QN007: Strong-field natural-invariant evolution}\label{sec:strong007}
+The CTP construction specifies which stress tensor must be calculated even on a strong background. A weak flat-vacuum form factor or a far-field Boulware expansion cannot be applied unchanged at a horizon. For a concrete horizon-regular spherical implementation take advanced null time $v$ and areal radius $r$:
+\begin{equation}\dd s^2=-e^{2\psi(v,r)}F(v,r)\dd v^2+2e^{\psi(v,r)}\dd v\dd r+r^2\dd\Omega^2,\qquad F=1-\frac{2\mu(v,r)}r.\label{eq:spherical007}\end{equation}
+Here $\mu$ is the geometrized Misner--Sharp mass, and the reference coframe can be chosen for flat space in this null chart. The two-dimensional metric determinant is $-e^{2\psi}$, nonzero at $F=0$ for finite $\psi$. We can reconstruct a regular local signed natural-invariant section of the full metric in a smooth reference frame, without a singular static temporal/radial ansatz. This is not a proof of horizon regularity of every state.
+
+\subsection{Exact mass, lapse and flux equations [D]}
+Collect the cosmological term and the consistently renormalized high-derivative Euler contributions on the source side of the effective Einstein equation, denoted by $T_{\rm tot}$; for example the cosmological stress is $-\Lambda_{\rm ren} g_{\mu\nu}/(8\pi G_N)$. For Eq.~\eqref{eq:spherical007} the full Einstein tensor has $G^v{}_v=-2\partial_r\mu/r^2$, $G^r{}_v=2\partial_v\mu/r^2$, $G_{rr}=2\partial_r\psi/r$. Consequently the exact components obey
+\begin{equation}\boxed{\begin{aligned}
+\partial_r\mu&=-4\pi G_Nr^2 T^v{}_v,\\
+\partial_v\mu&=4\pi G_Nr^2 T^r{}_v,\\
+\partial_r\psi&=4\pi G_N r T_{rr}.
+\end{aligned}}\label{eq:strongfields}
+\end{equation}
+They are valid at a smooth future trapping horizon and reduce to the ordinary Vaidya mass-flux relation in the null-fluid special case. The three components were independently verified by symbolic differentiation of the metric; the full angular equation and Ward/constraint consistency must also be checked. In general the right sides are history-dependent functionals of the fields, not external prescribed functions. Higher-curvature terms collected in $T_{\rm tot}$ may themselves contain derivatives of $\mu,\psi$; the equations do not assert that the full system is a first-order local system. Perturbative EFT order reduction and compatible boundary data are essential if higher derivatives would otherwise introduce spurious solutions.
+
+At a differentiable outer trapping horizon $r_H(v)=2\mu(v,r_H)$ with $1-2\mu_r\ne0$, differentiation gives the exact kinematic and flux relation
+\begin{equation}\boxed{\frac{\dd r_H}{\dd v}=\left.\frac{2\partial_v\mu}{1-2\partial_r\mu}\right|_{r_H}=\left.\frac{8\pi G_N r_H^2 T^r{}_v}{1+8\pi G_Nr_H^2 T^v{}_v}\right|_{r_H}.}\label{eq:horizon007}\end{equation}
+For the outer branch with positive denominator a negative ingoing effective flux shrinks this trapping horizon. This is not a calculation of the Hawking flux, an event-horizon location, or an evaporation solution. It is the explicit strong-field equation into which the QGD CTP stress must enter. The integrated mass and flux must be consistent with exterior boundary energy; the state cannot be chosen only by its local trace.
+
+\subsection{A common causal calculation prescription [C,O]}
+For a given initial Hadamard state, evolve the full curved-space Dirac two-point function in Eq.~\eqref{eq:hartreectp}, with the correct spin connection and any electromagnetic background, on the mean geometry. Compute the renormalized stress and scalar density by local covariant subtraction including the matched conserved terms. Enforce the Hartree and Maxwell equations with the same prescription. The causal equations of Section~\ref{sec:ctp007} and the regular lift give the next metric and sector coefficients; the next iteration evolves the matter state on that corrected history. For stochastic response retain the full two-time kernels of Eq.~\eqref{eq:gausskernels} and the causal elimination of Section~\ref{sec:schur007}. A rotating or nonspherical domain needs its own constrained metric solver; the spherical equations above are not used for Kerr. An appropriate state regular on the relevant horizon (e.g. a specified collapse/in-state prescription for evaporation) and the nonlocal renormalized stress in that state are still required. A solution valid to all orders in spacetime curvature at the free-field operator level is not a calculated strong-field quantum metric. Large classical curvature may be treated without expanding the free Dirac evolution when the physical EFT itself remains valid; Planckian curvature is not made controlled by the determinant identity. A fully renormalized numerical strong-field backreaction, photon and non-Hartree interaction loops, and the general higher-loop action remain outstanding. No independent microscopic origin of the natural-invariant variables or additional quantum metric slot is required by this procedure.
+
+\subsection{What is completed by QN007?}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}\toprule
+Obligation & Result and boundary\\\midrule
+Causal variational law & CTP physical-diagonal equation and normalized state-dependent influence functional; finite Gaussian determinant explicit.\\
+Interacting matter & Same scalar-contact Hartree potential, consistent real-time gap and stress Ward identity; non-Hartree interaction diagrams open.\\
+Nonlocal response and noise & Joint retarded Schur complement and noise reduction; explicit vacuum reduced scalar cut and finite-population mass-channel cut.\\
+Dynamical background & Independent spectral-work check and full free-mode calculation for returning FLRW histories; state memory explicit, prescribed geometry.\\
+Strong gravitational field & Exact horizon-regular spherical source equations and trapping-horizon flux identity; no strong-field quantum stress evaluation or complete evaporation solution.\\
+Higher loop order & Still requires new renormalized real-time effective functionals; the pulse calculation is not a two-loop calculation.\\\bottomrule
+\end{tabularx}
+
+\section{QN008: Finite-density causal tensor action}\label{sec:medium008}
+\textbf{Purpose.} This is a new evaluation of the QGD matter functional, not another change to the gravitational variables. The vacuum calculation QN004 and the homogeneous mass-channel population factors of QN007 omit the scattering continuum of a populated fermion system. We calculate the complete Gaussian shear response at nonzero frequency and spatial momentum, including its finite-state contact, spectral subtraction, and collisionless long-wavelength limit. This uses the same minimally coupled Dirac kinetic term of F1; $M$ is the fixed reference mass (or a specified constant self-consistent Hartree mass). Natural units are used throughout QN008. A homogeneous gas in a flat metric is a matter-kernel benchmark, not an exact self-gravitating solution of the EFE. The result can be used in a local stationary limit, or in the conformal construction of Section~\ref{sec:conformal008} when its assumptions hold. General finite-temperature fermionic stress correlations and causal stochastic gravity have independent literature precedents \cite{thermalfermion,hu}.
+
+\subsection{A direct spinor calculation at nonzero momentum [D,C]}
+Take $q>0$ along the third spatial direction and the real cross-polarization metric perturbation $h_{12}=h_{21}=h$. In a flat reference, with unit lapse and zero shift, the free Dirac one-particle Hamiltonian and its energy projectors are
+\begin{equation} H(\bm p)=\bm\alpha\cdot\bm p+\beta M,\quad E=\sqrt{\bm p^2+M^2},\quad P_a(\bm p)=\frac{I+aH(\bm p)/E}{2},\quad a=\pm1.\end{equation}
+The vertex from $\delta H=-h O$ has $O=(\alpha_1 p_2+\alpha_2 p_1)/2$, between $\bm p$ and $\bm p'=\bm p+q\hat{\bm z}$. The sign of this vertex does not affect its two-point spectral weight. This is the Belinfante shear-stress insertion from the metric action, not a separately fitted tensor coupling. Write $E'=\sqrt{\bm p'^2+M^2}$ and $n_a(E)=[\exp((aE-\mu)/T)+1]^{-1}$, so $n_+=f_+$ and $n_-=1-f_-$. The chemical potential $\mu$ couples to the conserved net fermion number. The exact Gaussian spin trace, averaged over the azimuth of $\bm p$, is
+\begin{equation}\boxed{\overline W_{ab}=\overline{\Tr[P_a(\bm p)O P_b(\bm p')O]}=\frac{p_\perp^2}{4}\left[1-ab\frac{p_z(p_z+q)+M^2}{EE'}\right].}\label{eq:shearweight008}\end{equation}
+To derive this, put $\bm v=(p_2,p_1,0)/2$ so that $O=\bm\alpha\cdot\bm v$. Before averaging the trace is $\bm v^2+ab[2(\bm p\cdot\bm v)(\bm p'\cdot\bm v)-(\bm p\cdot\bm p'+M^2)\bm v^2]/(EE')$. Use $\overline{p_1^2p_2^2}=p_\perp^4/8$. Positivity follows from the projector norm, including before azimuthal averaging.
+
+The spectral integral in the residual convention of Eq.~\eqref{eq:quadraticctp} is
+\begin{align}
+ D_h(\omega,q)&=\pi\sum_{a,b}\int\frac{\dd^3p}{(2\pi)^3}W_{ab}[n_a(E)-n_b(E')]\delta(\omega+aE-bE'),\notag\\
+ N_h(\omega,q)&=\pi\sum_{a,b}\int\frac{\dd^3p}{(2\pi)^3}W_{ab}\{n_a(E)[1-n_b(E')]+n_b(E')[1-n_a(E)]\}\delta(\omega+aE-bE').\label{eq:shear3d008}
+\end{align}
+Here $D_h=-\operatorname{Im} K_h^R$; these are the connected nonzero-frequency kernels, not one-point contact terms. The anticommutator normalization is the same as QN007. For $\omega>0$ the delta function fixes $E'=b(\omega+aE)>0$, $p_z=(2aE\omega+\omega^2-q^2)/(2q)$ and $p_\perp^2=E^2-M^2-p_z^2$. The integration measure reduces exactly to $EE'\dd E/(4\pi q)$ after including the prefactor $\pi$ and the delta function. Let $s=\omega^2-q^2$. The allowed bands and limits are
+\begin{equation}\begin{array}{ccl}
+ s>4M^2 & (-,+) & E\in[(\omega-q\beta_s)/2,(\omega+q\beta_s)/2],\quad \beta_s=\sqrt{1-4M^2/s},\\
+ s<0 & (+,+) & E\ge \tfrac12(q\sqrt{1+4M^2/(-s)}-\omega),\\
+ s<0 & (-,-) & E\ge \tfrac12(q\sqrt{1+4M^2/(-s)}+\omega).
+\end{array}\label{eq:bands008}\end{equation}
+No nonzero-frequency continuum occurs in the open gap $0<s<4M^2$. Values at kinematic edges are defined by limits or distributions. In particular the exact one-dimensional answer is
+\begin{equation}\boxed{\begin{aligned}
+ D_h(\omega,q)&=\frac{1}{4\pi q}\sum_{ab}\int_{\mathcal I_{ab}}\dd E\, EE'\overline W_{ab}(n_a-n_b'),\\
+ N_h(\omega,q)&=\frac{1}{4\pi q}\sum_{ab}\int_{\mathcal I_{ab}}\dd E\, EE'\overline W_{ab}(n_a+n_b'-2n_a n_b').
+\end{aligned}}\label{eq:shear1d008}\end{equation}
+Here $n_b'=n_b(E')$, not an energy derivative. Detailed balance gives $N_h=\coth(\omega/(2T))D_h$ in equilibrium. For a thermal state, $n_a-n_b'$ is nonnegative on every transition at positive frequency. Out of equilibrium the same formula with specified occupations applies, but passivity and the thermal relation need not hold. At zero temperature and zero net density, only the pair band contributes, with the analytic integral
+\begin{equation}\boxed{D_h^{\rm vac}(\omega,q)=\frac{s^2\beta_s^3(5-2\beta_s^2)}{960\pi}\,\theta(s-4M^2).}\label{eq:shearvac008}\end{equation}
+This is exactly $2s^2[-\operatorname{Im}\mathcal F_C^R]$ from Eq.~\eqref{eq:cuts}. The factor of two is fixed by varying the real $h_{12}=h_{21}$ amplitude, which has two equal metric components. The program independently evaluates the Dirac projectors and verifies this Lorentz-invariant vacuum expression at different boosts. The same one-dimensional integral also retains the spacelike particle--hole continuum which is absent in vacuum.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{finite_density_shear.pdf}\caption{Calculated shear absorption and noise for a single Dirac species at $T/M=0.5$, $\mu/M=1.5$, $q/M=1$. The interval $0<\omega<q$ contains scattering; $q<\omega<\sqrt{q^2+4M^2}$ is the free kinematic gap. The timelike pair cut is Pauli blocked relative to vacuum. The vertical scale is symmetric-logarithmic to retain the small scattering values. No gravitational wave dispersion or collision rate is fitted.}\label{fig:shear008}\end{figure}
+
+\subsection{The real response, its contact and the natural-invariant action [D,C]}
+The vacuum kernel requires its independent renormalized local matching coefficients, as in QN004--QN007. The finite-population difference $\Delta D_h=D_h-D_h^{\rm vac}$ is ultraviolet convergent at fixed $q$ for the thermal state. It supplies the additional real dispersive response as well as the imaginary cut:
+\begin{equation}\boxed{\Delta K_h^R(\omega,q)=\Delta C_h-\frac{2}{\pi}\int_0^\infty\frac{\dd\Omega\,\Omega\Delta D_h(\Omega,q)}{\Omega^2-(\omega+i0)^2}.}\label{eq:thermaldisp008}\end{equation}
+The integral is a distributional retarded prescription, or a principal value for its real part at real frequency. Real local contact terms must not be omitted. In the shear chart $\gamma=I+h S_{12}$, where $(S_{12})_{12}=(S_{12})_{21}=1$, the symmetric spatial inverse tetrad is $\gamma^{-1/2}=I-h S_{12}/2+3h^2 S_{12}^2/8+\cdots$. In canonical densitized spinor variables the second derivative of the kinetic Hamiltonian with respect to $h$ is $3(\alpha_1p_1+\alpha_2p_2)/4$. For the single shear with dependence on $t,z$, the remaining derivative terms in the symmetric Dirac action either vanish at this order in the homogeneous one-point expectation, are total derivatives, or are spin-connection terms proportional to the axial current, whose expectation vanishes in the isotropic parity-even state. Taking the vacuum-subtracted expectation of the second derivative gives
+\begin{equation}\boxed{\Delta C_h=\tfrac32 P_{\rm gas},\qquad P_{\rm gas}=\frac{1}{3\pi^2}\int_0^\infty\dd p\,\frac{p^4}{E}[f_+(E)+f_-(E)].}\label{eq:shearcontact008}\end{equation}
+This is the matter contact in this particular metric chart, not a claim about every component of the stress Hessian. An independent test below checks the thermodynamic Ward relation. At nonzero $q$ the tensor channel cannot mix linearly with the scalar Hartree mass: rotations around $\bm q$ put the shear and scalar in helicity two and helicity zero, respectively. Consequently the leading isotropic Gaussian/Hartree tensor block is just this direct Dirac response at the chosen mass. This does not eliminate genuine interaction corrections to the Dirac propagator and vertex beyond Hartree.
+
+Let $h_c,h_\Delta$ be the shear histories pulled back through the metric Jacobian $J=D_\sigma g$ on a regular branch. The explicit finite-population addition to the vacuum matter functional at quadratic order in shear is
+\begin{equation}\boxed{\Delta W_h^{(2)}=-\int\frac{\dd^4k}{(2\pi)^4}h_\Delta(-k)\Delta K_h^R(k)h_c(k)+\frac{i}{2}\int\frac{\dd^4k}{(2\pi)^4}h_\Delta(-k)\Delta N_h(k)h_\Delta(k).}\label{eq:shearctp008}\end{equation}
+Here $\Delta N_h=N_h-N_h^{\rm vac}$ and $\Delta K_h^R$ includes the contact. The difference of two noise kernels need not be positive, whereas the total $N_h$ is. This expression supplements the previously matched vacuum action, not a second copy of its cut. It provides a calculable term in $\Gamma_{\rm QGD}^{\rm CTP,ren}[\sigma,\psi,A;\rho]$; no new independent metric slot is needed. Background one-point sources and the Einstein variation of the measure must be included in the full field equations. In particular this kernel in a flat-gas benchmark alone is not a physical graviton mass or dispersion law on an on-shell cosmology.
+
+\subsection{A nonanalytic infrared response: two limits need not commute [D,C]}
+For $x=\omega/q\in(0,1)$, take $q\to0^+$ at fixed $x$. Expanding the intraband occupation differences and using the delta function gives the exact collisionless soft limit
+\begin{equation}\boxed{D_{\rm soft}(x)=\frac{x}{16\pi}\int_{Mx/\sqrt{1-x^2}}^\infty\dd p\,\frac{p^6}{vE^2}\left(1-\frac{x^2}{v^2}\right)^2[-f_+'(E)-f_-'(E)],\quad v=p/E.}\label{eq:shearsoft008}\end{equation}
+Here primes are actual energy derivatives. This is a finite function of the ratio $\omega/q$ and cannot be captured by a Taylor series in the vacuum invariant $z=q^2-(\omega+i0)^2$. For a massless Dirac species integration by parts gives the particularly simple result
+\begin{equation}\boxed{D_{\rm soft}(x)=\frac{3\pi}{4}P_{\rm gas}\,x(1-x^2)^2,\qquad 0<x<1.}\label{eq:shearmassless008}\end{equation}
+The soft weight vanishes at the light cone and is not itself a damping prediction for an exactly on-shell vacuum graviton. The retarded nonlocal memory of a populated medium is nevertheless unavoidable even at small momenta. A genuinely collisional limit requires interaction widths and conserving vertex resummations; it is not obtained by setting $q=0$ in the collisionless cut.
+
+For an independent static test define $F(E)=f_+(E)+f_-(E)$ and
+\begin{equation}\begin{aligned}
+ A_{\rm occ}&=\frac{1}{15\pi^2}\int_0^\infty\dd p\,\frac{p^6}{E^2}[-F'(E)],\\
+ B_{\rm pair}&=\frac{1}{2\pi^2}\int_0^\infty\dd p\,\frac{p^4}{E}\left(\frac13-\frac{2p^2}{15E^2}\right)F(E).
+\end{aligned}\end{equation}
+The pair cut gives the positive medium shift $B_{\rm pair}$ to the zero-frequency real response at $q=0$. The scattering cut gives $-A_{\rm occ}$ if the static limit is taken first; indeed $\frac2\pi\int_0^1 D_{\rm soft}(x)\dd x/x=A_{\rm occ}$. Direct integration by parts in $A_{\rm occ}$, using $F'(E)=(E/p)\dd F/\dd p$, proves
+\begin{equation}\boxed{A_{\rm occ}=\tfrac12 P_{\rm gas}+B_{\rm pair}.}\end{equation}
+Consequently the vacuum-subtracted matter Hessian has two distinct limits:
+\begin{equation}\boxed{\begin{aligned}
+ \lim_{q\to0}\Delta K_h^R(0,q)&=P_{\rm gas},\\
+ \lim_{\omega\to0}\Delta K_h^R(\omega,0)&=P_{\rm gas}+A_{\rm occ}.
+\end{aligned}}\label{eq:noncommute008}\end{equation}
+The first equality is the thermodynamic Ward check: a homogeneous static shear changes the volume element to $\sqrt{\det\gamma}=\sqrt{1-h^2}$, so the grand potential per coordinate volume is $-P_{\rm gas}\sqrt{1-h^2}$ and has second derivative $P_{\rm gas}$. The second equality has fixed collisionless occupations and excludes the strictly zero-frequency statistical term. For $M=0$, $A_{\rm occ}=4P_{\rm gas}/5$ and $B_{\rm pair}=3P_{\rm gas}/10$. The two limits differ even for arbitrarily small wave number. This is a direct, state-dependent extension of the gravitational functional, not a modification of the signed metric definition. For $M=1$, $T=0.5$, $\mu=1.5$, the numerical checks give $P_{\rm gas}=0.103428238$, $A_{\rm occ}=0.086566633$, $B_{\rm pair}=0.034852514$ in mass units. The pressure identity and vacuum and thermal cut normalizations are tested independently in the accompanying code.
+
+\section{QN008: The first scalar-contact exchange contribution beyond Hartree}\label{sec:exchange008}
+\textbf{Scope.} The original F1 matter Lagrangian contains $+G_4(\bar\psi\psi)^2$. Instead of introducing a new gravitational interaction, expand this same regulated operator to first order in $G_4$ about a specified Gaussian reference. This is a different perturbative organization from the nonperturbative Hartree saddle of Eq.~\eqref{eq:hartreectp}; the entire expression below must not be added on top of that saddle. If one reorganizes around Hartree, its direct terms and mass counterterms must be subtracted consistently. We calculate the first exchange coefficient for a vacuum-normal-ordered flat-space comparison and give the regulated contour functional from which the associated stresses and responses follow. The four-fermion theory remains an EFT.
+
+\subsection{A directly evaluable interaction functional [D,C]}
+On the closed contour $\mathcal C$ (forward minus backward, with any required initial-state leg), write $S_I=G_4\int_{\mathcal C}\dd^4x\sqrt{-g}\,[\bar\psi\psi]^2_{\rm ren}$. The logarithm of the normalized in-in generating functional gives the first interaction term
+\begin{equation}\boxed{W_{\rm F1}=W_0+G_4\int_{\mathcal C}\dd^4x\sqrt{-g}\,\langle[(\bar\psi\psi)^2]_{\rm ren}\rangle_{0,\mathcal C}+O(G_4^2).}\label{eq:contactctp008}\end{equation}
+The Gaussian expectation is the normalized transition expectation on the two histories, not an expectation evaluated only after they coincide. In a finite regulated canonical frame, with normal ordering relative to a quasifree reference, let $R(x)$ denote the coincident one-body covariance minus the reference contraction, expressed in the local spinor basis. With $B=\gamma^{\hat0}$ in the Hamiltonian convention, $\bar\psi\psi=\psi^\dagger B\psi$. Wick's theorem gives
+\begin{equation}\boxed{\langle:(\bar\psi\psi)^2:\rangle_{0,\mathcal C}=\big(\Tr BR\big)^2-\Tr(BRBR).}\label{eq:wick008}\end{equation}
+The first term is the direct scalar density term; the second is the exchange term forced by anticommutation. In a continuum on curved spacetime the coincident expressions require a covariant composite-operator subtraction, including local matching terms; the flat normal-ordering choice below does not fix those terms. Equation~\eqref{eq:contactctp008} is a first-order regulated interaction correction with a two-contraction vacuum-diagram topology, not the entire two-loop gravitational effective action. Loop order, powers of $G_4$, and occupations held fixed in a formal $\hbar$ expansion must be distinguished. For initial Gaussian states it is a CTP cumulant expansion; in equilibrium the imaginary-time preparation or the corresponding Gibbs-state correction is required when changing the interaction. Independent non-Gaussian initial data require their own specification.
+
+\subsection{A finite-density evaluation and a nonzero exchange source [D,C]}
+In a homogeneous, isotropic, unpolarized free gas with vacuum subtraction, the equal-time local covariance difference is
+\begin{equation}R=\frac{n}{4}I_4+\frac{S}{4}\beta,\quad n=\frac{1}{\pi^2}\int_0^\infty\dd p\,p^2(f_+-f_-),\quad S=\frac{M}{\pi^2}\int_0^\infty\dd p\,\frac{p^2}{E}(f_++f_-),\end{equation}
+where $n$ is net number density and $S=\langle:\bar\psi\psi:\rangle$. Both particle and antiparticle spin degeneracies are included. Indeed the covariance difference at each momentum is $f_+P_+-f_-P_-$; isotropy removes the spatial Dirac matrices after integration. Equation~\eqref{eq:wick008} now evaluates exactly:
+\begin{equation}\boxed{\langle:(\bar\psi\psi)^2:\rangle=\frac{3S^2-n^2}{4}.}\label{eq:contactmedium008}\end{equation}
+For the flat vacuum-normal-ordered F1 operator, the first interaction correction to the grand-potential density (fixed $T,\mu$) follows from $H_I=-G_4\int\dd^3x:(\bar\psi\psi)^2:$,
+\begin{equation}\boxed{\delta\omega_{\rm grand}=-\frac{G_4}{4}(3S^2-n^2),\qquad \delta P=-\delta\omega_{\rm grand}.}\end{equation}
+At fixed $T,\mu$ the energy-density shift is $\delta\rho=\delta\omega_{\rm grand}-T\partial_T\delta\omega_{\rm grand}-\mu\partial_\mu\delta\omega_{\rm grand}$; the interacting densities must follow from the same grand potential, not from adding $\delta\omega$ to the free energy density at unchanged free occupations. A simple independent fixed-density benchmark is one massless species at zero temperature with positive net number density $n=p_F^3/(3\pi^2)$. The free $S=0$ so the direct Hartree term vanishes, but exchange does not. At first order at fixed $n$,
+\begin{equation}\boxed{\delta\rho\big|_n=\frac{G_4 n^2}{4},\qquad \delta P\big|_n=n\frac{\dd\delta\rho}{\dd n}-\delta\rho=\frac{G_4 n^2}{4}.}\label{eq:exchangeeos008}\end{equation}
+This positive correction for $G_4>0$ illustrates a specific limitation of the purely scalar Hartree source. It is a contribution to the same QGD stress via the matter action and is also present in the matched GR+F1 comparator. It is perturbative, requiring occupied momenta well within the contact-EFT domain and $|G_4|p_F^2\ll1$; no dense-matter phase transition or strong-coupling stability claim is made. At fixed chemical potential the correction to pressure instead has the opposite sign in this massless example, consistent with the Legendre transformation. No arbitrary gravitational stiffness or new sector interaction has been introduced.
+
+The first-order covariant gravitational response is obtained by varying Eq.~\eqref{eq:contactctp008} including its two contractions, the state/history dependence of $R$, and its counterterms. Keeping only the explicit metric determinant would omit vertex and propagator variations and generally violate the stress Ward identities. The accompanying verifier checks the exchange identity against direct four-mode Fock-space traces, as well as the isotropic trace. A general curved-background renormalized exchange stress and the collisional finite-density vertex resummation remain outstanding.
+
+\subsection{Place of the electromagnetic quantum sector [C,O]}
+The Maxwell term is already in the QGD--120 action. To also integrate quantum electromagnetic fluctuations, one can organize a gauge-fixed Gaussian photon functional on the same contour. For an initially Gaussian photon state with compatible constraints, schematic quadratic action $\tfrac12 A K_\gamma A-e j A$ with $j^\mu=\bar\psi\gamma^\mu\psi$ gives the current-current contour interaction $-e^2 j K_\gamma^{-1}j/2$ upon completing the square. The leading correction to the fermion influence action is therefore $-e^2\langle j K_\gamma^{-1}j\rangle_{0,\mathcal C}/2$, together with the free photon functional and its gauge/constraint determinant and matching terms. It is not a prescription to insert a Feynman propagator in a retarded field equation: the inverse is the full contour matrix. This identifies the first missing photon-mediated diagrams and their state dependence in F1. Their renormalized gravitational variation is not evaluated here. With retained mean $A$, the fluctuations and background equations must instead be split consistently so the classical Maxwell energy and quantum fluctuation energy are not counted twice. Gauge-invariant counterterms and Ward identities are essential. The calculated scalar-contact exchange is an actual new coefficient; the photon expression is a defined future calculation, not another claimed numerical result.
+
+\section{QN008: Exact conformal transport of the free massless matter action}\label{sec:conformal008}
+\textbf{Purpose.} The massive FLRW pulse in QN007 demonstrates causal history dependence. There is also a tractable nonperturbative-in-background-amplitude case of the four-dimensional Dirac influence functional: the free, massless conformal species on a Weyl-related spacetime, with the conformally transported state. This gives an explicit curved-background extension without trying to use the flat massive kernel on a horizon. It excludes mass, contact interaction and electromagnetic backgrounds in this subsection; the anomaly construction is established QFT, here applied to the QGD master metric and the Chapter 8 normalization.
+
+\subsection{The Weyl-path action [E,D,C]}
+For $g=e^{2u}\widetilde g$ the massless Dirac equation is conformally covariant with $\psi=e^{-3u/2}\widetilde\psi$. Match the initial state by this transformation, identify the corresponding endpoints and use a compatible local covariant renormalization. With the scheme-dependent $\Box R$ coefficient fixed to zero, the matter trace anomaly for one four-component Dirac field is
+\begin{equation}\mathcal A(g)=\frac{1}{16\pi^2}\left(c_D C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}-a_D E_4\right),\qquad c_D=\frac1{20},\quad a_D=\frac{11}{360}.\end{equation}
+Here $E_4=R_{\mu\nu\rho\sigma}^2-4R_{\mu\nu}^2+R^2$. Finite $R^2$ terms can restore another $\Box R$ convention, once only. Because $\delta W/\delta u=\sqrt{-g}\mathcal A(g)$, integrate along the finite Weyl path $g_t=e^{2tu}\widetilde g$ to obtain
+\begin{equation}\boxed{S_{\rm WZ}[\widetilde g,u]=\int_0^1\dd t\int\dd^4x\sqrt{-g_t}\,u\,\mathcal A(g_t).}\label{eq:WZ008}\end{equation}
+This is the Wess--Zumino anomaly difference of actions \cite{wz}; it fixes the conformal dependence, not the unknown Weyl-invariant part. For the free conformal fermion and corresponding state the full influence functional transforms as
+\begin{equation}\boxed{W_D[g_+,g_-;\rho]=W_D[\widetilde g_+,\widetilde g_-;\widetilde\rho]+S_{\rm WZ}[\widetilde g_+,u_+]-S_{\rm WZ}[\widetilde g_-,u_-].}\label{eq:conformalctp008}\end{equation}
+Boundary anomaly terms are excluded by compatible boundary conditions or compactly supported variations. The state transformation is essential. The nonlocal part is the conformal reference functional, not determined by the anomaly. For dimensionless shear perturbations of $g=a^2(\eta)(\eta_{\mu\nu}+h_{\mu\nu})$ with fixed scale factor, the nonlocal matter shear response is thus exactly the massless reference response in conformal time and comoving momenta, with the local anomaly difference supplied by Eq.~\eqref{eq:WZ008}. For a conformal thermal state the reference temperature and chemical potential are comoving constants. The imaginary (noise) part is transported by the same identity; the anomaly difference is real. This is an all-amplitude conformal-background construction of that Gaussian matter functional, not an expansion assuming $a-1$ small. It does not determine arbitrary nonconformal strong-field states or photon, massive and interacting effects.
+
+\subsection{Explicit FLRW quantum action and its independent lapse check [D]}
+Take $\widetilde g=-N(\eta)^2\dd\eta^2+\dd\bm x^2$ and $a=e^u$. Write $\partial_\tau=N^{-1}\partial_\eta$ for reference proper time. At $N=1$ the physical Hubble rate is $H=u'/a$ with prime denoting conformal time. For arbitrary positive $N$, along the conformal path the Euler density satisfies
+\begin{equation}\sqrt{-g_t}E_4[g_t]=24Nt^3(\partial_\tau u)^2\partial_\tau^2u,\qquad C[g_t]=0.\end{equation}
+Substitution in Eq.~\eqref{eq:WZ008}, integration over $t$, and one integration by parts give the simple local expression per comoving volume $V_c$,
+\begin{equation}\boxed{\frac{S_{\rm WZ}^{\rm FLRW}}{V_c}=\frac{a_D}{8\pi^2}\int\dd\eta\,N\left(\frac{u'}{N}\right)^4.}\label{eq:flrwaction008}\end{equation}
+This is a calculated quantum gravitational source functional, not a new arbitrary $H^4$ postulate. With $u=\log a=\frac12\log(1+\Xi_\sigma)$ it is an explicit natural-invariant action,
+\begin{equation}\boxed{\frac{S_{\rm WZ}^{\rm FLRW}}{V_c}=\frac{11}{46080\pi^2}\int\dd\eta\,\frac{(\Xi_\sigma')^4}{N^3(1+\Xi_\sigma)^4}.}\label{eq:FLRWni008}\end{equation}
+The factor follows from $a_D=11/360$ and $(u')^4=(\Xi_\sigma')^4/[16(1+\Xi_\sigma)^4]$. Importantly $N$ is varied before setting it to unity; $g_{00}=-a^2N^2$ and the physical Hubble rate is $H=u'/(aN)$. The variational energy density is $\rho_q=-a^{-4}V_c^{-1}\delta S_{\rm WZ}/\delta N$. Hence
+\begin{equation}\boxed{\rho_q=\frac{11}{960\pi^2}H^4,\qquad p_q=-\frac{11}{960\pi^2}H^4-\frac{11}{720\pi^2}H^2\dot H.}\label{eq:FLRWstress008}\end{equation}
+The pressure follows from the trace and conservation, with dot physical cosmic time. The same trace is recovered directly by varying $u$. The conformal-state radiation part $C_\rho/a^4$ belongs to the reference state functional and is not generated a second time by this local action. These equations independently reproduce the Chapter 8 anomaly and the Chapter 10 Catalan feedback benchmark. They are valid for arbitrary smooth spatially flat FLRW histories of this free conformal species in the specified scheme; physical EFT backreaction still requires subcutoff curvatures. The bare Einstein lapse constraint plus Eq.~\eqref{eq:flrwaction008} yields the previously calculated modified Friedmann equation. The formal high-curvature root does not become a controlled physical solution by expressing the anomaly as an action. For black-hole collapse, Kerr and general nonconformal geometries, the state-dependent nonlocal functional must still be evaluated by the curved-space CTP calculation; Eq.~\eqref{eq:FLRWni008} cannot be exported as a universal local $\sigma$ interaction.
+
+\section{QN008: The consolidated effective-action target}\label{sec:target008}
+The actual computable content of QGD is now substantially larger than a bare Einstein--Hilbert action. In the same matched normalization, the available contributions are: QGD--120 EH/GHY/F1; renormalized local curvature operators; the vacuum curvature--mass form factors and their causal cuts (QN004--QN006); state-dependent Gaussian influence and Hartree reduction (QN007); the finite-density shear influence and its contact, the first regulated contact exchange, and the conformal anomaly action (QN008). These are alternative expansions or complementary sectors of a single matched matter functional. In particular the FLRW anomaly is a part of the conformal determinant, not an extra source to add if that determinant has already been evaluated; the direct/exchange cumulant is not added in full on top of a Hartree resummation; the thermal correction is the difference from the vacuum kernel already included. The full action remains Eq.~\eqref{eq:fullaction008} with its causal counterpart Eq.~\eqref{eq:ctp007}; the generalized field equations remain Eq.~\eqref{eq:qgdefe} and Eq.~\eqref{eq:ni}. These statements complete specific previously missing action terms and specify their domains. They do not imply a complete interacting, curved-background quantum action has been evaluated.
+
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}\toprule
+Action ingredient & Status after QN008\\\midrule
+QGD Einstein--Hilbert action & Explicit QGD--120 normalization, boundary term and F1 matter action retained.\\
+Causal nonlocal matter action & Gaussian mode trace, retarded and noise kernels, matched vacuum cuts; new exact finite-population shear kernel at all nonzero $q,\omega$ in the flat stationary benchmark.\\
+Interacting matter & Hartree and first exchange contribution from the same contact operator in their respective approximation schemes; finite-density conserving vertex and collision kernels open.\\
+Dynamical curved backgrounds & Prescribed massive pulses; exact massless conformal transport and explicit FLRW anomaly action at arbitrary background amplitude.\\
+Strong fields & Horizon-regular spherical equations and state-dependent functional prescription, not a calculated general strong-field stress.\\
+Additional loops & First contact cumulant explicit; quantum-photon functional and general renormalized higher-loop evaluation outstanding.\\\bottomrule
+\end{tabularx}
+
+
+\section*{Consolidated cross-chapter interpretation and next physical problem}
+\addcontentsline{toc}{section}{Consolidated cross-chapter interpretation and next physical problem}
+This edition incorporates the pre-Chapter-10 R001--R007, G001--G004, QN006 and Q121 results into the relevant earlier chapters, preserving their proof domains. The origin of the natural invariants is the selected spinor-inspired effective geometric structure of Chapter~1. The operative quantum master metric, complete QGD--120 action in Eq.~\eqref{eq:fullaction008}, generalized Einstein equations in Eq.~\eqref{eq:qgdefe}, and Option C in Eq.~\eqref{eq:optionc008} constitute the common dynamical contract. The historical derivative slot is not an active independent correction. Chapter~6's conditional microscopic existence tests remain useful restrictions on possible deeper realizations, not prerequisites for the calculations here. The quantum hierarchy determines corrections to the effective geometry; the independent field measure for quantized gravity, general interacting curved-state kernels and actual higher-loop terms remain open. The master-metric expansion alone does not prove that QGD's physical observables differ from the corresponding metric EFT.
+
+\textbf{Next calculation: the two-body problem.} No new two-body solution is claimed in this edition. The correct starting problem is the common coupled action for two specified sources, with independent regular natural-invariant variations, causal state/boundary data and the full residual, rather than superposing individual Schwarzschild natural invariants. Even if metric perturbations add at linear order, $(\sigma_1+\sigma_2)\otimes(\sigma_1+\sigma_2)$ contains cross terms; their presence does not derive a force. An independent sector representation can reproduce a linear sum without those algebraic cross terms, so only invariant observables and the complete sourced equations decide their physical meaning. The Newtonian limit, post-Newtonian conservative dynamics, radiation and energy balance must be reproduced at matching order. The calculated quantum response then supplies explicit perturbative sources. Comparison must use the same matter and renormalization conditions in metric GR/EFT. This establishes a defined starting point for the next research programme without presupposing its outcome.
+
+\section{Conclusions and a bounded research programme}
+The three operative equations are
+\begin{equation}\boxed{\begin{gathered}
+\sigma_a^{(s)}(\hbar)=\sum_{n=0}^\infty\hbar^n\sigma_{a,n}^{(s)},\\
+g_{\mu\nu}(\hbar)=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sigma_a^{(s)}(\hbar)\sigma_b^{(s)}(\hbar)\right],\\
+\frac{\delta\Gamma_{\rm QGD}^{\rm ren}}{\delta\sigma_a^{(s)}}=0,\qquad \Gamma_{\rm QGD}^{\rm ren}=\sum_{n\ge0}\hbar^n\Gamma_n^{\rm ren}.
+\end{gathered}}\end{equation}
+The first and last expansions are formal; the middle metric is the exact operative map. In the formal classical limit with a regular source family and Einstein zeroth-order action, the generalized equations reduce to the EFE. Higher derivatives and nonlocal quantum corrections arise from the quantum action even without a separate derivative slot. The natural invariants carry the calculated response; the master metric expresses its effective geometry. The difference between this framework and a theory with the same metric action is not established solely by expressing the quantum response in these variables.
+
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}
+\toprule
+Proof obligation & Result and remaining boundary\\\midrule
+Master metric at all orders & Exact algebraic expansion and regular formal lift; no general analyticity of all quantum states.\\
+Generalized field equations & Derived chain rule, perturbative recursion, classical limit on the regular branch.\\
+Higher derivative dynamics & Direct one-loop tower explicit; finite matching and additional curvature orders required.\\
+Causal tensor and scalar kernels & Vacuum cuts and remainder theorem; causal Gaussian/Hartree reduction and finite-density shear with contact explicit; general curved-state evaluations open.\\
+Physical benchmarks & Spherical, leading-spin, conformal cosmology, flat tensor, finite-density and returning FLRW pulse tests; explicit conformal anomaly action; general strong-field stress and quantum Kerr open.\\
+Higher quantum orders & Nonlinear feedback calculated in a specific cosmology; first contact-interaction cumulant with exchange explicit in a defined scheme; general independent two-loop and higher inputs open.\\
+Extra quantum information & Smeared clock correlations, reduced scalar noise and history-dependent matter stress; no distinct sector dynamics or new quantum measure derived.\\
+Historical quantum slot & Tested prescriptions not required, not uniquely fixed; preserve original proposal as optional.\\
+Scientific distinction & Regular metric-only dynamics remains equivalent to its matched metric comparator. Dark matter, dark energy and any distinct prediction remain open.\\\bottomrule
+\end{tabularx}
+
+\textbf{Research priorities.} QN007--QN008 supply the causal matter functional and explicit Gaussian/Hartree, finite-density tensor, first-contact exchange and conformal-background terms. The first priority is to evaluate the renormalized stress self-consistently on dynamical and strong-field backgrounds, and to calculate the remaining interaction and higher-loop contributions, keeping the matter model and its state fixed within each comparison. Separate genuine higher-loop contributions from the exact nonlinear feedback of already known terms. Use independently specified energy, pressure, stress and correlation data to test the physical predictions of the natural-invariant description. Investigate additional sector-sensitive observables or dynamics only if a justified physical principle demands them; do not introduce terms simply to force a deviation from GR. Retain the calibrated Newtonian coupling, the classical limit and all conservation checks. An independent realization of Axiom II remains a meaningful deeper research question, not a prerequisite for using these equations.
+
+\appendix
+\section{Verification and provenance}
+The source materials are the canonical Q061 eight-chapter bundle (5 November 2026), Chapter 9 v1.3 (T001--T006), the R002 retarded spectral analysis and QN006 quantum-structure note (1 December 2026) \cite{qgd}. The additional calculations in this chapter are the regular all-order lift recursion, general coefficient recursion and computational grammar, spectral remainder bound and separated-point massive kernel, the Catalan feedback solution and second-order radiation normalization, and the projected correlation/clock analysis. They build on established EFT and stochastic-gravity methods and are not claimed to be unprecedented in the literature. The accompanying Python program uses exact rational coefficients, numerical quadratures, matrix tests and symbolic series. It verifies the coefficient formulas, spectral moments, subtracted dispersion and exact remainder, positive spatial bounds and threshold asymptote, signed lifts, Catalan recursion, FLRW root, clock expansion finite-dimensional covariance congruence, the second-order radiation inversion, inverse-metric series and the residual recursion on an independent polynomial comparison. The results file states the actual assertion count and numerical tolerances. These are mathematical regression checks, not independent physical simulations. No previous chapter is modified. The two figures and CSV files are generated by the same script; the research ZIP contains source, PDF, code, data and integrity hashes.
+
+\textbf{v1.1 verification.} QN007 adds \texttt{verify\_qn007.py} (1,472 assertions; 18 prescribed FLRW pulses plus three refinements), \texttt{verify\_ctp.py} (500 finite-mode Fock, normalization and variance assertions), and \texttt{verify\_spherical.py} (three exact symbolic identities). The original 1,848 v1.0 regression assertions are retained in their separate verification ledger. The new numerical data and figures are generated by the QN007 script. See the separate verification files for tolerances, including the absolute work-error tolerance in small-energy cases. These checks do not prove a causal interacting continuum limit or a self-consistent quantum black-hole solution. No earlier chapter was amended in v1.1. The operative master metric, single quantum-backreaction mechanism and independent renormalized couplings remain unchanged.
+
+\textbf{v1.2 verification.} The new script \texttt{verify\_qn008.py} executed 3,760 assertions: projector traces and positivity, boosted vacuum cut normalization, thermal detailed balance, static pressure identity and soft-limit integral, direct Fock-space exchange checks and symbolic conformal-action variations. Maximum errors are recorded in \texttt{verification\_qn008.txt}; the 1,800 frequency points in \texttt{finite\_density\_shear.csv} and the fifth figure are generated by this script. The prior 3,823 checks are preserved as inherited records (not rerun in v1.2). Counts are mathematical/numerical regression assertions, not independent physical simulations. Section~10.3, abstract, conclusions, contents and verification have been updated; earlier QN004--QN007 calculations remained intact, and Chapters 1--9 were not modified in v1.2. The current v1.3 consolidation now updates their interpretation and relevant results. No general renormalized interacting continuum action or complete strong-field quantum solution has been established.
+
+\clearpage
+\begin{thebibliography}{10}\small
+\bibitem{qgd} QGD, \emph{Canonical Q061 Chapters 1--8}, 5 November 2026; Chapter 9, \emph{Time and Action}, v1.3, T001--T006; R002 and QN006 research notes, 1 December 2026. Internal programme sources.
+\bibitem{bv} A. O. Barvinsky and G. A. Vilkovisky, Covariant perturbation theory (II): Second order in the curvature, general algorithms, \emph{Nucl. Phys. B} \textbf{333}, 471--511 (1990). \href{https://doi.org/10.1016/0550-3213(90)90047-H}{doi:10.1016/0550-3213(90)90047-H}.
+\bibitem{cz} A. Codello and O. Zanusso, On the non-local heat kernel expansion, \emph{J. Math. Phys.} \textbf{54}, 013513 (2013). \href{https://arxiv.org/abs/1203.2034}{arXiv:1203.2034}.
+\bibitem{parker} L. Parker and J. Z. Simon, Einstein equation with quantum corrections reduced to second order, \emph{Phys. Rev. D} \textbf{47}, 1339--1355 (1993). \href{https://doi.org/10.1103/PhysRevD.47.1339}{doi:10.1103/PhysRevD.47.1339}.
+\bibitem{frob} M. B. Fr\"ob, Quantum gravitational corrections for spinning particles, \emph{JHEP} 10 (2016) 051; erratum JHEP 11 (2016) 176. Corrected \href{https://arxiv.org/abs/1607.03129}{arXiv:1607.03129v3}, Eq. (4.6c).
+\bibitem{hu} B. L. Hu and E. Verdaguer, Stochastic Gravity: Theory and Applications, \emph{Living Rev. Relativity} \textbf{11}, 3 (2008). \href{https://doi.org/10.12942/lrr-2008-3}{doi:10.12942/lrr-2008-3}.
+\bibitem{landete} A. Landete, J. Navarro-Salas and F. Torrenti, Adiabatic regularization for spin-1/2 fields, \emph{Phys. Rev. D} \textbf{88}, 061501 (2013). \href{https://doi.org/10.1103/PhysRevD.88.061501}{doi:10.1103/PhysRevD.88.061501}.
+\bibitem{delrio} A. del Rio, A. Ferreiro, J. Navarro-Salas and F. Torrenti, Adiabatic regularization with a Yukawa interaction, \emph{Phys. Rev. D} \textbf{95}, 105003 (2017). \href{https://doi.org/10.1103/PhysRevD.95.105003}{doi:10.1103/PhysRevD.95.105003}.
+\bibitem{thermalfermion} \emph{Energy-momentum correlators of fermions at finite temperature and density}, Phys. Rev. D \textbf{110}, 116002 (2024). \href{https://doi.org/10.1103/PhysRevD.110.116002}{doi:10.1103/PhysRevD.110.116002}. General finite-temperature stress-correlation context, not the derivation of the new shear formulas.
+\bibitem{wz} \emph{Broken scale invariance and the regularization of a conformal sector in gravity with Wess--Zumino actions}, Phys. Lett. B (2023), 138003. \href{https://doi.org/10.1016/j.physletb.2023.138003}{doi:10.1016/j.physletb.2023.138003}. Background on the anomaly-induced difference of actions.
+\end{thebibliography}
+\end{document}

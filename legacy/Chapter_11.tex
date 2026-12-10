@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\setlist{nosep}
+\usepackage{mathtools}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}\fancyhf{}\lhead{QGD $\vert$ Chapter 11}\rhead{Consolidated v1.0}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\D}{\mathcal D}\newcommand{\G}{\mathcal G}\newcommand{\XiG}{\boldsymbol\Xi}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\sg}{\sigma}\newcommand{\dd}{\mathrm d}
+\setcounter{chapter}{10}
+\begin{document}
+\chapter{Spinorial Dynamics of Gravitation}
+\begin{center}\small Replacement Chapter 11 --- consolidated v1.0\\2 December 2026 $\cdot$ F001--F010 $\cdot$ Classical and quantum-effective correspondence\end{center}
+\noindent\textbf{Status.} This chapter consolidates the spinor-first investigation, not the former two-body/PN chapter. The 1 December 2026 canonical Chapters 1--10 remain unchanged. Results are distinguished as exact derived identities on stated domains, known gravitational reductions integrated into QGD, numerical verification, or open physical hypotheses. The gravitational spinors introduced here are commuting auxiliary generating coordinates unless otherwise stated. No independent quantization of these coordinates or microscopic derivation of gravity is claimed.
+
+\paragraph{Abstract.} The QGD natural-invariant frame may be reconstructed from spinorial generating variables. A common flat differential generator produces optical and gradient seeds; several symmetry classes admit exact nonlinear reconstruction from linear or coupled low-dimensional equations. A direct current promotion from the Chapter 1 Dirac block structure, combined with signed paired sectors, represents arbitrary local Lorentzian metrics on regular patches. Its pullback of the Chapter 10 action is equivalent to the complete metric-mediated dynamics. A field-dependent Clifford factorization gives a general constrained first-order evolution of current derivatives. Algebraic, differential, source and quantum compatibility tests select when simpler generating laws suffice. The first explicit quantum applications use the subtracted massive Dirac tensor form factor for a null beam and a universal anomaly variable for constant-equation-of-state FLRW. These establish solution-generation methods, not independent microscopic gravity or a demonstrated advantage over optimized GR.
+\section*{Chapter overview and principal results}
+The physical motivation is the stationary and radiative response of a common collective gravitational field, with geometry an effective description. The mathematical result of this chapter is a complete regular \emph{effective} generating architecture; it is not a derivation of the physical collective field from microscopic matter. The distinction between $F_{\rm phen}$ and $F_{\rm micro}$ established in Chapter 6 is maintained throughout.
+\begin{align*}
+\sigma_a^{(s)}&=\overline\psi_s\gamma_a\psi_s,\\
+\Xi_{sa}&=L_*\mathcal D_{\sigma,-}[(\overline\psi_s\gamma_a\psi_s)\xi],\\
+\mathcal D_{\sigma,+}\boldsymbol\Xi&=\mathcal N_G[\sigma,\boldsymbol\Xi]+\mathcal J_G[T^{\rm eff}],\\
+g(\hbar)&=\mathcal G[\sigma(\hbar)].
+\end{align*}
+The independently varied regular spinorial Euler law is $\Pi^{ab}\sigma_b^{(s)}\gamma_a\psi_s=0$. The Euler and differential systems are related formulations of the same metric-mediated action, not independent forces. The general equation is constrained and gauge-fixed, not a new covariant Dirac equation on elementary fermions. In special sectors the simpler equation $\mathcal D_+\psi_V=0$ can generate exact nonlinear geometry once the reconstruction and complementary equations are satisfied. This division between simple generating dynamics and nonlinear reconstruction is the chapter's central theme.
+
+\noindent\textbf{Reading order.} Sections 11.1--11.2 establish conventions and restricted seeds; 11.3--11.5 establish general evolution, physical radiative quantities and chiral alternatives; 11.6--11.7 connect the original spinor to the natural invariants and their dynamics; 11.8--11.10 select reductions and calculate quantum responses; the final sections consolidate physical interpretation, interchapter correspondence and scientific limits.
+
+\noindent\textbf{Scope markers.} Exact identities and equivalences are stated with their hypotheses. Benchmark calculations verify those identities or evolve restricted initial data. A classical metric representation, a fitted response coefficient and a conditional microscopic construction must not be confused with a physical derivation. F011--F014 belong to the resumed Chapter 6 $F_{\rm micro}$ programme; they are not treated as completed Chapter 11 microscopic results.
+
+\section{Foundational conventions and objective}
+The theory retains the fixed reference coframe $T^a{}_{\mu}$, $\eta_{ab}=\operatorname{diag}(-1,1,1,1)$, signed sector labels $s_s=-\varepsilon_s$, and the operative Chapter 10 master metric (10.2.3):
+\begin{equation}\label{master}
+\boxed{g_{\mu\nu}(\hbar)=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sum_{n\geq0}\hbar^n\sum_{k=0}^n\sigma^{(s)}_{a,k}\sigma^{(s)}_{b,n-k}\right].}
+\end{equation}
+Here $\sigma^{(s)}(\hbar)=\sum_{n\geq0}\hbar^n\sigma_n^{(s)}$. A dimensionless loop marker $\epsilon$ can replace formal powers of $\hbar$ at fixed physical $\hbar$ and couplings. The historical independent derivative slot is inactive; quantum backreaction enters once through the renormalized action. The reference coframe is not the physical vierbein. In natural units the action remains
+\begin{equation}
+\Gamma=\frac{1}{16\pi G_N}\int\sqrt{-g}(R-2\Lambda)\,\dd^4x+S_{\rm GHY}+S_{F1}^{\rm cl}+\sum_{n\geq1}\hbar^n\Gamma_n^{\rm ren}.
+\end{equation}
+The classical matter action and state-dependent renormalized corrections have the split prescribed in Chapter 10. Nonlocal dynamics requires the physical CTP variation. The regular-sector equations are equivalent to the complete residual
+\begin{equation}\label{residual}
+\mathcal E_{\mu\nu}=G_{\mu\nu}+\Lambda_{\rm ren}g_{\mu\nu}-8\pi G_N T^{\rm cl}_{\mu\nu}+\sum_{n\geq1}\hbar^n\mathcal H^{(n)}_{\mu\nu}=0.
+\end{equation}
+Here and below $c=1$ unless restored. $G_N$ is calibrated, not generated by arbitrary spinor normalization. The central problem is to find generating variables for $\sigma$ with an economical differential law; Axiom II remains an independent, unproved correspondence-existence hypothesis, investigated in Chapter 6. The absence of its proof does not invalidate the specified effective dynamics.
+\section{Common flat generating fields (F001--F003)}
+Let $\alpha^i$ be the Dirac Hamiltonian matrices, $\tau_i$ the Pauli matrices, and $\xi=(1,0,0,0)^T$. Then
+\begin{equation}\label{flat}
+\D_{\pm}=\partial_t\pm\alpha^i\partial_i,\qquad \D_+\D_-=\partial_t^2-\Delta,\qquad \psi_V=L_*\D_-(V\xi).
+\end{equation}
+The scalar $V$ may be complex. Its harmonic or wave equation implies a free flat generating equation, but does not by itself imply the Einstein equations. The choice of spinor normalization $L_*$ is a reference length, not a measured gravitational charge.
+\subsection{Optical reconstruction}
+Let $w=x+iy$, $q=z+ia$, $s=(x^2+y^2+q^2)^{1/2}$ on a regular branch, and $Y=w/(s+q)$. The harmonic potential $V=\log[(s+q)/L_*]$ gives $V_z=1/s$, $(\partial_x+i\partial_y)V=Y/s$. The stationary Weyl spinor
+\begin{equation}
+\chi=\frac{(1,Y)^T}{s},\quad \tau\cdot\nabla\chi=0,\quad \mathbf n=\frac{\chi^\dagger\bm\tau\chi}{\chi^\dagger\chi}
+\end{equation}
+is the chiral projection of the generator up to constant normalization. More generally $h(Y)\chi$ for holomorphic $h$ has potential $-\int h(Y)\dd Y/Y$ on local regular patches. In oblate coordinates, $s=r+ia\cos\theta$, $\Sigma=|s|^2$, the congruence $\mathbf n$ is geodesic and shear-free with $\nabla\cdot\mathbf n=2r/\Sigma$. The calibrated vacuum optical reconstruction is
+\begin{equation} k=\dd t+\mathbf n\cdot\dd\mathbf x,\qquad H=M\nabla\cdot\mathbf n,\qquad g=\eta+H k\otimes k.\end{equation}
+It gives Kerr, and Schwarzschild for $a=0$, with $M$ the supplied geometrized mass. The vacuum circularity and trace equations select the amplitude within the specified congruence; the optical rule is not a universal bilinear weight law. A sum of stationary free spinors with distinct centres does not generally preserve the geodesic null direction. Thus the linear seed equation is insufficient for a neutral freely orbiting binary.
+\subsection{Optical and null-sector derivations}
+On a regular branch use $\partial_w=(\partial_x-i\partial_y)/2$, $\partial_{\bar w}=(\partial_x+i\partial_y)/2$. The exact identities are
+\[
+Y_z=-Y/s,\quad Y_w=1/(2s),\quad Y_{\bar w}=-Y^2/(2s).
+\]
+Substitution in $\tau\cdot\nabla[h(Y)(1,Y)^T/s]$ gives zero component by component for holomorphic $h$. Direct differentiation of $V$ gives $\Delta V=0$. The normalized direction is
+\[
+\mathbf n=\left(\frac{rx+ay}{r^2+a^2},\frac{ry-ax}{r^2+a^2},\frac zr\right),
+\]
+where $r$ satisfies $(x^2+y^2)/(r^2+a^2)+z^2/r^2=1$. In the stationary circular Kerr--Schild ansatz, write $\Sigma H=F(r)$. The vacuum trace equation gives $F''=0$, leaving an $r$ term and a constant. The remaining vacuum equation excludes the constant (equivalently, the charge-like piece proportional to $1/|s|^2$ is not harmonic), giving $F=2Mr$. This argument assumes the specified optical congruence and stationary circularity. The spinor equation has not selected $M$ or $a$ from quantum matter. In particular a two-centre sum of free stationary Weyl spinors at the midpoint test of F001 gives $\mathbf n=(2\sqrt2/3,0,-1/3)$ and $(\mathbf n\cdot\nabla)\mathbf n=(1,0,2\sqrt2)/(9d)$, disproving generic null-geodesic composition for that sum. The F001 numerical Ricci tests passed; an attempted unrestricted brute-force symbolic Ricci calculation timed out and is not counted as a verification.
+
+A separate null branch takes $u=t+z$, holomorphic $F(u,x+iy)$ and $\chi=(F,0)^T$. This is a free chiral solution with arbitrary retarded profile in $u$; $H=2\Re F$, $k=\dd u$ and signed covectors $\sigma_\pm=(H\pm b^2)k/(2b)$ give $g=\eta+Hkk$. The only potentially nonzero Ricci component is $-\Delta_\perp H/2$, which vanishes. For $F=A(u)w^2/L^2+iB(u)w^3/L^3$, $R_{uxux}=-2A/L^2+6By/L^3$, $R_{uxuy}=6Bx/L^3$. The optical divergence rule cannot yield this branch because the null rays are parallel. The common generator is a differential identity, not a universal amplitude law.
+\subsection{Harmonic gradients and nonlinear reconstruction}
+For $U(\rho,\zeta)$, $\epsilon_b=+1$ for a static axisymmetric base ($\zeta=z$) and $-1$ for cylindrical dynamics ($\zeta=t$), define $P=U_\rho$, $Q=U_\zeta$. The reduced vacuum equations read
+\begin{align}
+P_\zeta&=Q_\rho, & P_\rho+P/\rho+\epsilon_b Q_\zeta&=0,\\
+K_\rho&=\rho(P^2-\epsilon_b Q^2), & K_\zeta&=2\rho PQ.
+\end{align}
+The first line is the free gradient generator of (\ref{flat}), and the second is integrable on the seed equations. The geometry is
+\begin{equation}
+\dd s^2=e^{2(K-U)}(\dd\rho^2+\epsilon_b\dd\zeta^2)-\epsilon_b e^{2U}\dd y^2+\rho^2e^{-2U}\dd\phi^2,
+\end{equation}
+where $y=t$ or $z$ respectively. This is the known Weyl / Einstein--Rosen reduction. For sums of compatible linear seeds, $K=\sum_i K_i+\sum_{i<j}K_{ij}$, with $\partial_\rho K_{ij}=2\rho(P_iP_j-\epsilon_b Q_iQ_j)$, $\partial_\zeta K_{ij}=2\rho(P_iQ_j+P_jQ_i)$. Nonlinear geometry emerges from quadratic cross terms and exponentiation. The cross terms are not a derivation of quantum interference. Multi-centre static vacuum fields can have axis defects, so the formula is not a neutral binary evolution law.
+\subsection{Examples and the exact cross term}
+The seed spinor has the four-component form $L_*(U_t,0,-U_z,-U_x-iU_y)^T$. On the two symmetry branches the first-order equations for $P,Q$ give $\partial_\zeta K_\rho=\partial_\rho K_\zeta$ by direct substitution; all Ricci components and the converse reduced equations were checked in F002. For the cylindrical regular axis one obtains
+\[
+K(\rho,t)=L_*^{-2}\int_0^\rho s\,\psi_U^\dagger\psi_U\,\dd s,\qquad K_t=2\rho U_\rho U_t.
+\]
+Here $s$ in the integral is a radial integration variable. This is a reconstruction norm, not an elementary spinor probability density. For $U=A J_0(b\rho)\cos(bt)$ the explicit quadrature is
+\[
+K=A^2\left[\frac{(b\rho)^2}{2}(J_0^2+J_1^2)-b\rho J_0J_1\cos^2(bt)\right].
+\]
+For two Curzon seeds with masses $m_1,m_2$ at $z=\pm d$ and $R_\pm^2=\rho^2+(z\mp d)^2$, the cross term is
+\[
+K_{12}=\frac{m_1m_2}{2d^2}\left(\frac{\rho^2+z^2-d^2}{R_+R_-}-1\right).
+\]
+Its middle-axis value is $-m_1m_2/d^2$ and its outer-axis value is zero. This makes the regular-axis obstruction explicit: the formula is not a freely orbiting two-body solution. The ten F002 seed benchmarks also include the Schwarzschild rod, Zipoy--Voorhees, Levi-Civita, uniform and quadratic Weyl potentials, and linear-time and polynomial cylindrical profiles.
+\subsection{Independent twist}
+For $f=e^{2U}$ and twist $\chi_T$, put $A=\dd U$, $B=\tfrac12 e^{-2U}\dd\chi_T$, $W=A+iB$. The reduced Ernst equations on a regular patch are
+\begin{align}\label{ernst}
+\dd A=0,\quad \dd B=-2A\wedge B,\qquad
+\operatorname{div}_{\epsilon_b}A=-2B\cdot_{\epsilon_b}B,\quad
+\operatorname{div}_{\epsilon_b}B=2A\cdot_{\epsilon_b}B,
+\end{align}
+where $\operatorname{div}_{\epsilon_b}A=\partial_\rho A_\rho+A_\rho/\rho+\epsilon_b\partial_\zeta A_\zeta$. The complex gradient encoding $L_*(0,0,-W_\zeta,-e^{i\phi}W_\rho)^T$ for the static case or $L_*(W_\zeta,0,0,-e^{i\phi}W_\rho)^T$ for the cylindrical case packages these equations as a flat Dirac-form system with quadratic nonlinearity. The norm and twist reconstruct
+\begin{align}
+K_\rho&=\rho(A_\rho^2-\epsilon_b A_\zeta^2+B_\rho^2-\epsilon_b B_\zeta^2), & K_\zeta&=2\rho(A_\rho A_\zeta+B_\rho B_\zeta),\\
+\omega_\rho&=-2\epsilon_b\rho B_\zeta/f,&\omega_\zeta&=2\rho B_\rho/f,\\
+\dd s^2&=f^{-1}\big[e^{2K}(\dd\rho^2+\epsilon_b\dd\zeta^2)+\rho^2\dd\phi^2\big]-\epsilon_b f(\dd y+\omega\dd\phi)^2.
+\end{align}
+The integrability identities were checked in F003. Kerr has rank-two norm/twist gradients; in the F003 benchmark $(M,a)=(5,3)$ at prolate $(X,Y)=(3,1/3)$, $A\wedge B=(1/48)\dd X\wedge\dd Y$. The free single-potential branch is $B=0$. In the dynamical cylindrical case, $K_\rho=\rho\psi_W^\dagger\psi_W/L_*^2$, giving an exact integral norm relation when the axis is regular. The target metric $\dd U^2+e^{-4U}\dd\chi_T^2/4$ has curvature $-4$. No invertible pointwise two-coordinate transformation linearizes all independent target degrees into free scalar fields. Nonlocal and correlated-seed constructions are not excluded.
+\subsection{Twist packaging and rank-one geodesics}
+For $P=W_\rho,Q=W_\zeta$, put $C_W=\partial_\rho Q-\partial_\zeta P$. Then the two complex equations are $\operatorname{div}_{\epsilon_b}W=2i B\cdot_{\epsilon_b}W$ and $\dd W=-2i A\wedge B$. On the static branch the four entries of $\mathcal D_+\psi_W/L_*$ are $(-\operatorname{div}W,-e^{i\phi}C_W,0,0)$; on the cylindrical branch they are $(-\operatorname{div}W,0,0,e^{i\phi}C_W)$. These identities exhibit explicitly the quadratic nonlinear source. A target geodesic is $f=\operatorname{sech}(2q)$, $\chi_T=\tanh(2q)$ with harmonic $q$. Direct differentiation gives the geodesic equations $U''+e^{-4U}(\chi_T')^2/2=0$, $\chi_T''-4U'\chi_T'=0$ and unit target speed. The Schwarzschild rod seed $q=\tfrac12\log[(X-1)/(X+1)]$ yields a pure NUT local geometry; the cylindrical seed $q=bt$ yields $f=\operatorname{sech}(2bt)$, $\omega=b\rho^2$ and $K=b^2\rho^2/2$. These two Ricci-flat geodesic reductions do not describe generic twist data or asymptotically flat rotating sources. F003 checked the independent rank-two Kerr equations, including the $K$ and twist quadratures, not just the target geodesic subset.
+\section{General constrained differential dynamics (F004)}
+Let $u_I=g_{\mu\nu}$ be the ten regular quotient coordinates and $E_a=e_a{}^\mu\partial_\mu$ a physical inverse orthonormal frame in an algebraic frame gauge. Define $p_{a,I}=E_au_I$ and $\mathcal B_D p=(p_0,0,-p_3,-p_1-ip_2)^T$. With $\Upsilon_I=L_*\mathcal B_Dp_I$, use $\D_{\sigma,\pm}=E_0\pm\alpha^iE_i$. In harmonic coordinates the Ricci decomposition is
+\begin{equation}
+R_{\mu\nu}=-\frac12 g^{\alpha\beta}\partial_\alpha\partial_\beta g_{\mu\nu}+Q^{\rm Ric}_{\mu\nu}+g_{\lambda(\mu}\partial_{\nu)}C^\lambda,\qquad C^\lambda=g^{\alpha\beta}\Gamma^\lambda_{\alpha\beta}=0.
+\end{equation}
+Set $S=2Q^{\rm Ric}-16\pi G_N(T-\tfrac12g\Tr_gT)-2\Lambda g$, $V^\nu=\eta^{ab}e_a{}^\mu\partial_\mu e_b{}^\nu$, and $[E_a,E_b]=c_{ab}{}^d E_d$. The exact differential law is
+\begin{align}\label{F004}
+\frac{\D_{\sigma,+}\Upsilon_I}{L_*}={}&-(S_I+V^\nu\partial_\nu u_I)\xi+\sum_i\alpha^i\xi c_{i0}{}^d p_{d,I}\nonumber\\&-\sum_{i<j}\alpha^i\alpha^j\xi c_{ij}{}^d p_{d,I}.
+\end{align}
+The seven real Clifford column directions encode one divergence and six curl equations and have real rank seven. Projection gives a symmetric-hyperbolic wave reduction with speeds $-1,0,0,1$ in the normal frame. The full Clifford symbol obeys $\det\mathcal P(k)=(g^{\mu\nu}k_\mu k_\nu)^2$. The initial derivative, harmonic and Einstein constraints, as well as the consistent matter equations and boundary data, are essential. With conserved total stress, harmonic constraint propagation is inherited from harmonic GR. Physical radiation has two polarizations, not additional spin-half modes. This is an invertible encoding of a standard first-order wave reduction, not a reduction of its forty real derivative variables. F004 tested arbitrary metric jets and homogeneous initial-data evolutions. A generic fixed-flat principal symbol cannot represent all curved physical propagation through a smooth local finite-jet map alone.
+\subsection{Explicit first-jet residual and constraint proof}
+For reproducibility, define the lower-index Christoffel symbol $L_{lmn}=(\partial_m g_{ln}+\partial_n g_{lm}-\partial_l g_{mn})/2$ and $\Gamma^k{}_{mn}=g^{kl}L_{lmn}$. Put
+\[
+F^l{}_m=(\partial_mg^{ij})\Gamma^l{}_{ij}+g^{ij}(\partial_mg^{lk})L_{kij}.
+\]
+A first-jet formula for $Q^{\rm Ric}$ is
+\begin{align*}
+Q_{mn}^{\rm Ric}={}&(\partial_k g^{kl})L_{lmn}-(\partial_n g^{kl})L_{lmk}
++\Gamma^k{}_{kl}\Gamma^l{}_{mn}\\
+&-\Gamma^k{}_{nl}\Gamma^l{}_{mk}-\tfrac12(g_{ln}F^l{}_m+g_{lm}F^l{}_n).
+\end{align*}
+For independent one-forms $p_{a,I}$, expand $\mathcal D_{\sigma,+}\mathcal B_Dp$. Its scalar coefficient is $E_0p_0-\sum_i E_ip_i$; the coefficients multiplying $-\alpha^i\xi$ are $E_0p_i-E_ip_0$ and those multiplying $-\alpha^i\alpha^j\xi$ are $E_ip_j-E_jp_i$ for $i<j$. The seven real directions are independent. Equation (\ref{F004}) is therefore equivalent to the divergence equation and all six curl equations $E_ap_b-E_bp_a=c_{ab}{}^dp_d$. With $E_0u=p_0$ and compatible initial derivatives, $p=\dd u$ on a simply connected patch. The projected evolution reads
+\begin{align}
+E_0 u_I&=p_{0,I},\\
+E_0 p_{0,I}&=\sum_i E_i p_{i,I}-S_I-V^\mu p_{\mu,I},\\
+E_0 p_{i,I}&=E_i p_{0,I}+c_{0i}{}^d p_{d,I}.
+\end{align}
+The spatial derivative constraints propagate: for $w=p-\dd u$, $i_{E_0}w=0$ and the curl equation along $E_0$ gives homogeneous transport with coefficient errors linear in $w$ if frame derivatives off shell are computed from $p$. Harmonic constraints propagate under the reduced Einstein equations by the contracted Bianchi identity and conserved total stress. Their initial values and normal derivatives are fixed by compatible gauge and Einstein constraint data. The principal matrices of the projected real derivative system are symmetric in the normal frame; there are two zero-speed transverse derivative-constraint modes and the speeds $\pm1$. The full four-complex-component Clifford determinant quoted above is not the determinant of that projected system. With the ten potential variables included the normal evolution has ten additional advected variables. No spin-half matter excitations are implied.
+
+\subsection{Static and radiative response of one field}
+At first order about a regular Minkowski representative, the trace reversal $\bar h=h-\eta\operatorname{tr}h/2$ satisfies
+\[
+(\partial_t^2-\Delta)\bar h_{\mu\nu}=16\pi G_N T_{\mu\nu},\qquad \partial^\mu\bar h_{\mu\nu}=0.
+\]
+For retarded boundary conditions the solution is $\bar h_{\mu\nu}=4G_N\int T_{\mu\nu}(t-|\mathbf x-\mathbf y|,\mathbf y)\dd^3y/|\mathbf x-\mathbf y|$ plus allowed free data. The Fourier response at $z=|\mathbf k|^2-(\omega+i0)^2$ is
+\[
+\widetilde h_{\mu\nu}=\frac{16\pi G_N}{z}(\widetilde T_{\mu\nu}-\tfrac12\eta_{\mu\nu}\widetilde T_{\rm tr}).
+\]
+For stationary dust, $h_{00}=h_{ii}=8\pi G_N\rho/k^2$ (no sum on $i$). A point mass has $h_{00}=2G_NM/r$, hence $\Phi=-h_{00}/2$ and inward acceleration $-\nabla\Phi$. The same operator has the massless radiative pole and a TT source $16\pi G_N T^{TT}/z$. A static solution is off shell in Fourier space and does not continuously radiate. It is a stationary response, not literally a freely propagating wave at zero frequency. This is compatible with the original collective wave-field interpretation, but it follows from the effective action; deriving this common response independently is the Chapter 6 $F_{\rm micro}$ obligation. An ordinary massive wave has static Yukawa suppression and an ordinary spin-half mode is insufficient for helicity two.
+\section{Physical curvature, energy and source (F005)}
+The Weyl spinor has five complex components; its electric and magnetic spatial parts combine as $\mathcal W_{ij}=E_{ij}+iB_{ij}$. The exact Bianchi source equation on the Einstein--matter branch is
+\begin{equation}
+\nabla^\alpha C_{\alpha\beta\gamma\delta}=4\pi G_N(\nabla_\gamma\widehat T_{\beta\delta}-\nabla_\delta\widehat T_{\beta\gamma}),\qquad \widehat T_{\mu\nu}=T_{\mu\nu}-\tfrac13Tg_{\mu\nu}.
+\end{equation}
+A massless two-component Weyl spinor polarization carries helicity magnitude $1/2$, whereas radiation carries helicity magnitude $2$. The line-bundle transition winding is multiplied by four by the symmetric fourth power. A single pure fourth power has algebraically special curvature (rank-one quartic catalecticant); it cannot represent every symmetric Weyl spinor. Five fixed independent coherent directions with distinct projective ratios span the five complex coefficients by a Vandermonde system. This is an algebraic decomposition, not four physical fermions composing a graviton.
+
+For general weak-field TT radiation, $D=\sqrt{-\Delta}$ and $Z=D h^{TT}+i\dot h^{TT}$ give
+\begin{equation}
+ i\partial_t Z=D Z-16\pi G_N T^{TT},\qquad E_{\rm rad}=\frac{1}{64\pi G_N}\int Z^*_{ij}Z_{ij}\,\dd^3x.
+\end{equation}
+This norm follows from the quadratic Einstein action and has exchange law $\dot E_{\rm rad}=\tfrac12\int\dot h_{ij}^{TT}T_{ij}^{TT}\dd^3x$. Zero modes and constrained gravitational fields are separate. The nonlocal $D$ is not a local ordinary Dirac operator. This is economy relative to unreduced metric evolution, not a gain over standard TT GR. The exact spherical fixed-null source equation derived in F005 is extended in Section~\ref{wide} below.
+\subsection{Physical helicity, source and energy verification}
+A spinor polarization on the sphere of null directions is a section of a line bundle; its patch transition has winding one in magnitude. The symmetric fourth power has winding four and transforms with helicity magnitude two. A linear global helicity-preserving identification is impossible. A pure symmetric fourth power has rank-one catalecticant; the quartic $x^4+y^4$ has rank two, giving an immediate counterexample. Five fixed projective ratios $0,\pm1,\pm2$ provide an invertible Vandermonde expansion of any binary quartic. These are representation facts, not a constituent-graviton model.
+
+The action for the physical linear TT field is
+\[
+S_{TT}=\int\dd^4x\left[\frac{\dot h_{ij}^{TT}\dot h_{ij}^{TT}-\partial_kh_{ij}^{TT}\partial_kh_{ij}^{TT}}{64\pi G_N}+\tfrac12h_{ij}^{TT}T_{ij}^{TT}\right].
+\]
+The equation for $Z$ follows by substituting $\ddot h=-D^2 h+16\pi G_N T^{TT}$; self-adjointness of $D$ gives the energy exchange stated above. The zero-mode sector is separately fixed. F005 tested 24 conserved time-dependent Fourier sources, 744 samples; maximum discrepancy $3.66\times10^{-11}$ and harmonic constraint residual $2.59\times10^{-15}$. This is a check of the physical projection, not an independent microscopic derivation.
+
+For a spherical ingoing null geometry $H=2m(v,r)/r$, $v=t+r$, use $m_r=4\pi G_Nr^2\rho$, $m_v=4\pi G_Nr^2 j$, $m_{rr}=-8\pi G_Nrp_\perp$. Compatibility gives $\partial_v(r^2\rho)=\partial_r(r^2 j)$, $p_\perp=-\rho-r\rho_r/2$. The flat generator satisfies
+\[
+\mathcal D_+\psi_H=16\pi G_NL_*(p_\perp-r\rho_v)\xi.
+\]
+The density and flux equations are still required. In particular Vaidya with $m=m(v)$ solves the flat seed equation for $r>0$ yet has $R_{vv}=2m'(v)/r^2$ there when $m'\ne0$, corresponding to nonzero null stress. A free seed equation alone is not a vacuum selector. Maxwell with $F_{vr}=Q_e/r^2$ gives $m=M-Q_e^2/(2r)+\Lambda r^3/6$ in geometrized charge units. Fixed-null amplitudes can add under compatible sources, not arbitrary independent null congruences.
+\section{Connection and frame (F006)}
+The chiral forms $\Sigma^i=i e^0\wedge e^i-\epsilon^i{}_{jk}e^j\wedge e^k/2$ satisfy $\Sigma^i\wedge\Sigma^j=-2i\delta^{ij}\operatorname{vol}_g$. The torsion-free chiral connection obeys $\dd_A\Sigma=0$ and $F=\dd A+A\wedge A$ with the usual Lie algebra product. In a regular Einstein branch $F=M\Sigma$, $M=\mathcal W+\Lambda I/3$. Given $F^i\wedge F^j=X^{ij}\nu$ with an auxiliary volume form $\nu$, a consistent square-root branch and nonzero $\Lambda$ yield
+\begin{equation}
+\Sigma=\frac{\Tr\sqrt X}{\Lambda} X^{-1/2}F,\qquad \dd_A[(\Tr\sqrt X)X^{-1/2}F]=0.
+\end{equation}
+This known pure-connection formulation requires nondegeneracy and Lorentzian reality conditions. At $\Lambda=0$ curvature alone does not fix the scale; flat and algebraically special curvatures may be singular. Matter curvature requires a mixed chiral block $\Phi$ determined by trace-free Ricci stress and $R=4\Lambda-8\pi G_N T$. Naive vacuum curvature reconstruction of dust FLRW gives a relative lapse squared $1/4$, not the physical cone. F006 verified anisotropic connection-first vacuum evolution and coupled connection--frame evolution with collisionless massive and massless kinetic ensembles. A full metric/connection state cannot universally be eliminated; the coupled homogeneous system still evolves six real gravitational variables.
+\subsection{Curvature reconstruction and matter restrictions}
+Define the Urbantke density $U_{mn}(F)=\epsilon_{ijk}\epsilon^{abcd} F^i{}_{ma}F^j{}_{bc}F^k{}_{dn}/12$. In the chosen orientation $U(\Sigma)=i\det(e)g$ and $U(F)=\det(M)U(\Sigma)$. With $\Lambda=0$ a constant scaling $g\mapsto ag$ leaves $A,F$ unchanged. For flat FLRW the chiral split is $F=[(A_0+B_0)/2]\Sigma+[(B_0-A_0)/2]\bar\Sigma$ with $A_0=\ddot a/a$, $B_0=H^2$. Its vacuum Urbantke reconstruction is singular at $A_0=0$ (coasting), and for dust has the wrong cone. The general curvature operator includes trace-free Ricci $S_{ab}=8\pi G_N(T_{ab}-Tg_{ab}/4)$ in its mixed chiral block, a rank-nine real mapping verified in F006. Keep the frame and matter constraints rather than imposing the vacuum connection map on generic sources.
+\subsection{Actual connection-first evolution}
+For diagonal Bianchi I, $\dd s^2=-N^2\dd\tau^2+\sum_i b_i^2(\dd x^i)^2$, set $H_i=\dot b_i/(Nb_i)$, $k_i=b_iH_i$. On a positive vacuum branch $A^i=ik_i\dd x^i$, $F^i=i\dot k_i\dd\tau\wedge\dd x^i-k_jk_k\dd x^j\wedge\dd x^k$. Let $x_i=\log k_i$, $v_i=\dot x_i$, $K=\prod_i k_i$. The known pure-connection Lagrangian is proportional to $K(\sum\sqrt{v_i})^2/\Lambda$. The momenta $p_i=K\sum_j\sqrt{v_j}/\sqrt{v_i}$ satisfy equal derivatives, so differences $d_i$ are constants. In gauge $\sum x_i=\tau$, solve the monotone equation
+\[
+\sum_i\frac1{z+d_i}=e^{-\tau},\quad z>-\min_i d_i.
+\]
+Then $p_i=z+d_i$, $M_i=\Lambda e^\tau/p_i$, $v_i=M_i^2/\sum_jM_j^2$, $H_i=\sqrt{\prod_jM_j}/M_i$, $b_i=k_i/H_i$, $N=\sqrt{\prod_jM_j}/\sum_jM_j^2$. Integrate $\dot x_i=v_i$ and $\dot t=N$. This construction is restricted to the stated positive expanding branch. In F006, 24 independent initial data sets and 31 samples per set agreed with independent Einstein evolution (maximum $H$ discrepancy $2.06\times10^{-12}$). The optimized standard Bianchi I solution is also economical.
+
+For collisionless kinetic matter, use fixed comoving momenta $q_{ni}$ and nonnegative weights $w_n$ arranged with zero net momentum. Define $\mathcal P_i=b_jb_k$, $b_i=\sqrt{\prod\mathcal P}/\mathcal P_i$, $E_n=\sqrt{m_n^2+\sum_i(q_{ni}/b_i)^2}$. The stress and actual evolution are
+\begin{align*}
+\rho&=\frac{\sum_n w_nE_n}{\prod b_i},&\pi_i&=\frac{\sum_nw_n(q_{ni}/b_i)^2/E_n}{\prod b_i},\\
+\dot{\mathcal P}_i&=N\mathcal P_i(H_j+H_k),&\dot k_i&=Nb_i[\Lambda+4\pi G_N(\rho+2\pi_i-\sum_j\pi_j)-H_i(H_j+H_k)].
+\end{align*}
+Stress conservation is $\dot\rho=-N\sum_i H_i(\rho+\pi_i)$; initial constraint $\sum_{i<j}H_iH_j=\Lambda+8\pi G_N\rho$. The mixed chiral curvature components are $\Phi_i=2\pi G_N(\rho-2\pi_i+\sum_j\pi_j)$. The 12 F006 kinetic ensembles evolve their own stress, rather than receiving a prescribed metric. The maximum comparison error was $1.64\times10^{-12}$. This is a controlled kinetic approximation and homogeneous evolution, not a full interacting quantum-matter simulation.
+\section{Original spinorial promotion and action (F007)}
+The full Chapter 1 four-mode matrix has blocks $\left(\begin{smallmatrix}I&-\tau\cdot\zeta\\\tau\cdot\zeta&I\end{smallmatrix}\right)$ with determinant $(1+|\zeta|^2)^2$. Arbitrary mode coefficients absorb changes of basis. A chosen positive-energy block structure supplies a more concrete regular current chart:
+\begin{equation}\label{current}
+\psi=A\begin{pmatrix}\chi\\(\bm\tau\cdot\bm\zeta)\chi\end{pmatrix},\quad \chi^\dagger\chi=1,\quad J^a=\bar\psi\gamma^a\psi=|A|^2(1+|\zeta|^2,2\bm\zeta).
+\end{equation}
+For arbitrary future timelike $J^a=(j,\mathbf v)$, $w=(j^2-|\mathbf v|^2)^{1/2}$, $|A|^2=(j+w)/2$ and $\bm\zeta=\mathbf v/(j+w)$. This recovers the original momentum ratio with an arbitrary reference mass $m_*$ and $p^a=m_*J^a/w$. The physical source is not this arbitrary reference mass or spinor norm. The defining promotion in this chapter is
+\begin{equation}\label{promotion}
+\sigma_a^{(s)}=\bar\psi_s\gamma_a\psi_s.
+\end{equation}
+Choose four independent future timelike covectors as rows of a constant invertible matrix $C=bB$ with $b$ sufficiently large on a bounded patch. For an internal symmetric deformation $h$, put
+\begin{equation}\label{paired}
+P=\tfrac14 C^{-T},\quad J=C+Ph,\quad Y_+=J,\quad Y_-=2C-J,\quad Y_+^T Y_+-Y_-^T Y_-=h.
+\end{equation}
+All rows remain strictly timelike on the selected patch; each admits (\ref{current}). Only four positive current generators need be independent on the paired section; $C^T(J-C)$ symmetric leaves ten coordinates. With $n\leq4$ independent anchors the paired differential rank is $10-(4-n)(5-n)/2$, so four are necessary for full rank in this architecture. This is not a universal minimum over other differential representations. The spinorial phases and spin orientations in a current fibre do not supply new metric degrees of freedom.
+
+For independently varied regular sectors, the action chain rule gives
+\begin{equation}\label{euler}
+\frac{1}{\sqrt{-g}}\frac{\delta\Gamma}{\delta\bar\psi_s}=2s_s\Pi^{ab}\sigma_b^{(s)}\gamma_a\psi_s,\qquad \Pi^{ab}=\frac{T^a{}_{\mu}T^b{}_{\nu}}{\sqrt{-g}}\frac{\delta\Gamma}{\delta g_{\mu\nu}}.
+\end{equation}
+For real $V^a=\Pi^{ab}\sigma_b$ the equation $V^a\gamma_a\psi=0$ implies $V^2=0$ by Clifford squaring and $V\cdot\sigma=0$ by multiplying the adjoint. Strict timelikeness forces $V=0$. Spanning currents imply $\Pi=0$. For the paired section use the full-rank constrained chain rule, not independent sector variation after restricting. Thus the regular spinorial equations are equivalent to the Chapter 10 equations. The local arbitrary phase invariance of the bilinear map, and the failure of homogeneous free flat Dirac evolution to generate required affine radiation-FLRW currents, preclude identifying this pullback with an ordinary free Dirac kinetic equation. Additional independently justified dynamics would be needed for a physical spinor law.
+\subsection{Regularity, normalization and the current fibre}
+For the chosen future-timelike $J=(j,\mathbf v)$ the identities $1-|\zeta|^2=2w/(j+w)$ and $2|A|^2\zeta=\mathbf v$ prove the inversion. The reference spinor orientation $\chi$ and arbitrary phase do not enter $J$. The original Chapter 1 momentum chart is recovered with $p^0=m_*j/w$ and $\mathbf p=m_*\mathbf v/w$. Constant reference lengths and masses merely set dimensions of the auxiliary fields. In particular the bilinear is normalized to dimensionless $\sigma$ and is not a physical number density. The four-row anchor $B$ can be chosen with rows $(-2,0,0,0),(-2,1,0,0),(-2,0,1,0),(-2,0,0,1)$. Strict timelikeness is an open condition, preserved for sufficiently large $b$ on each bounded patch. The rank theorem follows by putting the $n$-dimensional row span of the anchors into a coordinate subspace: the missing symmetric block has size $(4-n)\times(4-n)$, hence dimension $(4-n)(5-n)/2$. The full-rank paired section is not the only possible regular section.
+
+For homogeneous free massive Dirac dynamics $i\partial_t\psi=m_*\beta\psi$, the spatial current satisfies $\ddot J_i=-4m_*^2J_i$. In a fixed Cartesian reference the radiation FLRW chart has $a^2$ affine in proper time and the paired currents include affine nonconstant spatial components. This fails the massive oscillator condition and the massless constant-spinor equation. Local phase invariance of the metric action further precludes deriving the ordinary unmodified Dirac kinetic law simply by varying that action. The construction is deliberately not a microscopic identification of $\psi_s$ with the quantum field of Chapter 1.
+\section{Unified current and differential hierarchy (F008)}
+In a constant reference chart, $h=g-\eta$, so the current wave equation is $g^{\mu\nu}\partial_\mu\partial_\nu J=PS$. Define
+\begin{align}\label{bridge}
+\Xi_{sa}&=L_*\D_{\sigma,-}(J_{sa}\xi)=L_*\D_{\sigma,-}[(\bar\psi_s\gamma_a\psi_s)\xi],\\
+p_{c,sa}&=2\operatorname{Re}(\bar\psi_s\gamma_a E_c\psi_s).
+\end{align}
+Then $\Xi_{sa}=P_s{}^\mu\Upsilon_{\mu a}$, with the inverse $\Upsilon=4C^T\Xi$. The combined equation is
+\begin{equation}\label{main}
+\boxed{\D_{\sigma,+}\XiG=\mathcal N_G[J,\XiG]+\mathcal J_G[T]},\qquad \mathcal J_G=16\pi G_N L_* P(T-\tfrac12 g\Tr_g T)\xi.
+\end{equation}
+The explicit right-hand side is (\ref{F004}) with $S_I\mapsto(PS)_{sa}$ and $u_I\mapsto J_{sa}$. It acts on derivative spinors, not directly on $\psi_s$. A variable reference coframe contributes known product-rule terms upon differentiating $J=C+P(T^{-T}gT^{-1}-\eta)$. Nonharmonic coordinates retain the contracted Christoffel derivative term. For example usual Schwarzschild Kerr--Schild coordinates are not harmonic. The general system evolves ten independent current coordinates and forty real derivative variables, equivalent to the wave reduction. F008 homogeneous initial-data tests independently reproduced Kasner and radiation FLRW.
+
+Writing $J=w u$, $u\cdot u=-1$, $\mathcal L_g=g^{\mu\nu}\partial_\mu\partial_\nu$ and $\mathcal L_gJ=S_J$, the weight and direction satisfy
+\begin{align}
+\mathcal L_gw&=-u\cdot S_J-wg^{\mu\nu}\partial_\mu u\cdot\partial_\nu u,\\
+w(1+u\otimes u^\flat)\mathcal L_gu&=(1+u\otimes u^\flat)S_J-2g^{\mu\nu}\partial_\mu w\partial_\nu u.
+\end{align}
+The coupled equations explain why even linear current dynamics need not imply linear equations for the weight and direction. The weights are representation coordinates, not individual observable energy densities.
+
+For the quantum hierarchy, $\psi_s=\sum_n\hbar^n\psi_{s,n}$ implies $\sigma_{a,n}=\sum_{k=0}^n\bar\psi_{s,k}\gamma_a\psi_{s,n-k}$ in (\ref{master}). On the regular paired section $J_n=P g_n$ for $n\geq1$ in a fixed Cartesian reference. The frame also varies: $\Xi_n=L_*\mathcal B_D[\sum_{k=0}^n e_{c,k}{}^\mu\partial_\mu J_{n-k}]$. Thus at first order the left side of (\ref{main}) is $\D_{\sigma,0,+}\Xi_1+\D_{\sigma,1,+}\Xi_0$. Use $T^{\rm eff}=T^{\rm cl}-(8\pi G_N)^{-1}\sum_n\hbar^n\mathcal H^{(n)}$ once in the source. Order reduction uses the Chapter 10 linearized coupled operator at each order and does not assert hyperbolicity of an untruncated higher-derivative theory.
+\subsection{Recovering the restricted generating sectors}
+For a parallel pp-wave $h=Hkk^T$ with constant $k$, $J=C+(Pk)k^TH$ and the flat derivative encoding is $\Xi^{\rm flat}_{sa}=(Pk)_sk_a\psi_H$. Thus vacuum harmonic transverse profiles obey a common free spinorial equation; a prescribed null stress gives $\mathcal D_+\Xi^{\rm flat}_{sa}=16\pi G_NL_*(Pk)_sk_a\mu\xi$. This is a reduced flat generator, not an assertion that the general curved frame operator is identical to the flat one. For a nonlinear metric reconstruction $g=\mathcal G(q)$ the wave operator obeys the exact chain rule
+\[
+\mathcal L_g g_{\mu\nu}=\mathcal G_{\mu\nu,A}\mathcal L_gq^A+\mathcal G_{\mu\nu,AB}g^{\alpha\beta}\partial_\alpha q^A\partial_\beta q^B
+\]
+when $\mathcal G$ has no explicit coordinate dependence; quadratures and coordinate terms otherwise require differentiation as well. Thus free seed dynamics need not imply a free current equation. For Einstein--Rosen $U=at$, $g_{zz}=e^{2at}$ obeys $\partial_t^2g_{zz}=4a^2e^{2at}$ despite the linear seed. Schwarzschild in the standard Kerr--Schild chart has $C^\mu=2M k^\mu/r^2$, so its free optical generator cannot be directly identified with the harmonic reduction without retaining gauge terms. Curvature and connection follow by reconstructing the physical frame from the current. In the linear TT sector $Z=4\operatorname{TT}[(\sqrt{-\Delta}+i\partial_t)C^T\delta J]$; this projection is physical, unlike the arbitrary generating-current norm.
+
+For $J=wu$ with $w>0$, the current chart gives $w=|A|^2(1-|\zeta|^2)$ and $u=(1+|\zeta|^2,2\zeta)/(1-|\zeta|^2)$. Weight and direction equations above follow from $u\cdot\partial u=0$ and $u\cdot\mathcal L_g u=-g^{\mu\nu}\partial_\mu u\cdot\partial_\nu u$. The formal $n$th-order coefficient of the original spinor is obtained by differentiating its regular inverse current chart; a quantum correction to geometry entails both a correction to this current and to the propagation frame. No new quantum mechanism or independently quantized gravitational spinor is inserted.
+\section{Selection theorems for simpler generating laws (F009)}
+For $g=\eta+HQ$ with fixed real symmetric $Q$, an affine inverse for arbitrary amplitude requires and is implied by $Q\eta^{-1}Q=0$. The self-adjoint nilpotent $\eta^{-1}Q$ has totally null image, of dimension at most one. Thus $Q=s k\otimes k$ for null $k$ in the nonzero case. Multiple independently variable affine inverse directions must share the same null line, since real nonparallel Lorentzian null covectors are not orthogonal. This is a theorem about affine inverses, not an exclusion of nonlinear reductions. Counter-propagating vacuum pp waves naively added can have nonzero Ricci; F009 found $R=74/121$ at the test point for $H_1=(x^2-y^2)/4$, $H_2=(x^2-y^2)/3$.
+
+A $v$-independent pp profile $g=-2\dd u\dd v+\dd x^2+\dd y^2+H\dd u^2$ is exactly vacuum iff $\Delta_\perp H=0$. An unrestricted profile also requires $H_{vv}=H_{vx}=H_{vy}=0$. Free flat wave evolution alone fails: $H=v^2$ satisfies the flat wave equation but $R_{uv}=-1$. In the parallel branch with Gaussian electromagnetic units and geometrized $G_N=1$, Maxwell $A=\phi\dd u$ gives $\Delta_\perp\phi=0$, $\Delta_\perp H=-4|\nabla_\perp\phi|^2$, hence $H=H_{\rm free}-2\phi^2$. A rationalized electromagnetic amplitude instead gives $-8\pi G_N\phi^2$. Gauge changes of $\phi$ may be compensated by the harmonic seed. In the static conformastatic electrovac branch $g=-e^{2U}\dd t^2+e^{-2U}\dd\mathbf x^2$, field equations force $U_i U_j=e^{-2U}\phi_i\phi_j$ and $\phi=\phi_0\pm e^U$ locally, yielding $\Delta e^{-U}=0$. Removing Maxwell matter in this ansatz forces $U$ constant. This is the Majumdar--Papapetrou cancellation, not a free neutral multibody solution.
+
+Stationary rank-one Ernst solutions on a regular patch have geodesic image in the negative-curvature target; arc length is harmonic. Conversely a harmonic seed and affine target geodesic solve the reduced equations. A universal pointwise map of arbitrary independent harmonic seeds into that target would be covariantly affine; its commuting derivatives force rank at most one by target curvature. This explains the difference between rank-two Kerr in Ernst variables and its special complex optical generator. Finally restricted variation can lose equations: the pp-wave scalar curvature and the Einstein--Hilbert variation along its null amplitude vanish even for $R_{uu}\ne0$. Complementary equations must be enforced, or use the rank-ten map.
+\subsection{Proof and practical selection conditions}
+For affine inversion, differentiation of $(\eta+HQ)^{-1}$ twice at $H=0$ yields $2\eta^{-1}Q\eta^{-1}Q\eta^{-1}$. The image of $\eta^{-1}Q$ is totally null by self-adjointness and nilpotence. The Witt index of real Lorentzian signature is one, so the image is at most a null line; symmetry then gives the asserted outer product. For two directions the mixed derivative requires $Q_1\eta^{-1}Q_2+Q_2\eta^{-1}Q_1=0$. For nonparallel null covectors the mixed term cannot vanish, proving the common-line condition. The opposite-wave test also gives $R_{xx}=48/121$ at $x=1,y=0$ and determinant $-11/12$, ruling out a signature artifact.
+
+For arbitrary $H(u,v,x,y)$, the only possibly nonzero Ricci components are $R_{uu}=(HH_{vv}-\Delta_\perp H)/2$, $R_{uv}=-H_{vv}/2$, $R_{ui}=-H_{vi}/2$ ($i=x,y$). Vacuum thus gives $H=v a(u)+b(u,x,y)$, $\Delta_\perp b=0$. With $H_v=0$ and Maxwell $A=\phi\dd u$, direct computation gives $T_{uu}=|\nabla_\perp\phi|^2/(4\pi)$ and $\Delta_\perp(\phi^2)=2|\nabla_\perp\phi|^2$ on shell. Hence $H=H_{\rm free}-2\phi^2$, including exact classical interference cross term $-4\phi_1\phi_2$ for compatible superposed electromagnetic seeds. This is a gauge-dependent amplitude with gauge-invariant full stress; it is not a microscopic quantum interference mechanism.
+
+For the conformastatic ansatz the remaining equations are $\Delta U=e^{-2U}|\nabla\phi|^2$ and $\Delta\phi=2\nabla U\cdot\nabla\phi$. Together with the gradient outer-product condition these give $V=e^{-U}$ harmonic and $\phi=\phi_0\pm V^{-1}$. The source has extremal charge-to-mass ratio, not a freely orbiting neutral system. For stationary rank-one Ernst maps into the target with curvature $-4$, choose the image arc length $q$ on a constant-rank nonconstant patch. The tension decomposes into tangential $\Delta q$ and normal acceleration times $|\nabla q|^2$; positive base signature forces harmonic $q$ and a geodesic image. For several arbitrary independent harmonic seeds, the covariant reconstruction Hessian must vanish for arbitrary first jets, since it contracts their pairwise gradient products. Commuting derivatives then forces target curvature to annihilate the image tangent pairs, impossible at rank two. This rules out only the specified pointwise universal free-seed ansatz; optical, nonlocal and correlated-seed integrability routes remain possible.
+\section{Broad exact benchmark screen (F010)}\label{wide}
+Extend the compatible mass ansatz to orbits of constant curvature $\kappa$:
+\begin{equation}
+\dd s^2=-f(v,r)\dd v^2+2\dd v\dd r+r^2\dd\Omega_\kappa^2,\quad f=\kappa-2m(v,r)/r.
+\end{equation}
+Direct symbolic curvature gives $G^v{}_v=G^r{}_r=-2m_r/r^2$, $G^r{}_v=2m_v/r^2$, $G^x{}_x=G^y{}_y=-m_{rr}/r$, independent of $\kappa$. Hence $m_r=4\pi G_Nr^2\rho$, $m_v=4\pi G_Nr^2j$, $m_{rr}=-8\pi G_Nr p_\perp$. The stress compatibility conditions are $\partial_v(r^2\rho)=\partial_r(r^2j)$ and $p_\perp=-\rho-r\partial_r\rho/2$ (including any cosmological stress on the right). Maxwell generates $f=\kappa-2M/r+Q^2/r^2-\Lambda r^2/3$. Planar and hyperbolic orbits need not give a flat-reference Kerr--Schild chart; the general paired map is still available. The single-amplitude ansatz restricts matter, not a general spherical fluid.
+
+\begin{longtable}{p{.30\linewidth}p{.50\linewidth}r}
+\toprule Family & F010 instances & Count\\\midrule\endhead
+Static spherical & Minkowski, Schwarzschild, Kottler, dS, AdS, RN, RN-(A)dS, global monopole & 8\\
+Other orbit curvatures & Planar and hyperbolic Kottler & 2\\
+Cosmology & radiation, dust, stiff, coasting, power law, Kasner, Einstein static & 7\\
+Plane/cylinder & Taub, Levi-Civita & 2\\
+Products & Nariai, anti-Nariai, Bertotti--Robinson, Pleba\'nski--Hacyan & 4\\
+Parallel null waves & plus, cross, cubic vacuum; uniform beam; electromagnetic profile & 5\\\midrule Total & Exact Ricci and $R^2$ variational checks & 28\\\bottomrule
+\end{longtable}
+The screen tests known metrics and compatible stresses, not independent generation in every case. F001--F009 include Kerr, NUT, Weyl, Zipoy--Voorhees, Curzon, Einstein--Rosen, Vaidya and multicentre electrovac benchmarks. All four-dimensional Einstein metrics are stationary for local $R^2$ and $C^2$ variations; conformally flat metrics are stationary for the latter. For two constant-curvature factors $k_1,k_2$, the local mixed variational tensors are $2(k_1^2-k_2^2)\operatorname{diag}(I_2,-I_2)$ and $(2/3)(k_1^2-k_2^2)\operatorname{diag}(I_2,-I_2)$ respectively. Bertotti--Robinson is thus protected against these terms without being Einstein. For parallel pp waves, $E_{\mu\nu}^{R^2}=0$ and $E_{\mu\nu}^{C^2}=-\Delta_\perp^2 H k_\mu k_\nu$, so nonuniform null sources can respond even when scalar invariants vanish. Radiation FLRW has both local terms zero but nonzero conformal anomaly. These tests do not imply protection from general quantum-state backreaction or higher derivative/curvature corrections.
+\section{Explicit quantum generating dynamics (F010)}
+\subsection{Massive Dirac vacuum tensor kernel and null beam}
+Use Chapter 10 (10.5.7--9), (10.6.1), (10.6.4) and (10.7.11). In the regulator-removed subtracted direct tensor channel of one massive Dirac species in flat vacuum, choose matched $F_2(0)=0$ and no extra finite derivative polynomials. With fermion mass $M_f>0$,
+\begin{align}
+\Delta F(z)&=z\int_{4M_f^2}^\infty\frac{\rho_C(s)}{s(s+z)}\dd s,& \rho_C(s)&=\frac{\beta^3(5-2\beta^2)}{1920\pi^2},\quad \beta=\sqrt{1-4M_f^2/s}.
+\end{align}
+A prescribed conserved null dust $T=\mu(u,x,y) k\otimes k$, $k=\dd u$ independent of $v$, is trace-free and four-dimensionally transverse. Its weak-curvature pp perturbation $h=Hkk$ is in the spin-two channel at nonzero transverse momentum $z=|\mathbf k_\perp|^2$. The quadratic inverse action yields
+\begin{equation}
+z[1+32\pi G_N\epsilon z\Delta F(z)]\widetilde H=16\pi G_N\widetilde\mu,\qquad
+\boxed{\widetilde H_1=-512\pi^2G_N^2\Delta F(z)\widetilde\mu.}
+\end{equation}
+This is first loop and exact in spacelike momentum in the calculated flat quadratic response, not full nonlinear semiclassical gravity. Homogeneous data are held fixed; the matter source is classical prescribed null dust, not the massive vacuum species. The current lift is $J_1=Pkk^T H_1$, $\Xi_{1,sa}^{\rm flat}=(Pk)_sk_a L_*\D_-(H_1\xi)$; its first-order source is
+\begin{equation}\label{beam}
+\boxed{\widetilde{\D_+\Xi^{\rm flat}_{1,sa}}=-512\pi^2G_N^2 L_*(Pk)_s k_a z\Delta F(z)\widetilde\mu\,\xi.}
+\end{equation}
+The general frame expansion remains essential when using (\ref{main}) outside this restricted representation. For unit transverse Gaussian intensity $\mu=(2\pi L^2)^{-1}e^{-r^2/(2L^2)}$, calculate $H_1$ by both Fourier--Bessel integration and independent heat-resolvent quadrature. With $a=4M_f^2/s$ the latter uses $\int_0^1(\rho_C/a)[\mu-\int_0^\infty e^{-b}\mu_{L^2+2ab/(4M_f^2)}\dd b]\dd a$, where the subscript is variance. 32 samples agree to $4.03\times10^{-14}$ of the centre response. Spectral moments $A_1=1/(168\cdot32\pi^2M_f^2)$ and $A_2=1/(2160\cdot32\pi^2M_f^4)$ match Chapter 10. For $G_N=.001$, $M_f=1$ the centre exact/leading derivative ratios are:
+\begin{center}\begin{tabular}{rrr}\toprule $M_f L$ & $H_1(0)$ & Exact/local\\\midrule .5 & $-2.75928\times10^{-7}$ & .568873\\1 & $-2.43015\times10^{-8}$ & .801627\\2 & $-1.76783\times10^{-9}$ & .933041\\4 & $-1.16211\times10^{-10}$ & .981353\\\bottomrule\end{tabular}\end{center}
+These numbers use fixed subtraction and homogeneous data, not an absolute gauge-invariant potential. The classical transverse potential grows logarithmically; use a bounded weak-curvature patch, not an asymptotically flat beam. Compact supported sources yield a separated response through the massive two-dimensional $K_0(\sqrt s\,r)/(2\pi)$ resolvent. The gap forbids an unsuppressed long-distance enhancement from this vacuum kernel. Earlier semiclassical pp-wave calculations exist (e.g. Campanelli--Lousto); no priority or beyond-equivalent-GR claim is made.
+\subsection{Universal anomaly feedback for FLRW}
+Use the specified conformal massless Dirac state, zero radiation integration constant in its anomaly, and Chapter 10 (10.7.7). With $\Lambda=0$, independently conserved $p_{\rm cl}=w\rho_{\rm cl}$ and $n=3(1+w)>0$, write $X_{\rm cl}=K^2a^{-n}$, $H^2=X_{\rm cl}+\epsilon\alpha H^4$, $\alpha=11G_N/(360\pi)$. Normalize $a(t_0)=1$, and set
+\begin{equation}
+y=a^{n/2},\quad p=\epsilon\alpha K^2,\quad W=\tfrac12 nK(t-t_0).
+\end{equation}
+The classical-connected root gives the same equation for every constant $w>-1$:
+\begin{equation}\label{universal}
+\boxed{\frac{\dd y}{\dd W}=\sqrt{\frac{2}{1+\sqrt{1-4p/y^2}}}.}
+\end{equation}
+Separating and expanding yields $W=y-1+(p/2)(y^{-1}-1)+(5p^2/24)(y^{-3}-1)+O(p^3)$. Hence $y=y_0+p y_1+p^2 y_2+\cdots$, $y_0=1+W$, $y_1=(1-y_0^{-1})/2$, $y_2=y_1/(2y_0^2)+5(1-y_0^{-3})/24$. The first spatial metric coefficient in $p$ is
+\begin{equation}
+\delta g_{ij}^{[p]}=\frac{4}{n}y_0^{4/n-1}y_1\delta_{ij},\qquad \delta g_{00}^{[p]}=0.
+\end{equation}
+Multiplication by $\alpha K^2$ gives the coefficient in $\epsilon$. For radiation $n=4$ this recovers Chapter 10 (10.7.10). All higher powers here are feedback of the same anomaly, not additional loops. The constant-$H$ case $w=-1$ is separate. Equation (\ref{universal}) was independently checked by integrating the original $a$ equation for six constant $w$ values, three perturbation sizes and 41 times each (738 samples). First-order error decreases by factors 3.9986--4.0060 on halving the marker; $w=2$ is a homogeneous mathematical stress test, not a causal-fluid claim. EFT control requires $|p/y^2|\ll1$. The same regular current lift is used in both quantum examples; 152 original spinor derivative tests pass to relative residual $4.10\times10^{-16}$. Neither application creates an independent quantum-spinor measure.
+\section{General pattern and scientific status}
+Three independent selectors govern economy: (i) algebraic structure, notably shared null directions for affine inversion; (ii) differential structure, including symmetry, integrability, geodesic target images and compatible matter; (iii) quantum source compatibility. For a reduced ansatz $g=\G(q)$ and quantum equation $\mathcal L_{g_0}g_1=S_1$ (with jointly varied matter), retaining the ansatz requires $\mathcal L_{g_0}D\G_{q_0}q_1=S_1$ with all constraints and boundary conditions. This is a necessary and locally sufficient equation for the first-order reduced response if a compatible solution exists, not automatic preservation by classical symmetry alone.
+\begin{center}\begin{tabular}{p{.16\linewidth}p{.70\linewidth}}\toprule Level & Generating law and domain\\\midrule I & Free flat generators with all complementary equations satisfied.\\II & Explicit sourced flat generators in compatible restricted branches.\\III & Nonlinear coupled reduced generators (e.g. independent twist).\\IV & General constrained field-dependent Clifford current evolution (\ref{main}).\\V & Formal quantum-effective hierarchy with actual causal/state-specific corrections and complete constraints.\\\bottomrule\end{tabular}\end{center}
+A gravitational problem is not specified by stress alone; vacuum initial and boundary data can demand different levels. The main contribution of this chapter is the direct common promotion (\ref{promotion}), differential bridge (\ref{bridge}), the general equation (\ref{main}) and the use of the operative quantum metric (\ref{master}) to integrate these methods. The general formulation is equivalent to regular metric-mediated GR with the same matter and action. The simpler sectors share their economy with established GR solution methods (Kerr--Schild, Weyl, Ernst, TT, chiral and semiclassical spectral reductions). No superiority over optimized GR, generic neutral two-body shortcut, new independent gravitational observable, or microscopic derivation of the physical generating law has been established. The open test is a physically motivated source-to-generator dynamics that is not obtained merely by reparametrizing the same metric residual.
+\section{Physical interpretation and relation to Chapters 1--10}
+\subsection{Stationary gravitational structure and radiation}
+The original hypothesis is a collective long-range quantum-matter response: its stationary sourced configuration produces static gravitation and its propagating physical disturbances produce gravitational radiation. The wave-field picture is consistent with the classical effective equations and with their quantum perturbations in the tested domains. It is not a claim of continuous outward emission by static sources. The analogue of the electromagnetic Coulomb and radiative sectors is the common constrained tensor response in Section 11.3, not a spin-one or spin-half force. A stationary auxiliary phase $\psi_s=e^{-i\omega t}\psi_{s,0}$ leaves $\sigma$ invariant; local phase changes are redundant in the metric-mediated action, so no physically measurable Compton oscillation is implied.
+
+Perturbing the original spinor gives
+\begin{align*}
+\delta\sigma_a^{(s)}&=2\Re(\bar\psi_{s,0}\gamma_a\delta\psi_s),\\
+\delta g_{\mu\nu}&=-2T^a{}_{\mu}T^b{}_{\nu}\sum_s\varepsilon_s\sigma_{(a,0}^{(s)}\delta\sigma_{b)}^{(s)}.
+\end{align*} This is a precise bridge from variation of a generating configuration to observable gravitational disturbances once the physical constraints and radiative projection are imposed. The energy flux of the physical TT wave is normalized by the action. A stationary field need not carry net radiative flux. The arbitrary auxiliary currents' norms are not gravitational energies.
+\subsection{Interchapter correspondence}
+\begin{longtable}{p{.14\linewidth}p{.76\linewidth}}
+\toprule Chapter & Role illuminated by Chapter 11 \\\midrule\endhead
+1 & The full Dirac block structure motivates a weighted direction; the inverse current chart establishes representability without claiming physical matter equals auxiliary spinors.\\
+2 & The regular signed-sector metric map admits a common spinorial lift, with rank ten and redundant representations.\\
+3 & The Newtonian calibration $G_N$ and arbitrary reference spinor length, mass and amplitude must remain distinct.\\
+4 & QGD--120 natural-invariant dynamics pull back to the spinorial Euler equation; the harmonic differential system is an equivalent constrained evolution.\\
+5 & A normalized stationary exterior response and free gradient equation fit within the common linear sourced wave law.\\
+6 & The unresolved $F_{\rm micro}$ map must derive a physical collective phase, not fit a geometry. Chapter 11 supplies sharper response targets.\\
+7 & Energy is physical in the normalized radiation and cylindrical reconstruction sectors, not in arbitrary representation gradients.\\
+8 & The same cosmological generating variable unifies constant-$w$ anomaly feedback, under its specified state and matching.\\
+9 & Physical phase, action and clocks couple to the reconstructed geometry; the auxiliary phase is not automatically a clock.\\
+10 & The operative all-order natural-invariant metric and state-dependent effective action determine the spinorial quantum hierarchy; no independent historical quantum slot is activated.\\
+\bottomrule
+\end{longtable}
+\subsection{Separation of nonlinearities}
+Algebraic nonlinearities arise from the signed Gram map and bilinears; reconstruction nonlinearities from exponentials and quadratures of simple seeds; dynamical nonlinearities from independent channels such as twist; frame-feedback nonlinearities from the gravitationally dependent principal operator. These are formulation-dependent distinctions, not four separate interactions. The general formulation retains Einsteinian nonlinearities. Special reduced sectors show where those nonlinearities need not occur in the seed dynamics itself. No runtime comparison against optimized GR or independent prediction of an unknown post-Minkowskian coefficient was completed.
+\section{Validation ledger and boundaries}
+\begin{longtable}{p{.12\linewidth}p{.45\linewidth}p{.32\linewidth}}
+\toprule Record & Verified result & Scope / limitation \\\midrule\endhead
+F001 & Optical Weyl seeds, Kerr/Schwarzschild direction and weight, pp-wave construction; two-centre counterexample. & Known local GR families; brute-force symbolic Ricci attempt unfinished.\\
+F002 & Full reduced Ricci equations, 10 seed benchmarks, exact cross terms, rank-one twist and electrovac. & Symmetry-restricted; no freely orbiting binary.\\
+F003 & Common potential generator, nonlinear Ernst and twist; Kerr rank-two example. & Different reconstruction maps; Vaidya free-seed counterexample.\\
+F004 & 100 random metric jets; Kasner and radiation FLRW initial-data evolution. & Constrained harmonic wave reduction; no general spatial PDE benchmark.\\
+F005 & Two helicities, physical TT norm, 24 conserved Fourier sources, exact spherical source equations. & Linear radiation and restricted nonlinear null family.\\
+F006 & 100 algebraic chiral reconstruction tests; 24 vacuum and 12 kinetic Bianchi I evolutions. & Reality, scale and matter restrictions; known connection methods.\\
+F007 & 100 arbitrary metric configurations, 217 family samples, formal quantum expansion through order five. & Local paired-current representation; no physical current selection.\\
+F008 & 100 metric-jet and 100 weight/direction identities; Kasner and radiation FLRW current evolution. & Max homogeneous trajectory errors $1.96\times10^{-12}$ and $3.15\times10^{-11}$.\\
+F009 & Exact affine-inverse selection, opposite waves, electromagnetic source integration, Ernst rank and restricted variation. & Selection of proposed ansatz; not a universal solver from $T$ alone.\\
+F010 & 28 exact curvature benchmarks, spectral beam response and 18 cosmological evolutions. & Linearized one-loop or state-specific anomaly response, not all-loop quantum completion.\\
+\bottomrule
+\end{longtable}
+These checks are documented in the dated research records. Counts refer to sampled configurations or computations, not independent experiments. The chapter includes the equations required to reproduce the main results; the archive retains the research notes, available verification scripts and data rather than silently replacing them. All claims of exactness are limited to the stated domains. The canonical Chapters 1--10 are preserved.
+\section{Final status and transfer to the microscopic programme}
+The mathematical synthesis of this chapter is complete as a regular effective solution-generation framework. A distinct scientific question remains: does nature actually generate the collective gravitational phase from quantum matter? Axiom II states a correspondence-existence hypothesis, not a requirement to preserve any failed microscopic interaction. The answer may require constructing a new independently justified microscopic theory. Its physical states, measure, symmetries and couplings must be specified and tested without importing the desired gravitational response as an assumed output.
+
+The Chapter 6 research records F011--F014 sharpen that question through the conserved-source target $\mathcal A_G=8\pi G_N(T:T'-TT'/2)/z$, vacuum and finite-density susceptibility restrictions, conditional induced Einstein dynamics, constraints of the metric-free derivative bilinear, fixed-measure saddle tests and conditional common-frame locking. These are transferred to $F_{\rm micro}$ rather than used to claim an independently established microscopic result in Chapter 11. The Chapter 11 equations are the matching target. This separation protects the effective mathematical results while making the independent origin question falsifiable.
+\section*{Research provenance and reproduction}
+Internal sources: canonical consolidated Chapters 1--10 (1 December 2026), in particular Chapters 1--4, 7--10; F001--F010 research records (2 December 2026). F010 accompanying \texttt{check.py}, \texttt{extended.py}, CSV tables and verification logs contain the new calculations. Earlier notes document exact scope, assumptions, initial-data evolutions and failures. This is the consolidated replacement Chapter 11 v1.0; it supersedes the former two-body chapter and the F010 draft. Chapters 1--10 are not edited. The original research records are preserved in the companion archive.
+
+\begin{thebibliography}{9}\small
+\bibitem{Ernst} F. J. Ernst, New formulation of the axially symmetric gravitational field problem, Phys. Rev. 167, 1175 (1968), \href{https://doi.org/10.1103/PhysRev.167.1175}{doi:10.1103/PhysRev.167.1175}.
+\bibitem{GH} L. Lindblom et al., A new generalized harmonic evolution system, Class. Quantum Grav. 23, S447 (2006), \href{https://arxiv.org/abs/gr-qc/0512093}{arXiv:gr-qc/0512093}.
+\bibitem{conn} K. Krasnov, Pure connection action principle for general relativity, \href{https://arxiv.org/abs/1103.4498}{arXiv:1103.4498}.
+\bibitem{quad} J. Podolsk\'y et al., Exact solutions to quadratic gravity, Phys. Rev. D 95, 084025 (2017), \href{https://doi.org/10.1103/PhysRevD.95.084025}{doi:10.1103/PhysRevD.95.084025}.
+\bibitem{shock} M. Campanelli and C. O. Lousto, An exact self-consistent gravitational shock wave in semiclassical gravity, Phys. Rev. D 56, 3471 (1997), \href{https://arxiv.org/abs/gr-qc/9611009}{arXiv:gr-qc/9611009}.
+\end{thebibliography}
+\end{document}

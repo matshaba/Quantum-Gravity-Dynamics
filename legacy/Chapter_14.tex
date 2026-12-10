@@ -1,0 +1,683 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,array,mathrsfs}
+\usepackage{microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{QGD | Chapter 14}\rhead{Spinorial gravitational equations v1.3}
+\cfoot{\thepage}\setlength{\headheight}{14pt}
+\setcounter{section}{0}
+\renewcommand{\thesection}{14.\arabic{section}}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathfrak E}
+\newcommand{\PsiG}{\boldsymbol\Psi_G}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\bfseries QUANTUM GRAVITY DYNAMICS}\\[6pt]
+{\LARGE\bfseries Chapter 14: Spinorial Gravitational Equations}\\[5pt]
+{\large GR-normalized field law, canonical evolution and the two-body test}\\[8pt]
+Version 1.3 \quad 5 December 2026
+\end{center}
+\noindent\textbf{Adoption and scope.}
+This chapter retains both spinorial equations approved after Chapter 13: the complete GR-normalized projected field equation and the first-order, reciprocal canonical spinor evolution. The full master metric is part of QGD, not a departure from its principles. The classical equations reproduce Einstein gravity on the regular generating branch. The quantum-effective expansion is preserved, but an independent quantum evolution law and new quantum predictions are not established by classical equivalence. New binary tests distinguish exact initial data, local dynamical evolution and a reduced post-Newtonian orbit from the unsolved global relativistic binary problem. Version 1.1 adds the force-first Newtonian solution, the failed special-relativistic trial, the complete QMC energy extension matched through 2PN, and a 3PN algebraic quadrature. Version 1.2 derives the conservative two-body coefficients through 2PN by direct classical field elimination and recovers the quartic coefficient using an independently published scattering invariant. Version 1.3 adds the exact tensorial QMC force, two-centre cross response and force time jet, the restricted static obstruction, and stationary-sector energy-weight conversion. These results do not solve the global binary.
+\section{Origin and master metric}
+Return to the original four-component gravitational spinor (Chapters 1, 11 and 13):
+\begin{equation}
+\boxed{\Psi_G=\frac{\alpha_G}{r}
+\begin{pmatrix}I&-R_f\\R_f&I\end{pmatrix}
+\begin{pmatrix}\psi_0e^{-iS_+/\hbar}\\
+\psi_1e^{-iS_+/\hbar}\\\psi_2e^{iS_-/\hbar}\\
+\psi_3e^{iS_-/\hbar}\end{pmatrix}.}
+\end{equation}
+The dressed QMC momentum and orientation remainder of Chapter 13 retain phase, log-density and spinorial orientation. No single component is privileged in the general equation. The full historical master metric is
+\begin{equation}
+g_{\mu\nu}=T^a{}_{\mu}T^b{}_{\nu}
+\left[\eta_{ab}-\sum_s\varepsilon_s\sigma_a^{(s)}\sigma_b^{(s)}
+-\lambda\mathcal Q_{ab}\right].
+\end{equation}
+The operative branch used below leaves the separate historical derivative slot inactive. The generating commuting spinors realize signed weights via
+\begin{equation}
+\sigma^{(s)}_a=\bar\Psi_s\gamma_a\Psi_s,
+\qquad s_s=-\varepsilon_s.
+\end{equation}
+They are auxiliary collective generators in a reference spin frame, not independent elementary Dirac matter species. The metric is an effective description of the weighted reference frame. A local ray section is used below; it is not a proof that every physical original four-mode state is a solution.
+\section{First equation: complete projected field law}
+Let $\E^{ab}$ be the reference-coframe projection of the contravariant residual of the complete adopted effective metric equation. In the metric-mediated branch, varying the action with respect to $\bar\Psi_s$ produces a factor $2s_s\sigma_b^{(s)}\gamma_a\Psi_s$. The nonzero sector sign and normalization cancel. The first adopted spinorial equation is
+\begin{equation}
+\boxed{\begin{aligned}
+&\left(G^{ab}[g(\bm\Psi)]+\Lambda_{\rm ren}g^{ab}
++\sum_{n\ge1}\hbar^n\mathcal H^{ab}_{(n)}\right)\\
+&\qquad\times(\bar\Psi_s\gamma_b\Psi_s)\gamma_a\Psi_s\\
+&=\frac{8\pi G}{c^4}T^{ab}_{\rm cl}
+(\bar\Psi_s\gamma_b\Psi_s)\gamma_a\Psi_s,\qquad\forall s.
+\end{aligned}}
+\label{eq:field}
+\end{equation}
+All tensors with frame indices are projected through the reference coframe. Independent activated $\mathcal Q$ or direct spinor couplings require the appropriate additional variational adjoints. The Chapter 10 bookkeeping for the renormalized stress is used without double counting.
+\paragraph{Completeness.}
+Contracting the residual equation with $\bar\Psi_s$ gives
+$\E^{ab}\sigma_a^{(s)}\sigma_b^{(s)}=0$.
+If ten current dyads span $\operatorname{Sym}(4)$ then $\E=0$; conversely $\E=0$ implies all projected equations. Four independent timelike currents also suffice for unrestricted spinor variations: $v^a=\E^{ab}\sigma_b$ obeys $\gamma\cdot v\Psi=0$. Clifford multiplication implies $v$ is null or zero, and $v\cdot\sigma=0$ excludes nonzero null $v$ for timelike $\sigma$. Thus $\E\sigma=0$ for four independent currents. Degenerate currents or metric Jacobians can invalidate the inference. Equation \eqref{eq:field} contains the entire classical Einstein system, including strong fields, pressure, waves and constraints, on the regular generating sector; it is not a weak-field projection. Compatible matter dynamics and constraint-respecting data are required.
+\paragraph{Quantum hierarchy.}
+Chapter 10 gives the operative expansion
+\begin{equation}
+g_{\mu\nu}(\hbar)=T^a{}_{\mu}T^b{}_{\nu}
+\left[\eta_{ab}-\sum_s\varepsilon_s\sum_{n\ge0}\hbar^n
+\sum_{k=0}^n\sigma^{(s)}_{a,k}\sigma^{(s)}_{b,n-k}\right].
+\end{equation}
+For a consistent current/spinor lift write $L(\hbar)=\sum L_n\hbar^n$ for the projection and $\E=\sum E_n\hbar^n$ for the residual. The equations are $\sum_{k=0}^n L_k E_{n-k}=0$. If $L_0$ is injective, induction yields $E_n=0$ for every $n$. The stipulated effective hierarchy is retained; this is neither a proof of convergence nor a calculation of unspecified loop coefficients. For causal nonlocal terms one must use the specified in-in action and state.
+\section{Second equation: first-order reciprocal evolution}
+Keep the proposed dynamical architecture explicitly:
+\begin{equation}
+\boxed{\begin{aligned}
+i\kappa\partial_t\Psi_s={}&\widehat H_{0,s}\Psi_s
++\mathcal N_s[\PsiG]\\
+&-s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}\Gamma_a\Psi_s.
+\end{aligned}}
+\label{eq:target}
+\end{equation}
+Here $\Gamma_a$ are Hermitian reference current matrices. Equation \eqref{eq:target} is the research target for a general spinorial evolution, not yet an unrestricted quantum Hamiltonian. Its constrained classical realization is derived next. In particular, the free/self operators cannot be freely chosen to reproduce observations.
+\subsection{Constrained paired section}
+Use ten fixed normalized timelike current rays $w_\ell=(-1,\mathbf v_\ell)$ at velocities $0,\pm a e_i,a(e_i+e_j)$ ($i<j$, $a=1/4$). Their ten dyads $D_\ell=w_\ell w_\ell^T$ span symmetric frame tensors. The original positive block supplies a representative
+\begin{equation}
+u_\ell=\frac{1}{\sqrt{1+|\zeta_\ell|^2}}
+\binom{\chi_\ell}{(\bm\tau\cdot\bm\zeta_\ell)\chi_\ell},\qquad
+\zeta_\ell=\frac{\mathbf v_\ell}{1+\sqrt{1-|\mathbf v_\ell|^2}},\quad
+\chi_\ell^\dagger\chi_\ell=1.
+\end{equation}
+Use oppositely signed pairs $\Psi_{\ell,\pm}=z_{\ell,\pm}u_\ell$ with
+\begin{align}
+z_\pm&=\sqrt{n_\pm}e^{i\theta_\pm},\quad
+n_++n_-=2A_\ell,\quad d_\ell=n_+^2-n_-^2,\\
+n_\pm&=A_\ell\pm d_\ell/(4A_\ell),\qquad
+g-\bar g=\sum_\ell d_\ell D_\ell .
+\end{align}
+The positive $A_\ell$ is chosen large enough on a bounded patch; this is a redundant generating chart, not a physical normalization or extra matter species. Flat metric can arise from equal cancelling pairs. The symplectic one-form $-\kappa\sum n_\pm\dd\theta_\pm\simeq\kappa\sum\theta_\pm\dd n_\pm$ pulls back to $p_\ell\dd d_\ell$, where
+\begin{equation}
+p_\ell=\frac{\kappa(\theta_+-\theta_-)}{4A_\ell},\qquad
+\theta_\pm=\pm\frac{2A_\ell p_\ell}{\kappa}
+\end{equation}
+in a local unwrapped phase gauge. $\kappa$ is a canonical coordinate scale, not a derived physical Planck constant. The original symplectic form without the constraints need not descend to the metric quotient.
+\subsection{Hamiltonian and explicit evolution}
+Use the Chapter 13 Hamiltonian and constraints ($c=1$ here):
+\begin{align}
+\mathscr C_G&=\frac{16\pi G}{\sqrt\gamma}
+(\pi_{ij}\pi^{ij}-\tfrac12\pi^2)
+-\frac{\sqrt\gamma}{16\pi G}(R^{(3)}-2\Lambda),\\
+\mathscr D_{G,i}&=-2\gamma_{ij}D_k\pi^{kj},\\
+\mathscr H&=\int \dd^3x\,[N(\mathscr C_G+\mathscr C_m)
+-v^i(\mathscr D_{G,i}+\mathscr D_{m,i})]+H_\partial .
+\end{align}
+Include lapse/shift primary constraints, multipliers and appropriate gauges. The Hamiltonian $H[d,p]$ is the canonical pullback; the ten chart coordinates do not turn lapse and shift into physical propagating modes. Define
+\begin{equation}
+V_\ell=\frac{\delta H}{\delta p_\ell},\qquad K_\ell=\frac{\delta H}{\delta d_\ell}.
+\end{equation}
+The exact constrained first-order realization follows from $\dot d=V$, $\dot p=-K$:
+\begin{equation}
+i\kappa\partial_t\Psi_{\ell,\pm}
+=\left[\pm2A_\ell K_\ell\pm\frac{i\kappa V_\ell}{8A_\ell n_\pm}\right]\Psi_{\ell,\pm}.
+\end{equation}
+Equivalently, the adopted Hermitian paired evolution is
+\begin{equation}
+\boxed{
+i\kappa\partial_t
+\binom{\Psi_{\ell,+}}{\Psi_{\ell,-}}
+=\begin{pmatrix}2A_\ell K_\ell&\mathscr W_\ell\\
+\mathscr W_\ell^*&-2A_\ell K_\ell\end{pmatrix}\otimes I_4
+\binom{\Psi_{\ell,+}}{\Psi_{\ell,-}},}
+\label{eq:evol}
+\end{equation}
+\begin{equation}
+\mathscr W_\ell=\frac{i\kappa V_\ell e^{i(\theta_+-\theta_-)}}{8A_\ell\sqrt{n_+n_-}}.
+\end{equation}
+The off-diagonal term transfers amplitudes; the diagonal terms evolve the relative phase. This explicit nonlinear first-order law preserves pair norm, but is not a linear Dirac operator or independent quantum quantization. A flat-background expansion splits free and nonlinear pieces without determining an independent $\widehat H_0$.
+\subsection{Reciprocity and quantum qualification}
+Chapter 12 at fixed canonical material variables yields
+\begin{equation}
+\delta H_m=-\frac12\int \dd^3x\sqrt{-g}\,T^{ab}\delta g_{ab},
+\quad K_{\ell,m}=-\frac12\sqrt{-g}\,T^{ab}w_{\ell,a}w_{\ell,b}.
+\end{equation}
+For metric-only coupling $V_{\ell,m}=0$, so the source in \eqref{eq:evol} is
+\begin{equation}
+\boxed{\mathscr H_{\ell,m}=-A_\ell\sqrt{-g}\,T^{ab}w_{\ell,a}w_{\ell,b}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}.}
+\end{equation}
+Projection of \eqref{eq:target} on fixed rays gives $\mp n_\pm\sqrt{-g}Tww$; the relative phase action becomes the above after common-phase gauge fixing. Perpendicular torque and gauge changes cannot simply be retained as independent metric motion. Other momentum or spin-frame couplings require the corresponding variations. The first-order system is classically exact on the local constrained chart. Higher derivatives and memory from Chapter 10 require a causal enlarged state or justified perturbative order reduction; they cannot simply be inserted into a time-local matrix. The complete hierarchy belongs to \eqref{eq:field}, not yet to an established quantum version of \eqref{eq:evol}.
+\section{Two-body problem: exact initial geometry}
+Work in classical $G=c=1$, zero cosmological constant. Choose a nonspinning, momentarily time-symmetric vacuum binary of bare puncture masses $m_1,m_2$ at $\mathbf x_1,\mathbf x_2$. Brill--Lindquist data \cite{BLref} are
+\begin{equation}
+U=1+\frac{m_1}{2r_1}+\frac{m_2}{2r_2},\quad
+\gamma_{ij}=U^4\delta_{ij},\quad K_{ij}=0,\quad\pi^{ij}=0,
+\qquad r_A=|\mathbf x-\mathbf x_A|.
+\end{equation}
+Outside punctures $\nabla^2 U=0$, so $R^{(3)}=-8U^{-5}\nabla^2 U=0$, and momentum constraints vanish. The individual punctures are asymptotic ends, not material delta functions on this vacuum manifold. The QGD spinor initial condition is explicitly
+\begin{equation}
+\boxed{d(\mathbf x)=J^{-1}\operatorname{vec}
+\begin{pmatrix}0&0\\0&(U^4-1)I_3\end{pmatrix},
+\qquad z_{\ell,\pm}(0,\mathbf x)=\sqrt{A_\ell\pm d_\ell/(4A_\ell)}.}
+\end{equation}
+Here $J$ has columns $\operatorname{vec}D_\ell$ in a symmetric orthonormal basis. The chosen initial gauge is $N=1$, shift zero. This is exact on a bounded regular patch, with suitable $A_\ell$; a global chart including punctures needs patch transitions. If $q_A=m_A/(2r_A)$, the metric includes $12q_1q_2$ already at quadratic order in $U^4$. Thus superposition of original wave amplitudes is not in general superposition of full nonlinear metrics. The scalar $U$ itself does superpose in this special constraint sector; that is an existing GR simplification, not a new solution.
+\paragraph{Physical binding.}
+Outer ADM mass is $m_1+m_2$; individual end masses are $M_A=m_A+m_1m_2/(2D)$, $D=|\mathbf x_1-\mathbf x_2|$. Their difference $E_b=-m_1m_2/D$ is exact for this definition on these initial data, not an exact time-dependent Newtonian binary energy. For $m_1=0.6,m_2=0.4,D=3.2$, $E_b=-0.075$. Neither equation supplies a stationary two-body vacuum spacetime at finite separation.
+\section{Two independent dynamical checks at the initial slice}
+For the first equation, in synchronous gauge define extrinsic curvature $K_{ij}=-\dot\gamma_{ij}/2$ (distinct from the sector gradient $K_\ell$). At time symmetry
+\begin{equation}
+R^{(4)}_{ij}=R^{(3)}_{ij}-\dot K_{ij},\quad
+R^{(4)}_{00}=\gamma^{ij}\dot K_{ij}.
+\end{equation}
+Outside punctures the spatial Ricci tensor is
+\begin{equation}
+R^{(3)}_{ij}=-2U^{-1}U_{,ij}
++6U^{-2}U_{,i}U_{,j}-2\delta_{ij}U^{-2}|\nabla U|^2.
+\end{equation}
+Though scalar curvature vanishes, the Ricci tensor does not. Invert the rank-six restriction of the projected equation after separating the constraints; solving the spatial equations at the initial slice gives $\dot K_{ij}=R^{(3)}_{ij}$. This was independently reconstructed from spinorial projections at every grid point, not assumed in that inversion. It gives the exact local Taylor coefficient
+\begin{equation}
+\boxed{\gamma_{ij}(t)=U^4\delta_{ij}-t^2 R^{(3)}_{ij}+O(t^3),\qquad
+K_{ij}(t)=tR^{(3)}_{ij}+O(t^2).}
+\end{equation}
+The second equation instead starts with equal phases and $V=0$. Using
+$\pi^{ij}=\sqrt\gamma(K\gamma^{ij}-K^{ij})/(16\pi)$ and $R^{(3)}=0$, one obtains
+\begin{equation}
+\dot\pi^{ij}=-\frac{\sqrt\gamma}{16\pi}R^{(3)ij},\qquad
+\dot p=J^T\operatorname{vec}(\dot\pi).
+\end{equation}
+The relative phases evolve immediately even while the metric amplitudes are instantaneously stationary; amplitude evolution then follows. This is a concrete mechanism in the paired chart, not a new physical gravitational degree of freedom.
+\section{Spatially inhomogeneous numerical evolution}
+A new numerical experiment uses the above masses at $x=\pm1.6$, a Cartesian patch $[-1,1]^3$, frozen outer grid values, synchronous gauge, and classical vacuum equations. The punctures lie outside the patch. Evolve to $t=0.05$ with fourth-order Runge--Kutta, step $0.005$, and centered finite-difference spatial derivatives, three resolutions. Measure errors in the interior $|x_i|\le0.5$ to limit boundary effects. This is a short local consistency experiment; synchronous ADM is not a robust global black-hole evolution gauge and these boundary data are not a physical global binary boundary condition.
+\par
+The metric control evolves $\gamma,K$ with the vacuum ADM equations
+\begin{equation}
+\dot\gamma=-2K,\qquad
+\dot K=R^{(3)}+\tr(\gamma^{-1}K)K-2K\gamma^{-1}K .
+\end{equation}
+The spinor run evolves only the 20 complex ray amplitudes per grid site via \eqref{eq:evol}; geometry and canonical momentum are decoded from amplitudes and relative phases. At each stage compute $V=J^{-1}\operatorname{vec}(\dot g)$ and $K_\ell=-[J^T\operatorname{vec}(\dot\pi)]_\ell$. Gauge components are fixed. $A=20,\kappa=100$ in numerical canonical units; these are chart scales, not fitted gravitational constants. The shared spatial discretization is intentional: this is a comparison of representations, not independent evidence for GR.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Grid & Initial Ricci error & Projected residual & $|\Delta\gamma|$ & $|\Delta K|$\\
+\midrule
+$13^3$ & 0.218 & 0.0100 & $1.44\,10^{-13}$ & $3.82\,10^{-13}$\\
+$21^3$ & 0.0740 & 0.00349 & $1.95\,10^{-13}$ & $1.75\,10^{-13}$\\
+$29^3$ & 0.0372 & 0.00177 & $2.07\,10^{-13}$ & $4.50\,10^{-13}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Maximum absolute errors; projected residual uses normalized current rays with exact Ricci and discrete acceleration. The exact initial scalar curvature is zero to floating-point precision. Direct projected spatial acceleration agrees with analytic ADM to order $10^{-15}$. On the finest grid the metric changes by $1.68\,10^{-3}$, so the spinor dynamics is not simply static. Pair norm error is $5.7\,10^{-14}$. The final Hamiltonian constraint residual falls from $0.153$ to $0.0272$; momentum residual falls from $0.0193$ to $0.00302$. These are finite-difference errors, not near-zero physical constraints at this resolution; approximate second-order convergence is observed. Matched spinor/ADM agreement is much tighter than absolute continuum accuracy.
+\par
+The spinor code was roughly twice as slow as the metric control with the same stencil in this small experiment; the redundant representation adds decoding and encoding. No speed superiority or stable full inspiral has been demonstrated.
+\section{Comparable-mass orbital motion}
+The complete classical projected equation implies the conventional conservative ADM point-mass Hamiltonian to first post-Newtonian order, after standard reduction and regularization \cite{PNref}. This is imported GR correspondence, not a derivation of a new QGD binary potential. Let $M=m_1+m_2$, $\mu=m_1m_2/M$, $\nu=\mu/M$. In dimensionless reduced units $r=R/(GM/c^2)$, $p=P/(\mu c)$,
+\begin{equation}
+\boxed{h=\frac{p^2}{2}-\frac1r+\frac{3\nu-1}{8}p^4
+-\frac{(3+\nu)p^2+\nu(\mathbf n\cdot\mathbf p)^2}{2r}
++\frac1{2r^2}.}
+\end{equation}
+Its canonical flow $\dot{\mathbf r}=\partial_p h$, $\dot{\mathbf p}=-\partial_r h$ admits the same paired Darboux map for each reduced Cartesian relative orbital coordinate. This is a reduced canonical representation, not the full field spinor solved around moving punctures. Since the reduction is canonical, the evolution matrix \eqref{eq:evol} with $V=\partial_p h$, $K=\partial_r h$ gives identical truncated dynamics. A new integration compares direct Hamiltonian variables to complex paired variables for equal masses ($\nu=.25$) and mass ratio 4:1 ($\nu=.16$), starting $\mathbf r=(25,0)$ and $\mathbf p=(0,\sqrt{1.3/25})$, to reduced time 6000, with adaptive integration and maximum step 3.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$\nu$ & max $|\Delta r_i|$ & max $|\Delta p_i|$ & energy drift & angular momentum drift\\
+\midrule
+.25 & $3.83\,10^{-8}$ & $3.24\,10^{-10}$ & $1.84\,10^{-12}$ & $2.42\,10^{-10}$\\
+.16 & $3.81\,10^{-8}$ & $3.21\,10^{-10}$ & $1.86\,10^{-12}$ & $2.45\,10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numerically integrated truncated Hamiltonian has periapsis advance about $0.99165$ and $1.01188$ radians per radial period respectively. These values are diagnostics of that truncated Hamiltonian integrated nonperturbatively, not precision physical 1PN or full GR predictions. The paired orbital integration again took about 1.7 times as long as conventional canonical variables. Radiation reaction (beginning at 2.5PN for this nonspinning problem) was not included.
+\paragraph{Reciprocal source test.}
+For two moving massive particles at separated locations, the exact mass-shell expression $E=-p_0$ obeys $\delta E=-p^a p^b\delta g_{ab}/(2p^0)$. Therefore the integrated contribution to a sector gradient is
+\begin{equation}
+\delta H_m=-\sum_{A=1}^2\frac{(p_A^a w_{\ell,a})^2}{2p_A^0}\delta d_\ell(\mathbf x_A).
+\end{equation}
+Finite-difference energy variation on both sampled regular metrics with a small shift agrees with the analytic gradient within $1.03\,10^{-11}$. This tests two-source matter reciprocity without claiming point-particle self-field regularization or coupled numerical matter evolution.
+\section{What has been achieved and what has not (v1.0 field-level record)}
+\begin{itemize}
+\item The two adopted equations are retained. Equation \eqref{eq:field} contains full nonlinear Einstein dynamics and the stipulated quantum-effective hierarchy on the rank-complete branch; \eqref{eq:target} is the general first-order target, and \eqref{eq:evol} its explicit constrained classical realization.
+\item Exact binary initial conditions, an independently inverted projected initial acceleration, spatially varying nonlinear paired evolution, and equal/unequal-mass conservative orbital motion are consistent with GR. These tests do not revive arbitrary deviations rejected in the earlier two-body programme.
+\item The formulation is attractive for QMC: relative phases encode canonical momentum, stress drives them reciprocally, and amplitudes encode weighted reference geometry. The observed redundant chart does not improve computational cost. A useful alternative would require a directly constructed reduced physical spinor chart and a well-posed gauge, tested against matched modern numerical relativity.
+\item The entire classical two-body evolution is still the Einstein initial-boundary value problem under this normalization. No general closed form, global inspiral, merger, radiation waveform or quantum binary correction has been calculated. Any new quantum prediction must evaluate Chapter 10 kernels or additional justified dynamics, not merely rewrite the classical system.
+\end{itemize}
+\noindent\textbf{Research decision.} The original Chapter 14 v1.0 adopted the spinorial gravitational equations and their first binary tests. Keep Chapters 1--13 unchanged. Reproduction: run \texttt{QGD\_Chapter14\_Two\_Body\_Check.py} with NumPy and SciPy (set \texttt{OPENBLAS\_NUM\_THREADS=1}); the accompanying numerical readout records the actual checks. The previous nonlinear homogeneous Bianchi I test, horizon lift and fourth-order formal projection are documented in the preceding spinorial field research record. No claim of an independent quantum law or computational advantage is made.
+\section{Force-first route: exact Newtonian and special-relativistic tests}
+The original spinor on the selected radial branch gives $u_2=\sqrt f\,u_0$. Writing the component QMC momenta as $\bm{\mathcal P}_k=-i\hbar\nabla\ln u_k$ (locally away from nodes), the ratio cancels the shared amplitude and phase:
+\begin{equation}
+\bm{\mathcal P}_2-\bm{\mathcal P}_0=-\frac{i\hbar}{2}\nabla\ln f,
+\qquad
+\boxed{\mathbf F=\frac{imc^2}{\hbar}f(\bm{\mathcal P}_2-\bm{\mathcal P}_0)
+=\frac{mc^2}{2}\nabla f.}
+\end{equation}
+This is the previously adopted mechanical force form, not a general spinor identity outside the selected branch. The attractive Newton-normalized exterior $f=2Gm_s/(c^2r)$ vanishes at infinity. A Poisson source closure $\nabla^2 f=-8\pi G\rho_m/c^2$ is adopted in this limit; neither the ratio nor the decay condition alone fixes its source law. For two distinct point sources, omit self-forces and evaluate each field at the other body. With $M=m_1+m_2$, $\mu=m_1m_2/M$, $k=Gm_1m_2$ and $\mathbf r=\mathbf x_1-\mathbf x_2$,
+\begin{equation}
+\mu\ddot{\mathbf r}=-k\frac{\mathbf r}{r^3},\qquad
+r(\phi)=\frac{L^2/(\mu k)}{1+e\cos(\phi-\phi_0)},\qquad
+e^2=1+\frac{2E_N L^2}{\mu k^2}.
+\end{equation}
+Both masses move about the inertial barycentre. This is the exact Newtonian two-body solution on the noncollision, nonzero-angular-momentum branch; radial motion follows the energy integral. Kepler's time equation supplies the usual exact implicit time dependence. No claim of a new Kepler solution is made.
+
+The next mechanical trial retains special-relativistic kinetic energies but the instantaneous Newton potential:
+\begin{equation}
+H_{\rm SR}=\sqrt{m_1^2c^4+c^2p^2}+\sqrt{m_2^2c^4+c^2p^2}-k/r.
+\end{equation}
+In this paragraph only, $U=1/r$ is dimensional and $W=H_{\rm SR}+kU$. The exact orbital equation is
+\begin{equation}
+(U')^2=\frac{(W^2-M^2c^4)(W^2-(m_1-m_2)^2c^4)}
+{4c^2L^2W^2}-U^2 .
+\end{equation}
+A prime here is $\dd/\dd\phi$. Equal masses give a precessing conic with angular factor $\sqrt{1-k^2/(4c^2L^2)}$. Unequal masses yield an elliptic quadrature after multiplying by $W^2$ and changing the angular parameter. These solutions are exact for this trial Hamiltonian, not for Einstein gravity. With $\nu=\mu/M$, the leading apsidal advance is
+\begin{equation}
+\Delta\phi_{\rm SR}=\frac{\pi(1-3\nu)k^2}{c^2L^2},\qquad
+\Delta\phi_{\rm GR}=\frac{6\pi k^2}{c^2L^2}.
+\end{equation}
+The ratio is $1/24$ at equal masses and $1/6$ in the test-particle limit. The absent momentum-dependent gravitational interaction, rather than merely the relativistic kinetic energy, is essential. This trial is retained as a failed GR-normalization gate, not as a physical relativistic binary prediction.
+
+\section{Complete QMC energy composition: conservative binary normalization}
+Chapter 12 supplies the more general energy law $E_{\rm eff}^2=\mu^2c^4 A+c^2 B^{ij}P_iP_j$. A convenient reduced description for nonspinning, structureless bodies in their centre-of-mass frame is the standard effective-one-body (EOB) ansatz of Buonanno and Damour \cite{EOB99}. It is adopted as a GR-normalization target for QGD, not a new derivation of the interaction from the spinor. Define dimensionless effective canonical variables
+\[
+R=\frac{rc^2}{GM},\quad u=R^{-1},\quad
+p_i=\frac{P_i}{\mu c},\quad j=\frac{Lc}{GM\mu},\quad
+\tau=\frac{c^3t}{GM},\quad p_r=\mathbf n\cdot\mathbf p.
+\]
+Here $r$ is the effective areal coordinate, not the original ADM separation. Write
+\begin{equation}
+\boxed{\begin{aligned}
+\epsilon^2&=A(u)\left(1+A(u)\bar D(u)p_r^2+j^2u^2\right),\\
+h_T&=\frac{H_{\rm real}}{Mc^2}=\sqrt{1+2\nu(\epsilon-1)},\quad
+h=\frac{h_T-1}{\nu}.
+\end{aligned}}
+\label{eq:qmcEOB}
+\end{equation}
+$\epsilon=E_{\rm eff}/(\mu c^2)$; the $\nu=0$ limit of $h$ is $\epsilon-1$. The quadratic energy corresponds to $B_r=A^2\bar D$, $B_\perp=A$. The energy map agrees with the invariant free two-body energy relation at infinity, $\epsilon=(H_\infty^2-m_1^2c^4-m_2^2c^4)/(2m_1m_2c^4)$; it is not a proof of a unique interacting map. In the test-mass limit $A=1-2u$, $\bar D=1$ gives exact Schwarzschild geodesic motion in the regular exterior.
+
+The Cartesian mechanical force form for the quadratic effective Hamiltonian is
+\begin{equation}
+\boxed{\dot P_i=-\frac{\mu^2c^4\partial_i A+c^2P_jP_k\partial_i B^{jk}}
+{2 E_{\rm eff}h_T}.}
+\label{eq:completeforce}
+\end{equation}
+Derivatives hold effective Cartesian canonical momenta fixed. Spatial derivatives include the changing radial direction in $B^{jk}$. At low momentum and weak field $A=1-f$, $h_T\simeq1$, $E_{\rm eff}\simeq\mu c^2$, this reduces to $\mu c^2\nabla f/2$. Equation \eqref{eq:completeforce} therefore connects the original force form to the additional kinetic responses of QMC. It is a reduced mechanical equation, not a replacement for \eqref{eq:field} or \eqref{eq:target}.
+
+\paragraph{Complete coefficient match through 2PN.}
+Set $x=\mathbf p^2$, $y=p_r$ for the formal expansion. The standard reduced ADM Hamiltonian has $H_N=x/2-u$ and
+\begin{align}
+H_1&=\frac{3\nu-1}{8}x^2-\frac{u}{2}[(3+\nu)x+\nu y^2]+\frac{u^2}{2},\\
+H_2&=\frac{1-5\nu+5\nu^2}{16}x^3\nonumber\\
+&\quad+\frac{u}{8}[(5-20\nu-3\nu^2)x^2-2\nu^2xy^2-3\nu^2 y^4]\nonumber\\
+&\quad+\frac{u^2}{2}[(5+8\nu)x+3\nu y^2]-\frac{1+3\nu}{4}u^3.
+\end{align}
+These are the coefficients in the usual $u,x,y^2\sim c^{-2}$ bookkeeping after nondimensionalization \cite{EOB99}. Compare $h$ from \eqref{eq:qmcEOB} to $H_N+H_1+H_2$ via a canonical Lie transform $e^{\{g_1+g_2,\cdot\}}$. The basic brackets are $\{u,y\}=-u^2$, $\{x,u\}=2u^2y$ and $\{x,y\}=-2u(x-y^2)$. Start with $A=1-2u+a_2u^2+a_3u^3$, $\bar D=1+d_1u+d_2u^2$. Equating all monomials, rather than just circular energies or precession, yields
+\begin{equation}
+\boxed{A=1-2u+2\nu u^3,\qquad \bar D=1+6\nu u^2}
+\label{eq:2PNpot}
+\end{equation}
+through the retained orders, with the generators
+\begin{align}
+g_1&=\frac{y}{u}\left[-\frac{\nu}{2}x+\left(1+\frac{\nu}{2}\right)u\right],\\
+g_2&=\frac{y}{u}\left[\frac{\nu}{8}x^2+(\nu-\nu^2/4)ux\right.\nonumber\\
+&\hspace{25mm}\left.+(\nu/2+\nu^2/8)uy^2+
+\frac{1-7\nu+\nu^2}{4}u^2\right].
+\end{align}
+Explicitly the transformed second-order coefficient is $H_2+\{g_1,H_1\}+\tfrac12\{g_1,\{g_1,H_N\}\}+\{g_2,H_N\}$. Symbolic residuals vanish identically for arbitrary $\nu$. This independently reproduces the established 2PN EOB potentials within the adopted energy-map and coordinate ansatz; it does not determine finite-mass potentials from the original QGD field alone.
+
+\section{Exact orbital reduction of the normalized QMC model}
+For constant $\epsilon,j$ set $P(u)=\epsilon^2-A(u)(1+j^2u^2)$. Equation \eqref{eq:qmcEOB} gives $p_r^2=P/(A^2\bar D)$. Hamilton's equations in $\tau$ yield
+\begin{equation}
+\boxed{\left(\frac{\dd u}{\dd\phi}\right)^2=
+\frac{\bar D(u)}{j^2}\left[\epsilon^2-A(u)(1+j^2u^2)\right].}
+\label{eq:orbital}
+\end{equation}
+Consequently on each monotone segment, for $j>0$, $A,\bar D>0$,
+\begin{align}
+\phi-\phi_0&=\pm j\int_{u_0}^{u}\frac{\dd v}{\sqrt{\bar D(v)P(v)}},\\
+\tau-\tau_0&=\pm \epsilon h_T\int_{u_0}^{u}
+\frac{\dd v}{A(v)v^2\sqrt{\bar D(v)P(v)}}.
+\end{align}
+The sign reverses at simple turning points; these quadratures are exact for the chosen resummed Hamiltonian. With the 1PN-matched potentials $A=1-2u$, $\bar D=1$ the radial curve is cubic; setting $u=2\wp(\phi-\phi_0;g_2,g_3)+1/6$, its invariants are $g_2=1/12-1/j^2$, $g_3=1/216+(2-3\epsilon^2)/(12j^2)$ plus an appropriate choice of phase. (Equivalently the radial equation itself defines the elliptic solution.) With \eqref{eq:2PNpot} the radicand generically has degree seven, hence an algebraic quadrature of genus three if the roots are distinct; the test-mass limit degenerates to the elliptic curve. The exact quadratures do not imply elementary solutions or exact all-orders GR for a finite mass ratio.
+
+As an invariant check, the circular angular momentum satisfies $j_c^2=-A'/[u(2A+uA')]$ (primes now denote $\dd/\dd u$). The ratio $K=\Omega_\phi/\Omega_r$ of azimuthal to small-radial-oscillation frequencies is
+\begin{equation}
+K^{-2}=\frac{\bar D}{2j_c^2}\left[A''(1+j_c^2u^2)+4A'j_c^2u+2Aj_c^2\right].
+\end{equation}
+Let $x_\Omega=(GM\Omega_\phi/c^3)^{2/3}$. Expansion gives
+\begin{equation}
+\boxed{K=1+3x_\Omega+(27/2-7\nu)x_\Omega^2+O(x_\Omega^3).}
+\end{equation}
+The missing 1PN advance $6\pi/j^2$ is restored for all mass ratios. The 2PN coefficient is also GR-normalized. The exact test-mass limit reproduces the Schwarzschild circular stability boundary $u=1/6$; finite-mass strong-field results of a truncated potential are not exact GR predictions.
+
+\section{Beyond quadratic energy: the 3PN test}
+The standard fixed EOB energy map and areal gauge encounter a higher-momentum obstruction at 3PN \cite{EOB00,EOBreview}. In one common canonical gauge the published GR-normalized extension is
+\begin{align}
+A_3&=1-2u+2\nu u^3+\nu(94/3-41\pi^2/32)u^4,\\
+\bar D_3&=1+6\nu u^2+(52-6\nu)\nu u^3,\\
+q_3&=2\nu(4-3\nu)u^2,\\
+\boxed{\epsilon^2}&\boxed{=A_3(1+A_3\bar D_3 p_r^2+j^2u^2+q_3 p_r^4).}
+\end{align}
+At this order the difference between using radial and tortoise radial momentum in the quartic term is beyond the retained order. The quartic term is classical, not a quantum $\hbar$ correction. These 3PN potentials are imported from the established EOB literature, not independently matched against the full 3PN ADM coefficients here. This identifies precisely what must be added to the quadratic QMC energy law for this particular reduction. It does not rule out all alternative canonical gauges or more general spinorial laws.
+
+Importantly the algebraic orbital reduction survives. Write $B=A_3\bar D_3$, $C=\epsilon^2/A_3-1-j^2u^2$ and $z=p_r^2$. The regular positive branch solves $q_3z^2+Bz=C$:
+\begin{equation}
+\boxed{z=\frac{2C}{B+\sqrt{B^2+4q_3 C}},\quad
+\left(\frac{\dd u}{\dd\phi}\right)^2=
+\frac{z(B+2q_3 z)^2}{j^2}.}
+\end{equation}
+For $B>0$, $C\ge0$, $q_3\ge0$ this continuously reduces to $z=C/B$ at $q_3=0$. The angular integral is $\pm j\int\dd u/[\sqrt z(B+2q_3z)]$ and the time integral is $\pm\epsilon h_T\int\dd u/[A_3u^2\sqrt z(B+2q_3 z)]$. This is an exact conservative algebraic quadrature for the selected 3PN-resummed model, not an exact radiating two-body spacetime. No 3PN spinor derivation has been established.
+
+\paragraph{Reproducible verification.}
+The accompanying QMC binary verification script performs the complete 1PN and 2PN coefficient comparison and the circular invariant test. Independent integrations of Hamilton's three radial/orbital first-order equations were compared with the turning-point quadratures; the initial turning points are $R_a=1.3R_s$, $R_p=0.7R_s$. For eight 2PN trajectories ($\nu=0,0.25,0.16,0.03$, $R_s=40,120$) the maximum azimuthal difference per radial period is $1.89\times10^{-10}$ rad and the maximum dimensionless effective energy drift is $9.35\times10^{-14}$. At $R_s=40$, equal masses give $0.583851246$ rad of apsidal advance per radial period in the resummed 2PN model. Three further 3PN-model integrations at $R_s=40$ test the quartic-momentum quadrature: maximum angular difference $3.77\times10^{-11}$ rad and maximum energy drift $9.36\times10^{-14}$. Such agreement checks the algebraic reduction and integrator, not accuracy beyond the PN matching order.
+
+\paragraph{Research conclusion.}
+The Chapter 1/12 force-first route is integrable in the Newtonian limit and extends naturally to a normalized conservative relativistic effective energy. The simple force-only special-relativistic trial fails GR; the momentum-dependent QMC composition remedies that failure through 2PN, with the known quartic extension at 3PN preserving exact quadratures. No independent QGD finite-mass source law or all-orders reduction has yet been supplied. Radiation, spin, tidal structure, and nonlocal gravitational dynamics are outside this calculation. The outstanding QGD-specific problem is to derive these effective energy responses from the collective spinor and natural invariants rather than importing them from GR. The two adopted spinorial equations remain the full field-level target.
+
+\section{Direct reduction of the collective field: the 2PN calculation}
+\label{sec:directfield}
+The v1.1 computation matched a supplied GR Hamiltonian to a QMC energy ansatz. The new calculation instead obtains the Hamiltonian by eliminating the field from the adopted Chapter 12--14 action, with no binary Hamiltonian coefficients as inputs. The comparison to the known Hamiltonian is performed only after the calculation. This is a classical result conditional on the GR-normalized constraints, covariant point-mass coupling, regularization and choice of conservative near-zone boundary conditions. It is not a microscopic derivation from the original isolated spinor.
+
+\paragraph{Why this is a spinor-field reduction.}
+On the fixed-ray paired section $g-\bar g=Jd$ with $d_\ell=n_{\ell,+}^2-n_{\ell,-}^2$, the matrix $J$ is invertible on symmetric tensors. For any field action $S$, the spinor source and field derivatives obey
+\[
+\frac{\delta S}{\delta d}=J^T\frac{\delta S}{\delta g},\qquad
+\frac{\delta^2 S}{\delta d^2}=J^T\frac{\delta^2 S}{\delta g^2}J.
+\]
+After fixing gauge and projecting on the physical subspace, a quadratic field kernel $K$ and source $j$ give the same stationary response in either coordinates: $j^T J(J^TKJ)^{-1}J^Tj=j^TK^{-1}j$. Inverse operators here refer to the gauge-fixed subspace with chosen boundary conditions. The lifted collective state is $n_\pm=A_\ell\pm (J^{-1}\operatorname{vec}(g-\bar g))_\ell/(4A_\ell)$ with conjugate phases fixed as in Section 14.3. This establishes an explicit field elimination on the spinorial quotient, not unique microscopic amplitudes or phases. The free choice of anchor cannot modify the classical binary coefficients.
+
+\subsection{Conformal and longitudinal responses}
+Use $c=1$, $\Lambda=0$; restore PN orders by counting $p^2/m^2\sim Gm/r\sim t$, with the formal parameter $t$ set to one after expansion. Adopt the ADM transverse-traceless gauge in the near zone, where
+\[
+\gamma_{ij}=\psi^4\delta_{ij}+h^{\rm TT}_{ij},\qquad K=0,
+\qquad K^{ij}=\psi^{-10}\widetilde A^{ij}
+\]
+in the conformally flat restriction. The leading TT spatial response starts at second order in the weak-field counting and will be restored below. $\psi$ is a metric weight, distinct from the source spinor and from the phase coefficients of Chapter 1. The QMC common matter energy on the slice gives the Hamiltonian and momentum constraint sources. For the conformal sector they reduce to
+\begin{align}
+\Delta\psi&=-2\pi G\sum_A m_A\psi^{-1}
+\sqrt{1+p_A^2/(m_A^2\psi^4)}\,\delta_A
+-\frac18\psi^{-7}\widetilde A_{ij}\widetilde A_{ij},\
+\partial_j\widetilde A^{ij}&=8\pi G\sum_A p_A^i\delta_A .
+\end{align}
+Here and below the sign convention for extrinsic curvature and momentum source is chosen consistently; reversing both leaves the energy unchanged. These equations follow from $R^{(3)}=-8\psi^{-5}\Delta\psi$, $K_{ij}K^{ij}=\psi^{-12}\widetilde A^2$ and the matter Hamiltonian $\sqrt{m^2+\gamma^{ij}p_i p_j}$. The ADM reduction conventions are reviewed in \cite{ADMreview}. Singular quantities in the following calculation are finite parts with point self-terms removed; this is the standard nonspinning compact-body PN approximation, not finite quantum wave packets.
+
+Let $r_A=|\mathbf x-\mathbf x_A|$, $\mathbf n_A=(\mathbf x-\mathbf x_A)/r_A$. The longitudinal field $\widetilde A=LW$, $(LW)_{ij}=\partial_i W_j+\partial_j W_i-2\delta_{ij}\partial_kW_k/3$, solves the vector Poisson equation:
+\begin{align}
+W_i&=-\sum_A\frac{G}{4r_A}[7p_{A,i}+n_{A,i}(\mathbf n_A\cdot\mathbf p_A)],\
+\widetilde A_{A,ij}&=\frac{3G}{2r_A^2}\big[p_{A,i}n_{A,j}+p_{A,j}n_{A,i}\nonumber\\ &\qquad
+-(\delta_{ij}-n_{A,i}n_{A,j})(\mathbf n_A\cdot\mathbf p_A)\big].
+\end{align}
+The asymptotic boundary energy $H=-\int\Delta\psi\,\dd^3x/(2\pi G)$ is consequently
+\begin{equation}
+H_{\rm cf}=\sum_A f_A(\psi_A-1)+\frac{1}{16\pi G}\int\psi^{-7}\widetilde A^2\dd^3x,
+\quad f_A(U)=\frac{m_A}{1+U}\sqrt{1+\frac{p_A^2}{m_A^2(1+U)^4}}.
+\end{equation}
+For $r=|\mathbf x_1-\mathbf x_2|$ write $g_r=G/r$. In the local part of the solution, $U_1=(g_r/2)f_2(U_2),\ U_2=(g_r/2)f_1(U_1)$. Iterating these equations in $t$ gives $H_{\rm loc}=\sum f_A$. The nonlocal field term in $U$ begins at order $t^3$ and must not be dropped. Its convolution is $\int\widetilde A^2(\mathbf y)/(32\pi|\mathbf x-\mathbf y|)\dd^3y$ at that order. Substitution into $\sum f_A$ gives another $-\int U^{(1)}\widetilde A^2/(16\pi G)$, where $U^{(1)}=\sum Gm_A/(2r_A)$. Together with $\psi^{-7}=1-7U^{(1)}+\cdots$,
+\begin{equation}
+H_{\rm cf}=H_{\rm loc}+\frac{1}{16\pi G}\int\widetilde A^2
+-\frac{1}{2\pi G}\int U^{(1)}\widetilde A^2+O(t^4).
+\end{equation}
+Spatial integrals have measure $\dd^3x$; the terms displayed are ordered in the stated counting. Integration by parts gives the leading cross term $-2\mathbf W_1(\mathbf x_2)\cdot\mathbf p_2$. In the centre-of-mass frame $\mathbf p_1=-\mathbf p_2=\mathbf p$ set $P=\mathbf p^2$, $Y=(\mathbf n_{12}\cdot\mathbf p)^2$. This is $-g_r(7P+Y)/2$. The next cross and single-source-in-external-potential integrals give
+\begin{equation}
+\int \frac{\widetilde A_2^2+2\widetilde A_1:\widetilde A_2}{r_1}\dd^3x
+=\frac{\pi G^2}{r^2}[-45P+3Y].
+\end{equation}
+The reflected integral has the same value; the self-only piece is scaleless and removed. Thus the order-$t^3$ longitudinal-energy contribution is $g_r^2M(45P-3Y)/4$.
+
+\paragraph{Analytical integral method.}
+At separation one, let $a=r_1/r,b=r_2/r$, $Z=(a^2-b^2+1)/2$, $\varrho^2=a^2-Z^2$, $C=(a^2+b^2-1)/(2ab)$. For $v=\mathbf p\cdot\mathbf n_1,w=\mathbf p\cdot\mathbf n_2$, their azimuthal moments are
+\[
+\langle v^2\rangle=\frac{(P-Y)\varrho^2/2+YZ^2}{a^2},\quad
+\langle w^2\rangle=\frac{(P-Y)\varrho^2/2+Y(Z-1)^2}{b^2},
+\]
+\[
+\langle vw\rangle=\frac{(P-Y)\varrho^2/2+YZ(Z-1)}{ab}.
+\]
+The integrands reduce to Laurent polynomials in $a,b$. For example
+$\widetilde A_1:\widetilde A_2=-9G^2[2PC+2C(v^2+w^2)+vw(C^2-1)]/(4r_1^2r_2^2)$.
+Use the Riesz identity at unit separation
+\[
+\int a^i b^j\dd^3x=\frac{\pi^{3/2}\Gamma((i+3)/2)\Gamma((j+3)/2)
+\Gamma(-(i+j+3)/2)}
+{\Gamma(-i/2)\Gamma(-j/2)\Gamma((i+j+6)/2)}
+\]
+with analytic continuation $i,j\to i+e,j+e$. All simple poles cancel in the complete integrals. The companion calculation evaluates the finite parts exactly with gamma recurrences and independently checks them at high precision. No measured binary coefficient enters these integrals.
+
+\subsection{The anisotropic response cannot be omitted}
+The field eliminated above was conformally flat. The leading tracefree anisotropic spatial field $h_{ij}^{\rm TT}$ obeys the near-zone stationary action obtained from the classical constraint reduction:
+\begin{align}
+H_{\rm TT}[h]&=\frac{1}{64\pi G}\int(\partial_k h_{ij})^2
+-\frac12\int h_{ij}S_{ij},\\
+S_{ij}&=\sum_A\frac{p_{A,i}p_{A,j}}{m_A}\delta_A
++\frac{1}{4\pi G}\partial_i V\partial_j V,\quad V=\sum_A\frac{Gm_A}{r_A}.
+\end{align}
+The leading TT gradient term follows from the quadratic spatial curvature; the two source vertices follow respectively from QMC matter stress and the scalar gradient energy of Chapter 12. Corrections from the TT kinetic momentum and retardation enter beyond the conservative 2PN order. With the flat TT projector $\Lambda_{ij,kl}$ and decaying inverse Laplacian $\mathcal G=(-\Delta)^{-1}$, the solution and energy are
+\begin{equation}
+h=16\pi G\mathcal G\Lambda S,\qquad
+\boxed{H_{\rm TT}^{\rm elim}=-4\pi G\int S:\mathcal G\Lambda S.}
+\label{eq:TTelim}
+\end{equation}
+This is an ordinary classical exchange of the collective anisotropic weights through their constrained response. It is not a new quantum particle or an extra independent source law. The self-source $\partial V_A\partial V_A$ is spherically symmetric and has zero TT projection; cross terms survive.
+
+\paragraph{Kinetic--kinetic and mixed exchange.}
+For momentum $\mathbf p$ on the external legs, the inverse-Laplacian TT kernel in position space is
+\begin{align}
+32\pi R\,[\mathcal G\Lambda(pp)]_{kl}
+&=p_kp_l+\tfrac12(P-5v^2)\delta_{kl}
++3v(p_kn_l+n_kp_l)\nonumber\\
+&\quad+\tfrac12(3v^2-5P)n_kn_l ,
+\end{align}
+where $R$ is the kernel separation, $v=\mathbf n\cdot\mathbf p$. It follows by expanding the Fourier projector $\Lambda=\tfrac12(P_{ik}P_{jl}+P_{il}P_{jk}-P_{ij}P_{kl})$, $P_{ij}=\delta_{ij}-\hat k_i\hat k_j$, and differentiating the inverse transforms of $k^{-2},k^{-4},k^{-6}$, namely $1/(4\pi R),-R/(8\pi),R^3/(96\pi)$. The contraction with $pp$ gives $(3P^2+2PY+3Y^2)/(64\pi r)$. At particle 1 the mixed contraction with $n_1n_2$ is $[4vw-2C(P-v^2)]/(32\pi r_1)$. Applying the same Riesz integral algorithm gives at unit separation
+\[
+\pi^{-1}\int\frac{4vw-2C(P-v^2)}{a^3b^2}\dd^3x=6(P-3Y).
+\]
+Therefore the two pieces of \eqref{eq:TTelim} are
+\begin{equation}
+H_{\rm TT}^{pp}=-\frac{g_r}{8m_1m_2}(3P^2+2PY+3Y^2),\qquad
+H_{\rm TT}^{pV}=-\frac34 g_r^2M(P-3Y).
+\end{equation}
+
+\paragraph{Static--static exchange: independent integral.}
+For the cross gradient source, the Fock potential $\ln(r_1+r_2+r)$ obeys $\Delta\ln(r_1+r_2+r)=1/(r_1r_2)$ away from the centres. Let $f_{ij}=\sum_{A\ne B}\partial_{x_A^i}\partial_{x_B^j}\ln(r_A+r_B+r)$ for unit masses and separation (the expression is symmetric). Use the explicit flat-space TT projection identity for $f_{ij}$ in \cite{TTintegrals}, Eqs. (7)--(8), not its integrated energy coefficient. With the source and normalizations above, $h=-4 f^{\rm TT}$ for the unit problem and the dimensionless static energy is $(4\pi)^{-1}\int f^{\rm TT}:\Delta f$.
+
+For prolate coordinates $\xi=a+b\ge1$, $\eta=a-b\in[-1,1]$, we obtain the following rational integrand after contracting the projection with $n_1 n_2$ and including the volume Jacobian:
+\[
+I=\int_1^\infty\!\dd\xi\int_{-1}^1\!\dd\eta\,
+\frac{3\eta^4\xi-6\eta^2\xi^3+12\eta^2\xi-12\eta^2+2\xi^3-3\xi+4}
+{2(\eta-\xi)^3(\eta+\xi)^3}.
+\]
+The partial fractions in $\eta$ and the substitution $v=1/\xi$ give a one-dimensional integral,
+\begin{align}
+I=\int_0^1\!\dd v\,\bigg[&
+\frac32v^2-\frac98v+2-\frac3{1+v}+\frac1{(1+v)^2}
++\frac{15}{8v}\nonumber\\
+&+\left(-\frac34v^3+\frac9{16}v^2-\frac34v+\frac38-\frac{15}{16v^2}\right)
+\ln\frac{1+v}{1-v}\bigg].
+\end{align}
+The apparent singularities at $v=0$ cancel before integration. For nonnegative integer $n$, $\int_0^1v^n\ln[(1+v)/(1-v)]\dd v=\frac2{n+1}\int_0^1(1-v^{n+1})/(1-v^2)\dd v$. The two singular terms together integrate to $-15(1-\ln 2)/8$. The remaining polynomial and log moments cancel all $\ln 2$ and give
+\begin{equation}
+\boxed{I=-\tfrac12,\qquad H_{\rm TT}^{VV}=-\frac{G^3m_1^2m_2^2}{2r^3}.}
+\end{equation}
+An independent numerical integration of the projected tensor rather than this rational formula gives $-0.5000025107$ with 768 Gauss--Legendre nodes in each coordinate; the error decreases consistently on refinement. The exact analytic coefficient is used in the Hamiltonian. At zero momenta the local boundary energy alone gives $-G^3m_1m_2(m_1^2+3m_1m_2+m_2^2)/(4r^3)$ at this order. The TT correction is essential even there. Time-symmetric conformal initial data are not the conservative 2PN near-zone single-particle reduction.
+
+\subsection{Result: both effective potentials from field elimination}
+Assemble $H_{\rm cf}+H_{\rm TT}^{pp}+H_{\rm TT}^{pV}+H_{\rm TT}^{VV}$. In the dimensionless ADM variables prior to the canonical transformation of Section 14.10, $u=GM/r$, $x=\mathbf p^2/\mu^2$, $y=p_r/\mu$ (here $c=1$ and the momenta in these definitions are dimensional), the coefficient calculation returns
+\begin{align}
+(H-M)/\mu &= H_N+H_1+H_2+O(t^4),\\
+H_N&=x/2-u,\\
+H_1&=(3\nu-1)x^2/8-u[(3+\nu)x+\nu y^2]/2+u^2/2,\\
+H_2&=(1-5\nu+5\nu^2)x^3/16\nonumber\\
+&\quad+u[(5-20\nu-3\nu^2)x^2-2\nu^2xy^2-3\nu^2y^4]/8\nonumber\\
+&\quad+u^2[(5+8\nu)x+3\nu y^2]/2-(1+3\nu)u^3/4.
+\end{align}
+Each coefficient agrees identically with the independent ADM comparison in \cite{ADMreview}. This is an output of the preceding field integrations, not a supplied polynomial. Solving the canonical Lie-transform equations of Section 14.10 again, now with this calculated Hamiltonian, gives uniquely within the same energy-map and areal ansatz
+\begin{equation}
+\boxed{a_2=d_1=0,\qquad a_3=2\nu,\quad d_2=6\nu.}
+\end{equation}
+Thus the effective QMC coefficients $A=1-2u+2\nu u^3$, $\bar D=1+6\nu u^2$ follow from the adopted QGD field action without fitting any GR binary Hamiltonian coefficient. The calculation is not a new classical prediction beyond GR, because the parent action and boundary prescription are the GR-normalized ones. The static, kinetic and orientation-dependent pieces demonstrate why a single Newtonian-like source profile cannot produce all the finite-mass response terms.
+
+\section{Higher momentum: a separate scattering derivation}
+A direct complete field elimination at 3PN has not yet been carried out. We can nevertheless recover the quartic radial response without importing its EOB coefficient as input, using the published conservative 2PM scattering invariant \cite{PMscat}. In the notation of Section 14.10, at fixed $\epsilon$, set $w=\epsilon^2-1$ and $j=L/(GM\mu)$ in $c=1$ units. The coefficient of $1/j^2$ in the half-angle $\chi/2$ differs from Schwarzschild by
+\[
+\delta\chi_2=\frac{3\pi}{8}(5\epsilon^2-1)(h_T^{-1}-1),\quad
+h_T=\sqrt{1+2\nu(\epsilon-1)} .
+\]
+This is an externally evaluated classical two-body scattering result, not computed from the QGD field in this step. Within the chosen radial gauge consider the correction $u^2F(p_r^2)$ to the bracket in $\epsilon^2$, with $F(z)=d_2 z+qz^2+O(z^3)$. Terms of order $u^3$ do not enter this 2PM comparison. On the unperturbed straight scattering orbit $p_r=\sqrt{w-j^2u^2}$. The radial-action shift is
+\[
+\delta I_r=-\frac1{2j}\int_0^{\sqrt w}
+\frac{F(w-v^2)}{\sqrt{w-v^2}}\dd v.
+\]
+The half-angle is $-\partial_j I_r-\pi/2$; the leading action shift therefore gives
+$\delta\chi_2=-\pi(d_2 w/8+3q w^2/32)+\cdots$. Expanding the scattering invariant in $w$ and using the independently calculated $d_2=6\nu$ now yields
+\begin{equation}
+\boxed{q=2\nu(4-3\nu).}
+\end{equation}
+This recovers precisely the quartic coefficient of Section 14.12. The complete 3PN $u^4$ and $u^3p_r^2$ coefficients, and the 2PM invariant itself, have not been independently derived in this new field calculation. No quantum term is inferred from the quartic interaction.
+
+\paragraph{Interpretation and next gate.}
+The spinor-to-effective-metric lift, QMC reciprocity and selected collective action give the full 2PN mechanical dynamics through explicit elimination. This closes the classical implementation gap at 2PN, while also explaining why the classical reduction is as nonlinear as ADM. The fields eliminated in the 2PN calculation include a genuinely tensorial response; neither a static scalar nor the unprojected norm of a single source spinor suffices. In the purely metric-mediated classical generating sector the spinor chart cannot independently select different binary observables. The outstanding microscopic question is still the independent evolution and physical quantum state of the collective generator. The next direct reduction gate is the complete 3PN near-zone action including the field momentum, higher nonlinear vertices and a consistent point-particle regularization. To demonstrate a distinct QGD prediction one must additionally evaluate the quantum-effective terms with specified states and renormalized kernels, not change the classical coefficients arbitrarily.
+
+\section{The original force as a tensorial QMC interaction}
+\label{sec:tensorforce}
+The force-first formula in Section 14.9 is a particular mechanical contraction of the full metric response. The following exact construction uses the full four-component spinor and no preferred component. It assumes a regular common metric mass shell (Chapter 12), commuting collective generators, and a fixed reference spin frame in which the Hermitian current matrices $\Gamma_a$ are constant. With $x^0=ct$, set
+\[
+M_{ab}=\eta_{ab}+\sum_s s_s\sigma_a^{(s)}\sigma_b^{(s)}-\lambda\mathcal Q_{ab},
+\quad g=T^TMT, \quad \sigma_a^{(s)}=\Psi_s^\dagger\Gamma_a\Psi_s.
+\]
+The separate $\mathcal Q$ slot is retained in the algebraic identity but is inactive in the operative model. The quantum Cauchy-product series of Section 14.2 still determines the metric order by order. A classical massive or null ray has $g^{\mu\nu}p_\mu p_\nu=-m^2c^2$, $p_0=-E/c$. Vary at fixed spatial canonical momentum on a future branch $p^0\ne0$. With $\zeta^a=T^a{}_{\mu}p^\mu$ (not the original spinorial half-rapidity coordinate),
+\begin{align}
+\dot p_i=-\partial_i E
+&=\frac{c}{2p^0}p^\mu p^\nu\partial_i g_{\mu\nu},\
+\mathcal F_i^{\rm ref}
+&=\frac{c}{p^0}\,\zeta^a M_{ab}(\partial_i T^b{}_{\nu})p^\nu
+-\frac{c\lambda}{2p^0}\zeta^a\zeta^b\partial_i\mathcal Q_{ab}.
+\end{align}
+The reference term is known from the reference coframe and the prescribed derivative slot; it must not be discarded in non-Cartesian reference coordinates. The tensorial response is
+\begin{equation}
+\boxed{\begin{aligned}
+\mathcal W_{i,ab}&=\sum_s s_s\left(\sigma_a^{(s)}\partial_i\sigma_b^{(s)}
++\sigma_b^{(s)}\partial_i\sigma_a^{(s)}\right),\\
+F_i&=\mathcal F_i^{\rm ref}+\frac{c}{2p^0}\zeta^a\zeta^b\mathcal W_{i,ab}.
+\end{aligned}}
+\label{eq:QTforce}
+\end{equation}
+This is a coordinate canonical force, not an invariant proper acceleration of a freely falling probe. Its tensor is a reference-frame derivative of the signed current dyads. The full contraction, including the coframe derivative, obeys the common mass shell.
+
+\subsection{Exact component and matrix QMC forms}
+On a nonzero component chart let $\mathcal P_{i,A}=-i\hbar\partial_i\ln\Psi_A$. For each sector (temporarily suppress its index),
+\begin{align}
+B_{a,AB}&=\Psi_A^*(\Gamma_a)_{AB}\Psi_B,\
+\partial_i\sigma_a
+&=\frac{i}{\hbar}\sum_{A,B=0}^3 B_{a,AB}
+(\mathcal P_{i,B}-\mathcal P_{i,A}^*).
+\label{eq:componentcurrent}
+\end{align}
+In particular $\partial_i(\Psi_B/\Psi_A)=(i/\hbar)(\Psi_B/\Psi_A)(\mathcal P_{i,B}-\mathcal P_{i,A})$. Thus the original ratio-gradient formula is precisely a local component identity. Equation \eqref{eq:componentcurrent} retains all component coherences and log-density derivatives; it uses the complex conjugate on the bra momentum, not a phase-only difference. At component zeros use the complete matrix QMC of Chapter 13, $\mathsf P_i=-i\hbar(\partial_i\Psi)\Psi^\dagger/(\Psi^\dagger\Psi)$ on the nonzero total spinor chart. It gives
+\begin{equation}
+\partial_i\sigma_a
+=\frac{i}{\hbar}\Psi^\dagger(\Gamma_a\mathsf P_i-\mathsf P_i^\dagger\Gamma_a)\Psi.
+\end{equation}
+At a zero of the entire spinor the direct bilinear derivative remains valid for smooth fields, not the divided chart. The resulting generalization of the original QMC force is
+\begin{equation}
+\boxed{\begin{aligned}
+F_i={}&\mathcal F_i^{\rm ref}
++\frac{ic}{\hbar p^0}\sum_s s_s(\zeta^a\sigma_a^{(s)})\\
+&\times\Psi_s^\dagger\left[
+(\zeta^b\Gamma_b)\mathsf P_i^{(s)}
+-\mathsf P_i^{(s)\dagger}(\zeta^b\Gamma_b)
+\right]\Psi_s .
+\end{aligned}}
+\label{eq:matrixforce}
+\end{equation}
+It is real because the bracket is anti-Hermitian. Under a local common phase the shift of the on-state QMC momentum is real and cancels in this bilinear. The amplitude/orientation separation is explicit: with $n=\Psi^\dagger\Psi$ and $j_a=\sigma_a/n$, $\partial_i\sigma_a=j_a\partial_i n+n\partial_i j_a$. The second term cannot in general be suppressed. Individual spinor ratios and representative amplitudes are not invariant field strengths.
+
+\paragraph{Newtonian reduction and reciprocity.}
+In a Cartesian reference chart in a stationary slow-probe weak-field limit, let $g_{00}=-1+f$, $p^0\simeq mc$, $p^i/p^0\ll1$. Equation \eqref{eq:QTforce} reduces at leading order to $F_i=(mc^2/2)\partial_i f$. If on a selected real ratio branch $f=(\Psi_2/\Psi_0)^2$, this is the original $imc^2 f(\mathcal P_{i,2}-\mathcal P_{i,0})/\hbar$. The weak normalization and selected ratio are not general field equations. The same dyadic map in \eqref{eq:QTforce}, varied at fixed matter variables, gives
+$\delta H_m=-\frac12\int\sqrt{-g}T^{ab}\delta M_{ab}\,d^3x$, hence the reciprocal source $-s_s\sqrt{-g}T^{ab}\sigma_b^{(s)}\Gamma_a\Psi_s$ for the operative metric-only branch, as in Section 14.3. This retains energy, momentum, pressure and shear stress. Equations \eqref{eq:field} and \eqref{eq:target}, not the local force identity alone, determine the field response on the selected classical branch. No independent quantum generator is inferred.
+
+\section{Exact two-centre cross response and its mechanical consequence}
+\label{sec:crossresponse}
+Work in $G=c=1$, $\Lambda=0$, on the time-symmetric Brill--Lindquist vacuum slice of Section 14.4. Write $U_A=m_A/(2r_A)>0$, $U=U_1+U_2$, $P=1+U$. Choose zero shift and the Schwarzschild-normalized lapse $N=(1-U)/P$, held fixed in time on a smooth patch $N>0$. The lapse is a gauge choice for the Cauchy problem, not a new field constraint. At $K_{ij}=0$, $S_{ij}=NR_{ij}^{(3)}-D_iD_j N$ yields
+\begin{equation}
+\boxed{\begin{aligned}
+S_{ij}&=\frac{2X_{ij}}{P^2},\\
+X_{ij}&=U_1\partial_i\partial_j U_2+U_2\partial_i\partial_j U_1\\
+&\quad-3(\partial_i U_1\partial_j U_2+\partial_i U_2\partial_j U_1)
++2\delta_{ij}\nabla U_1\cdot\nabla U_2 .
+\end{aligned}}
+\end{equation}
+This follows by differentiating $N$ and using harmonicity and the single-centre identity $U_A\partial_i\partial_j U_A=3\partial_i U_A\partial_j U_A-\delta_{ij}|\nabla U_A|^2$. The cross tensor vanishes with either source, is exchange symmetric, and traceless on the initial conformally flat slice. The exact initial derivatives are
+\begin{equation}
+\dot K_{ij}=S_{ij},\qquad
+\boxed{\ddot\gamma_{ij}=-2NS_{ij}=-\frac{4N X_{ij}}{P^2}},\qquad
+\dot\pi^{ij}=-\frac{\sqrt\gamma}{16\pi}S^{ij}.
+\end{equation}
+This is an all-strength statement at the initial time, not a solution obtained by extrapolating the time jet. In the ten-ray paired section, extend the spatial canonical momentum by zero in the lapse/shift entries, use the orthonormal symmetric tensor basis, and let $J$ be the dyad matrix. Initially $p_\ell=0$, $\dot n_{\ell,\pm}=0$. The spinorial law gives
+\begin{equation}
+\boxed{\ddot n_{\ell,\pm}=\pm\frac{1}{4A_\ell}
+\left[J^{-1}\operatorname{vec}
+\begin{pmatrix}0&0\\0&-4NX/P^2\end{pmatrix}\right]_\ell,}
+\end{equation}
+while $\dot p=J^T\operatorname{vec}(\dot\pi)$ fixes the relative phase derivative. The fields are ordinary four-component generating rays of the original positive block in the paired chart, not additional material species.
+
+\paragraph{A static completion obstruction.}
+Even allowing a different lapse cannot make this particular spatial geometry a regular normal static vacuum solution with bounded lapse at both puncture ends and $N\to 1$ at the outer end. Static trace demands $\Delta V=0$ for $V=PN$, yielding $V=1+b_1/r_1+b_2/r_2$ by removal of harmonic poles. The remaining static tensor condition is $S=-B/P^2=0$, where
+\[
+B_{ij}=P V_{,ij}+V P_{,ij}-3(P_{,i}V_{,j}+P_{,j}V_{,i})+2\delta_{ij}\nabla P\cdot\nabla V.
+\]
+At puncture $A$, $a_A=m_A/2$, $D=|\mathbf x_1-\mathbf x_2|$, the $r_A^{-3}$ and $r_A^{-2}$ terms respectively require
+\[
+b_A+a_A+(a_B b_A+a_A b_B)/D=0,\qquad a_B b_A+a_A b_B=0
+\]
+for the other puncture $B$. The second follows from the dipolar gradient term, whose radial contraction is $6\mathbf n\cdot(b_A\nabla P_{\rm reg}+a_A\nabla V_{\rm reg})/r_A^2$. Both equations require $b_A=-a_A$, then $-2a_1a_2=0$, impossible for positive masses. This excludes only this conformally flat, time-symmetric, normal static vacuum completion under the stated end conditions. It does not exclude other stationary matter-supported systems or time-dependent binaries.
+
+\subsection{The force itself acquires a direction-dependent time response}
+A probe in the initially isotropic spatial geometry has Hamiltonian $H=N\epsilon$, $\epsilon=\sqrt{m^2+|\mathbf p|^2/P^4}$. The instantaneous force is
+\[
+\mathbf F(0)=\left(\frac{2\epsilon}{P^2}+\frac{2N|\mathbf p|^2}{\epsilon P^5}\right)\nabla U .
+\]
+This is a regular probe, not a body trajectory at a puncture. Because $\dot\gamma=0$ initially and lapse is fixed, $\partial_t H=0$ then. Equations above give the exact next derivative at fixed canonical position and momentum:
+\begin{equation}
+\partial_t^2 H\big|_0=\frac{N^2}{\epsilon P^8}p_iS_{ij}p_j,
+\quad
+\boxed{\partial_t^2 F_k\big|_0
+=-\partial_k\left(\frac{2N^2}{\epsilon P^{10}}p_iX_{ij}p_j\right).}
+\label{eq:forcejet}
+\end{equation}
+These are partial time derivatives of the canonical force, not its total derivatives along a moving probe. At the point between the bodies where $\nabla U=0$ the initial force vanishes but $S=2U\operatorname{Hess}(U)/P^2$ is nonzero. For unequal masses even $\partial_t^2 F$ at this fixed phase-space point is nonzero in general: along the axis, writing distances $L_1=D\sqrt{a_1}/(\sqrt{a_1}+\sqrt{a_2})$, $L_2=D-L_1$, the third axial derivative is $-6a_1/L_1^4+6a_2/L_2^4$, nonzero if $a_1\ne a_2$. Transverse and parallel momenta of the same norm give different responses. With $a_1=0.3,a_2=0.2,D=3.2,m=1,|\mathbf p|=0.5$, the initial axial $\partial_t^2F$ is $-2.6070\times10^{-4}$ for axial momentum and $+1.3035\times10^{-4}$ for transverse momentum. This is a precise local obstruction to freezing a scalar profile or carrying only $|\mathbf p|^2$ in this evolving reference chart, not a coordinate-independent obstruction to every possible effective conservative reduction.
+
+\section{Exact energy weight in a stationary sector}
+The tensor force can still reduce to an energy-conditioned scalar when a regular conservative isotropic Hamiltonian admits an inverse energy shell $|\mathbf P|^2=W(e,u)$, where $\mathbf P=\mathbf p/(\mu c)$, $e=(E-Mc^2)/(\mu c^2)$ and $u=GM/(rc^2)$. With dimensionless $\mathbf R=c^2\mathbf r/(GM)$ and $\mathcal T=c^3t/(GM)$,
+\begin{equation}
+f_E=W(e,u)-W(e,0),\quad
+\boxed{\frac{d\mathbf R}{d\mathcal T}=\frac{2\mathbf P}{W_e},\qquad
+\mathbf F=\frac{\mu c^2}{W_e}\nabla_{\mathbf r}f_E.}
+\end{equation}
+In auxiliary time $d\lambda_{\rm orb}/d\mathcal T=2/W_e$ this is the original $d\mathbf P/d\lambda_{\rm orb}=\nabla_{\mathbf R}f_E/2$. This is exact conditional mechanics, not proof that full field elimination yields a local isotropic Hamiltonian.
+
+For a stationary spherical metric $ds^2=-A(dx^0)^2+2C dx^0 dr+B dr^2+R^2d\Omega^2$, $A>0$, $D_s=AB+C^2>0$, remove the shift by $dx'^0=dx^0-Cdr/A$ and define isotropic radius $d\ln\rho/dr=\sqrt{D_s/A}/R$. The canonical radial momentum becomes $p'_r=p_r-EC/(Ac)$ before radial reparametrization. The exact weight is
+\begin{equation}
+\boxed{\frac{p_\rho^2+L^2/\rho^2}{m^2c^2}
+=\frac{R^2}{\rho^2}\left(\frac{E^2}{m^2c^4A}-1\right).}
+\end{equation}
+This includes the exterior Schwarzschild Kerr--Schild radial shift as well as static coordinates: with $u=GM/(\rho c^2)$,
+\[
+W_S=(1+u/2)^4\left[\left(\frac{E}{mc^2}\right)^2
+\left(\frac{1+u/2}{1-u/2}\right)^2-1\right],\quad \rho>GM/(2c^2).
+\]
+At fixed effective mass, an energy-independent static spherical metric in that isotropic chart would require every radial coefficient to be affine in $z=(E_{\rm eff}/\mu c^2)^2$. The external conservative 2PM invariant \cite{PMscat} gives $w_2=3(5z-1)/(2\sqrt{1+2\nu(\sqrt z-1)})$ in the adopted effective-energy isotropic scattering chart. Its second $z$ derivative at $z=1$ is $3\nu(3\nu-4)/2$, nonzero at physical $0<\nu\leq1/4$. This excludes that particular energy-independent reduction, not the full tensor metric or a different energy map.
+
+\paragraph{Verification and remaining task.}
+The accompanying Stage 02 supplement and tensorial-force scripts verify the cross identities and original positive-block current reconstruction (maximum residual $3.4\times10^{-14}$); 400 seeded full-spinor, variable-coframe, component-node, local-phase and prescribed-$\mathcal Q$ controls pass, with matrix/component force agreement below $2\times10^{-15}$ and independent finite-difference Hamiltonian residual $1.1\times10^{-10}$. The force-jet spatial derivatives agree with independent differencing to $9.1\times10^{-14}$ over 150 points. These are identity checks, not binary motion solutions. All previous classical and formal quantum equations remain in force. Determining a globally regular, source-selected spinorial evolution, eliminating the full field for a conservative binary, and calculating the quantum-effective corrections with specified states remain open. In particular no exact comparable-mass relativistic orbit or radiating spacetime is established by these results.
+
+\begin{thebibliography}{99}
+\bibitem{QGD} QGD Chapters 1--13, canonical consolidated version, December 2026; particularly Chapters 10--13 and the spinorial field equation / first-order canonical evolution research record of 5 December.
+\bibitem{BLref} Brill--Lindquist data as reviewed in \emph{Properties of quasilocal mass in binary black hole mergers}, Phys. Rev. D \textbf{108}, 124031 (2023), Sec. III. \url{https://doi.org/10.1103/PhysRevD.108.124031}.
+\bibitem{PNref} \emph{Dynamics of spin effects of compact binaries}, MNRAS (2013), Sec. 2, orbital 1PN Hamiltonian. \url{https://doi.org/10.1093/mnras/stt1441}.
+\bibitem{ADM} R. Arnowitt, S. Deser and C. W. Misner, \emph{The Dynamics of General Relativity}, 1962. \url{https://arxiv.org/abs/gr-qc/0405109}.
+\bibitem{EOB99} A. Buonanno and T. Damour, \emph{Effective one-body approach to general relativistic two-body dynamics}, Phys. Rev. D \textbf{59}, 084006 (1999). \url{https://doi.org/10.1103/PhysRevD.59.084006}.
+\bibitem{EOB00} T. Damour, P. Jaranowski and G. Sch\"afer, \emph{Determination of the last stable orbit for circular general relativistic binaries at the third post-Newtonian approximation}, Phys. Rev. D \textbf{62}, 084011 (2000). \url{https://doi.org/10.1103/PhysRevD.62.084011}.
+\bibitem{EOBreview} T. Damour, \emph{Introductory lectures on the effective one body formalism}, \url{https://arxiv.org/abs/0910.5533}.
+\bibitem{ADMreview} G. Sch\"afer and P. Jaranowski, \emph{Hamiltonian formulation of general relativity and post-Newtonian dynamics of compact binaries}, Living Rev. Relativ. \textbf{27}, 2 (2024), \url{https://doi.org/10.1007/s41114-024-00048-7}.
+\bibitem{TTintegrals} F. M. Heinze, G. Sch\"afer and B. Br\"ugmann, \emph{The N-Body 2PN Hamiltonian and Numerical Integration of the Equations of Motion}, \url{https://arxiv.org/abs/2602.06961}, Eqs. (7)--(8) of v1 (TT projection identity).
+\bibitem{PMscat} T. Damour, \emph{Gravitational scattering, post-Minkowskian approximation, and effective-one-body theory}, Phys. Rev. D \textbf{94}, 104015 (2016), \url{https://doi.org/10.1103/PhysRevD.94.104015}, and \emph{Classical and quantum scattering in post-Minkowskian gravity}, \url{https://arxiv.org/abs/1912.02139}.
+\end{thebibliography}
+\end{document}

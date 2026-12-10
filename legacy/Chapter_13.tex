@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{tocloft}
+\usepackage{amsmath,amssymb,mathrsfs,bm,mathtools,lmodern,booktabs,tabularx,array,longtable,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{183B56}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,pdftitle={QGD Chapter 13: Spinorial Gravitational Dynamics}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small QGD $\mid$ Chapter 13}\rhead{\small Spinorial gravitational dynamics v1.0}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\renewcommand{\thesection}{13.\arabic{section}}
+\setlength{\cftsecnumwidth}{3.3em}\setlength{\cftsubsecindent}{3.3em}\setlength{\cftsubsecnumwidth}{4.0em}
+\renewcommand{\theequation}{13.\arabic{equation}}
+\newcommand{\dd}{\mathrm d}\newcommand{\tr}{\operatorname{tr}}\newcommand{\M}{\mathbb P}\newcommand{\C}{\mathscr C}\newcommand{\D}{\mathscr D}\newcommand{\Htot}{\mathscr H_G}\newcommand{\status}[1]{\textbf{[#1]}}
+\begin{document}
+\begin{center}
+{\Large\color{navy}\textbf{Quantum Gravity Dynamics}}\\[7pt]
+{\huge\textbf{Chapter 13}}\\[7pt]
+{\LARGE The Original Spinorial Solution and Gravitational Dynamics}\\[4pt]
+{\large Complete quantum correspondence and GR-normalized classical evolution}\\[8pt]
+{\small Version 1.0 $\mid$ 3 December 2026 $\mid$ S001--S007}
+\end{center}
+\hrule\vspace{10pt}
+\begin{equation}\label{eq:founding}
+\boxed{\displaystyle
+\Psi_G=\frac{\alpha_G}{r}
+\begin{pmatrix}I_2&-R_f\\R_f&I_2\end{pmatrix}
+\begin{pmatrix}
+\psi_0e^{-iS_+/\hbar}\\
+\psi_1e^{-iS_+/\hbar}\\
+\psi_2e^{iS_-/\hbar}\\
+\psi_3e^{iS_-/\hbar}
+\end{pmatrix},\qquad
+R_f=\begin{pmatrix}\sqrt f&-it_f\\it_f&-\sqrt f\end{pmatrix}.}
+\end{equation}
+\begin{quote}\itshape
+The natural invariants are one extraction from the original gravitational spinor, not the entirety of its physical content. The full wavefunction, its normalization, phases, modes, and mechanical correspondence are the point of departure.
+\end{quote}
+\textbf{Purpose.} Recover the founding source-profile construction of Chapter 1; combine it with Chapter 11's regular spinorial current representation and Chapter 12's Quantum--Mechanical Correspondence (QMC); extract its complete differential information; and normalize the classical gravitational evolution to general relativity (GR). The central classical equation is the constrained canonical system in \S\ref{sec:closure}. The independent quantum source law remains a research target.
+
+\textbf{Status and scope.} This is the new Chapter 13; it does not reinstate the discarded two-body investigation. Chapters 1--12 (Chapter 12 v1.4) are unchanged. The historical mass-to-Compton amplitude is retired. The GR-normalized classical sector permits no arbitrary vacuum deformation. The exponential R021 branch is deferred as a diagnostic for later collective dark-matter research, not accepted as an alternative classical vacuum law. No new physical observation or independent quantum gravitational source dynamics is claimed.
+
+\textbf{Status convention.} [E] established external physics; [D] exact deduction within stated hypotheses; [C] conditional model/correspondence; [H] hypothesis; [O] outstanding. Units $c=1$ in canonical GR sections; $\hbar$ retained for quantum identities. Signature $(-,+,+,+)$; fixed reference spin frame for ordinary derivatives; the current convention is $J^0=\rho$, $J^i=\Psi^\dagger\alpha^i\Psi$. The index $s$ denotes independent generating sectors, not the four entries of a single spinor.
+\newpage
+\tableofcontents
+\newpage
+\section{What the four-component solution means}\label{sec:origin}
+Equation \eqref{eq:founding} is Chapter 1, Eqs. (54)--(56), with the corrected negative-energy sign convention. Write $R_f=\bm\tau\cdot\bm\zeta$, $q=|\bm\zeta|^2$; in the historical source-profile specialization $\bm\zeta=(0,t_f,\sqrt f)$, with real dimensionless entries. General directions are required for the local metric reconstruction. The corresponding free Dirac local eigenspinor has $\bm\zeta=c\bm p/(E+mc^2)$. The two positive-energy columns carry two independent spin polarizations, and the two negative-energy columns span the opposite-energy subspace of the same local Dirac symbol. In QFT these branches are treated through particle and antiparticle quantization. They are not four independent global gravitational solutions; phase, occupations, boundary conditions and the actual differential operator select global solutions. A generating spinor need not be a physical matter spinor.
+
+\textbf{Normalization [D/C].} The canonical Newton calibration is $C_g=2GM/c^2$. Chapter 3, Eqs. (3.23)--(3.30), separates the geometric inverse-strength convention $|\alpha_G^{\rm geom}|^2=\bar\lambda_{\rm ref}/C_g$ from the physical state-amplitude convention $|\alpha_G^{\rm state}|^2=\mathcal N/\mathcal N_{\rm ref}$. These are not automatically equal. The radial prefactor $\alpha_G/r$ is retained; multiplying $\alpha_G$ by a nonzero complex constant and dividing all $\psi_j$ by it leaves the state unchanged. State normalization, physical source mass, and local component ratios are distinct. The old amplitude is not used. A term involving $\hbar$ in a reparametrization of $C_g$ is not a physical quantum correction.
+
+Let $\bm c=(c_+,c_-)^T$ collect the two two-component columns including their phases. Since $R_f^2=qI_2$, the full basis is invertible and
+\begin{align}
+U_f&=\begin{pmatrix}I&-R_f\\R_f&I\end{pmatrix},\quad U_f^\dagger U_f=(1+q)I_4,\quad W_f=U_f/\sqrt{1+q},\\
+\Psi_G&=\mathcal A W_f\bm c,\quad \mathcal A=\frac{|\alpha_G|}{r}\sqrt{1+q}.
+\end{align}
+The constant phase of $\alpha_G$ is absorbed into $\bm c$. Because $U_f$ is invertible, $U_f\bm c=U_{\tilde f}\tilde{\bm c}$ with $\tilde{\bm c}=U_{\tilde f}^{-1}U_f\bm c$. Thus unrestricted coefficients cannot physically select a source profile. A norm, a basis and a state ansatz are not an independent differential law. A fixed positive-mass Dirac interpretation requires $q<1$; the auxiliary frame remains algebraically regular for finite real $q\geq1$. This distinction is important at horizons.
+
+\section{The full current and internal quantum geometry (S001, S004)}
+Define $n_\pm=c_\pm^\dagger c_\pm$, $n=n_++n_-$. The density and complete current are
+\begin{align}
+\rho&=\mathcal A^2n,\\
+\frac{J_i}{c\rho}&=\frac{2\zeta_i}{1+q}\frac{n_+-n_-}{n}
++\frac2n\operatorname{Re}\left[c_+^\dagger\left(\tau_i-\frac{2\zeta_i R_f}{1+q}\right)c_-\right].
+\end{align}
+The second term is mode coherence. The familiar positive-branch current is recovered for $c_-=0$. Neither ordinary Dirac interference nor arbitrary auxiliary phases constitute a gravitational effect without a physical source and interaction law.
+
+For $R_f=b\tau_z+t_f\tau_y$, differentiation gives the exact connection
+\begin{equation}
+\mathcal C_\mu=W_f^\dagger\partial_\mu W_f=
+\frac1{1+q}\begin{pmatrix}i\Omega_\mu\tau_x&-\partial_\mu R_f\\\partial_\mu R_f&i\Omega_\mu\tau_x\end{pmatrix},\qquad
+\Omega_\mu=t_f\partial_\mu b-b\partial_\mu t_f.
+\end{equation}
+The full Maurer--Cartan curvature vanishes: $\dd\mathcal C+\mathcal C\wedge\mathcal C=0$. For a physically selected positive band $V_+=(I,R_f)^T/\sqrt{1+q}$, the projected connection $\mathscr A=-i V_+^\dagger\dd V_+$ and quantum geometric tensor instead yield
+\begin{align}
+\mathscr A_\mu&=\Omega_\mu\tau_x/(1+q),\\
+\mathscr Q_{\mu\nu}&=(\partial_\mu R_f)(\partial_\nu R_f)/(1+q)^2,\\
+\mathscr G_{\mu\nu}&=(\partial_\mu b\partial_\nu b+\partial_\mu t_f\partial_\nu t_f)I_2/(1+q)^2,\\
+\mathscr F_{\mu\nu}&=-2(\partial_\mu b\partial_\nu t_f-\partial_\nu b\partial_\mu t_f)\tau_x/(1+q)^2.
+\end{align}
+These are quantum state-space quantities, not spacetime curvature. For fixed $\tau_x$ eigenvectors $\chi_\pm$, positive-band states with identical density and scalar phase have identical currents but a projected QMC difference $2\hbar\Omega_\mu/(1+q)$. This distinction is conditional on physical band selection and the common fixed-frame phase convention. For $b=\sqrt{r_s/r}$, $t_f=0$, the orientation metric is $\mathscr G_{rr}=r_s/[4r(r+r_s)^2]$ times $I_2$; it is finite at $r_s$ but not at the centre. No singularity resolution follows.
+
+\textbf{Four-mode dynamical control [C].} S001 used the prescribed local Hamiltonian $E W_f\beta W_f^\dagger$ and $b=a_0\cos\omega T$, $t_f=a_0\sin\omega T$. In the two conserved sectors of $\beta\operatorname{diag}(\tau_x,\tau_x)$ with eigenvalue $s=\pm1$, the transfer probability is
+\begin{equation}
+P_{+\to-}^{(s)}=\frac{w^2D^2}{\Delta_s^2}\sin^2(\Delta_s T/\hbar),\quad
+\Delta_s^2=E^2+w^2+2sEwC_0,
+\end{equation}
+where $w=\hbar\omega/2$, $C_0=(1-a_0^2)/(1+a_0^2)$, $D=2a_0/(1+a_0^2)$. This exact driven control illustrates mode coupling, not gravitational particle production or a determined source law.
+
+\section{Physical differential solutions and boundary conditions (S002--S003)}
+The wavefunction should be interrogated as in Dirac theory: solve a differential problem, not merely form bilinears. As a controlled class consider $\widehat H=V+\beta mc^2N+(c/2)\{s,\bm\alpha\cdot\widehat{\bm p}\}$ with real $N,s>0,V$, central in a flat reference spatial chart. Use $\hbar=c=1$ in this section. In a fixed angular channel $\kappa$ (not a normalization anchor), the stationary physical spinor is
+\begin{equation}
+\Psi=\frac{e^{-iEt}}{r\sqrt{s}}\begin{pmatrix}F\Omega_{\kappa m_j}\\iG\Omega_{-\kappa m_j}\end{pmatrix},\qquad
+F'=aG-\kappa F/r,\quad G'=\kappa G/r-dF,
+\end{equation}
+where $a=(E-V+mN)/s$, $d=(E-V-mN)/s$. The speed rescaling is exact from $\{s,\alpha\cdot p\}/2=\sqrt{s}\alpha\cdot p\sqrt{s}$. This is not a general curved Dirac operator. For $z=-iG/F$ on $F\ne0$,
+\begin{equation}
+z'=2\kappa z/r+id-iaz^2.
+\end{equation}
+A real nonzero $z$ must obey $z'=2\kappa z/r$, $d=az^2$; for $\kappa=-1$, $z^2\propto r^{-4}$ rather than $r^{-1}$. Thus identifying the original real source profile with an exact physical probe ratio fails in this restricted class. For the free outgoing $\kappa=-1$ mode $F=e^{ikr}$, $z=(k+i/r)/(E+m)$, $k^2=E^2-m^2$: a finite-wavelength imaginary ratio arises even without gravity.
+
+Define $n=|F|^2+|G|^2$, $S=|F|^2-|G|^2$, $C=2\Re(F^*G)$, $D=2\Im(F^*G)$. Their exact closed radial relations are
+\begin{align}
+n^2&=S^2+C^2+D^2, & D'&=0,\\
+n'&=-2\kappa S/r+(a-d)C,&S'&=-2\kappa n/r+(a+d)C,\\
+C'&=(a-d)n-(a+d)S.
+\end{align}
+A regular stationary source-free centre has zero integrated flux $D$. Bound modes require decay, normalization and regularity; regular elastic partial-wave scattering requires equal incoming/outgoing flux; outgoing-only modes require suitable source or absorbing boundary. These are physical boundary conditions in the stipulated Hermitian class, not boundary conditions for all auxiliary generators. Twenty-four compact-well controls verified elastic flux conservation.
+
+\subsection{Exact finite-wavelength QMC inverse}
+Let $p=\Im(F^*F'+G^*G')/n$, $v_r=sD/n$. Multiplying the radial equations gives
+\begin{equation}\label{eq:flux}
+\boxed{p=(E-V)v_r/s^2.}
+\end{equation}
+Real radial multipliers do not affect these phase derivatives. For $V=0$ and nonzero flux, the propagation coefficients $A=N^2,B=s^2$ are reconstructed from $B=Ev_r/p$, $N=s(a-d)/(2m)$, with $a=p_F/\Re z$, $d=|z|^2p_G/\Re z$ and $p_F=\Im(F'/F),p_G=\Im(G'/G)$. This is exact at finite wavelength, unlike an assumed ray mass shell. Near zero flux the inversion is ill-conditioned. Simulated current readouts used the prescribed physical current operator, not independent experiments.
+
+For real standing modes, set $S_n=S/n,C_n=C/n$ and $\vartheta'=(S_n C_n'-C_n S_n')/2$. Without dividing by flux,
+\begin{equation}\label{eq:standing}
+\boxed{Y=\kappa C_n/r-\vartheta'=E/s-V/s-m S_n N/s.}
+\end{equation}
+A rank-three design matrix from calibrated massive probe states recovers $(1/s,-V/s,N/s)$. Thus QMC can access propagation even for zero-current states. These equations are inverse identities for a specified central operator; they do not establish the operator's gravitational source dependence.
+
+\subsection{Forces as a derived observable, not the definition of gravity}
+Restoring units, Ehrenfest evolution for the stipulated Hermitian Hamiltonian gives
+\begin{equation}
+\frac{\dd\langle p_i\rangle}{\dd t}=-\left\langle \partial_iV+\beta mc^2\partial_iN+\frac c2\{\partial_i s,\bm\alpha\cdot\widehat{\bm p}\}\right\rangle.
+\end{equation}
+On a positive-band narrow WKB packet the local on-shell ratio gives $\langle\beta\rangle=(1-q)/(1+q)$ and $\langle\alpha^i\rangle=2\zeta_i/(1+q)$. The ray force is
+\begin{equation}
+\bm F=-\nabla V-(E-V)\left[\frac{(1-q)^2}{(1+q)^2}\nabla\ln N+\frac{4q}{(1+q)^2}\nabla\ln s\right].
+\end{equation}
+The two weights sum to unity and the kinetic weight is the squared local speed in units of $c$. The force is canonical, not generally $m$ times coordinate acceleration. A scalar lapse-only model and a Schwarzschild radial model can possess the same normalized on-shell ratio at fixed $E$, but different speeds and forces. These were diagnostic controls, not admissible alternatives to GR in the normalized classical sector. The objective is complete propagation and reciprocal interaction, not a Newtonian force theory.
+\section{Relativistic spectral and classical dressing (S004--S005)}
+The exact operator $\mathscr S_f=W_f\beta W_f^\dagger$ satisfies
+\begin{equation}
+\mathscr S_f=\frac{(1-q)\beta+2\bm\zeta\cdot\bm\alpha}{1+q},\qquad \mathscr S_f^2=I.
+\end{equation}
+If a Hermitian symbol has these two doubly degenerate eigenspaces, it is $H=E_0I+\mathcal E\mathscr S_f$. Setting $\mathcal M c^2=\mathcal E(1-q)/(1+q)$, $c\bm\pi=2\mathcal E\bm\zeta/(1+q)$ proves $(E-E_0)^2=\mathcal M^2c^4+c^2|\bm\pi|^2$. Neither energy scale is fixed by this identity. In the stipulated momentum-linear relativistic class $\mathcal M=Nm$, $\pi_a=L_a{}^ip_i$, $E_0=V+v^ip_i$,
+\begin{equation}\label{eq:massshell}
+\boxed{(E-V-v^ip_i)^2=N^2m^2c^4+c^2 L_a{}^iL_a{}^jp_ip_j.}
+\end{equation}
+For $V=0$, use QMC $E=-\partial_tS$, $p_i=\partial_iS$ and define $\gamma^{ij}=L_a{}^iL_a{}^j/N^2$. The Hamilton--Jacobi equation is $g^{\mu\nu}\partial_\mu S\partial_\nu S+m^2c^2=0$, with
+\begin{equation}\label{eq:admmetric}
+\boxed{\dd s^2=-N^2c^2\dd t^2+\gamma_{ij}(\dd x^i-v^i\dd t)(\dd x^j-v^j\dd t).}
+\end{equation}
+Conversely every regular local Lorentzian metric with spacelike foliation has such a decomposition and spatial square root. This proves representation of all local GR ray propagation in this class, not independent field dynamics. The ADM shift is $N^i=-v^i$. General curved spinor transport also requires the appropriate connection and lower-order terms, not just the principal symbol.
+
+\textbf{Fixed-frame obstruction [D].} If one insists on the same momentum-independent eigenspaces $W_f(x)$ for every direction, the doubly degenerate first-order symbol has characteristic polynomial $[(E-v\cdot p)^2-(d\cdot p)^2]^2$. Its spatial form has rank one, not three. Physical probe eigenspinors must generally depend on momentum or have a more general symbol. The source-profile spinor is therefore not automatically the universal propagation eigenbasis.
+
+\textbf{Strong-field control [C].} Identify the original $b=\sqrt f$ conditionally with a radial collective flow $v^r=-c\sqrt f$, $N=1$, flat spatial metric. Then
+\begin{equation}
+E_\pm=-c\sqrt f\,p_r\pm\sqrt{m^2c^4+c^2|\bm p|^2},\quad
+\dd s^2=-c^2\dd t^2+(\dd r+c\sqrt f\,\dd t)^2+r^2\dd\Omega^2.
+\end{equation}
+With $f=r_s/r$ this is Painlev\'e--Gullstrand Schwarzschild. The zero-local-momentum infall congruence satisfies $\ddot r=c^2 f'/2=-GM/r^2$, and radial null coordinate speeds are $-c\sqrt f\pm c$. The horizon $f=1$ is regular in this chart. The photon orbit $3GM/c^2$ and ISCO $6GM/c^2$ follow because the geometry is exact Schwarzschild. No derivation of the flow identification is asserted. Replacing $\sqrt f$ by the normalized current $2\sqrt f/(1+f)$ instead fails Newton calibration by a factor of four; rescaling it to correct the weak limit eliminates the horizon in this flow class. The actual classical source constraint is imposed in \S\ref{sec:closure}.
+\section{The complete quantum envelope (S006)}\label{sec:envelope}
+The Chapter 12 projected Dirac envelope is the direct QMC dressing of \eqref{eq:founding}:
+\begin{equation}\label{eq:scalar}
+\boxed{\mathcal P_\mu^D=-i\hbar\left[\partial_\mu\ln\mathcal A+\frac{\bm c^\dagger(\partial_\mu+\mathcal C_\mu)\bm c}{\bm c^\dagger\bm c}\right].}
+\end{equation}
+Its real part records the projected phase and orientation momentum; its imaginary part is $-\hbar\partial_\mu\ln\rho/2$. With $Q=\Psi\Psi^\dagger/\rho$, define a matrix envelope and its exact decomposition:
+\begin{equation}\label{eq:matrix}
+\boxed{\M_\mu^G=-i\hbar\frac{(\partial_\mu\Psi)\Psi^\dagger}{\rho}=\mathcal P_\mu^D Q-i\hbar(\partial_\mu Q)Q.}
+\end{equation}
+Here $Q^2=Q$, $\tr Q=1$, $\tr\M_\mu^G=\mathcal P_\mu^D$. Differentiate $Q\Psi=\Psi$ and decompose $\partial_\mu\Psi$ into its parallel and perpendicular parts to prove \eqref{eq:matrix}. This retains the complete local first derivative since $\M_\mu^G\Psi=-i\hbar\partial_\mu\Psi$. It is a rank-one right-supported matrix, not a new unrestricted gauge field. The compatible data $\rho,Q,\mathcal P^D$ reconstruct the nonzero state locally up to a constant phase: select a local unit section $u$ of $Q$ and integrate the difference between $\Re\mathcal P/\hbar$ and $-iu^\dagger\dd u$. Global nodes, holonomies and mixed density operators need separate treatment. The curl obeys
+\begin{equation}
+\partial_\mu\mathcal P_\nu^D-\partial_\nu\mathcal P_\mu^D=-i\hbar\tr\big(Q[\partial_\mu Q,\partial_\nu Q]\big).
+\end{equation}
+A scalar wavefunction has zero local curl away from zeros. The matrix construction exposes internal quantum geometry, not independent spacetime curvature. In other spin frames or with gauge fields, use the corresponding covariant derivative and connection consistently.
+
+\subsection{Exact evolution and conservation}
+For a stipulated first-order Hermitian operator $\widehat H=B+\{A^i,\widehat p_i\}/2$, $\widehat p_i=-i\hbar\partial_i$, where $A^i,B$ are Hermitian matrices, right multiply the spinor equation by $\Psi^\dagger/\rho$. Then
+\begin{equation}\label{eq:evolution}
+\boxed{-\M_t^G=BQ+A^i\M_i^G-\frac{i\hbar}{2}(\partial_i A^i)Q.}
+\end{equation}
+Multiplication on the right by $\Psi$ recovers $i\hbar\partial_t\Psi=\widehat H\Psi$, proving equivalence on compatible nonzero states. The trace gives the energy relation; the $(I-Q)$ projection gives $i\hbar(\partial_tQ)Q=(I-Q)[BQ+A^i\M_i^G-(i\hbar/2)(\partial_iA^i)Q]$. With $u^j=\tr(QA^j)$, probability conservation is $\partial_t\rho+\partial_j(\rho u^j)=0$. Canonical momentum density $p_i^R=\Re\mathcal P_i^D$ obeys
+\begin{align}
+\partial_t(\rho p_i^R)+\partial_j T^j{}_i&=-\Psi^\dagger(\partial_iB)\Psi-\Re\Psi^\dagger(\partial_iA^j)\widehat p_j\Psi,\\
+T^j{}_i&=\rho u^j p_i^R+\hbar\rho\Im\tr[Q A^j(\partial_i Q)Q].
+\end{align}
+The extra orientation flux is an exact part of quantum mechanical momentum transport; it is not automatically a new gravitational stress to add on top of the full matter stress. The characteristic determinant $\det(EI-A^ip_i)$ controls principal propagation, while $B$ and gradients give lower-order evolution. Equation \eqref{eq:evolution} is a quantum evolution identity conditional on a chosen operator. It is not the closed gravitational source equation until $A^i,B$ are determined reciprocally.
+
+\subsection{Why the scalar envelope alone is insufficient}
+S006 gives a counterexample in the regular current chart. Take timelike signed current pairs $J_{k,\pm}=(-j,\pm u\,\bm e_k)$, $k=1,2,3$, and negative-signed constant copies with $u=u_0$, $j>u,u_0$. Chapter 11's lift yields fixed norm $j$, constant polarization and real varying ratio along a fixed direction, so $\Psi^\dagger\partial_\mu\Psi=0$ for every generator. All scalar envelopes vanish. Yet the signed dyads generate $\dd s^2=-\dd t^2+a(t)^2\dd\bm x^2$, $a^2=1+2(u^2-u_0^2)$. On a sufficiently small patch choose $a=e^{Ht}$, and all currents remain timelike. Minkowski and this expanding metric have identical scalar envelopes but $R=0$ versus $12H^2$; the vacuum Hamiltonian residual is $6H^2$ for $\Lambda=0$. The latter is not an admissible vacuum solution. This is a kinematic insufficiency theorem: a scalar envelope alone cannot distinguish all gravitational constraints in the unrestricted chart. Matrix envelopes distinguish the orientations. It does not rule out a physical law that constrains these configurations.
+\section{From spinorial data to full gravitational initial data}\label{sec:bridge}
+The operative Chapter 10 master metric is the signed-current metric with a formal $\hbar$ expansion of $\sigma_a^{(s)}$. The full historical Chapter 2 form included the additional $-\lambda\mathcal Q_{ab}$ inside the coframe brackets; that derivative slot is inactive, not a second correction. The classical chart used here is
+\begin{equation}\label{eq:metric}
+g_{\mu\nu}=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}+\sum_s s_s\sigma_a^{(s)}\sigma_b^{(s)}\right],\quad s_s=-\varepsilon_s.
+\end{equation}
+Chapter 11, Eq. (11.22), lifts any future timelike $J^a=(j,\bm u)$ by
+\begin{equation}
+w=\sqrt{j^2-|\bm u|^2},\quad |A|^2=(j+w)/2,\quad \bm\zeta=\bm u/(j+w),\quad \Psi=A\begin{pmatrix}\chi\\(\bm\tau\cdot\bm\zeta)\chi\end{pmatrix},\quad \chi^\dagger\chi=1.
+\end{equation}
+Let $h$ denote an arbitrary bounded symmetric internal metric deformation. Choose a constant invertible matrix $C$ of four timelike covectors with sufficiently large anchor scale, $d=C^{-T}h/4$, $Y_\pm=C\pm d$. Then
+\begin{equation}\label{eq:paired}
+Y_+^TY_+-Y_-^TY_-=2(C^Td+d^TC)=h.
+\end{equation}
+All rows remain strictly timelike on the chosen patch. Thus a collection of original spinorial generators (eight on this paired section) represents every local regular metric. Four independent anchors are needed for full rank within this paired architecture; not a universal minimum. The auxiliary fibre does not add metric degrees of freedom. This proof is local; it is not a global normalized quantum state construction.
+
+For fixed reference current matrices $O_a$, $\sigma_a=\rho\tr(O_aQ)$ and $\partial_\mu(\rho Q)=i\rho(\M_\mu^G-\M_\mu^{G\dagger})/\hbar$. Therefore
+\begin{equation}\label{eq:currentjet}
+\boxed{\partial_\mu\sigma_a=\frac{i\rho}{\hbar}\tr\left[O_a(\M_\mu^G-\M_\mu^{G\dagger})\right].}
+\end{equation}
+Differentiate \eqref{eq:metric} (include coframe derivatives when needed) to obtain the metric jets. From \eqref{eq:admmetric}, using $c=1$ and the positive extrinsic curvature convention,
+\begin{equation}\label{eq:canonical}
+K_{ij}=\frac{\partial_t\gamma_{ij}+\mathcal L_{\bm v}\gamma_{ij}}{2N},\qquad
+\boxed{\pi^{ij}=\frac{\sqrt\gamma}{16\pi G}(K^{ij}-\gamma^{ij}K).}
+\end{equation}
+The original states and their complete envelopes thus encode $(\gamma_{ij},\pi^{ij})$ on a regular slice, not just ray trajectories. Conversely any local metric jet admits the paired lift by differentiating \eqref{eq:paired}. The canonical phase-space structure is imported by the GR correspondence, not the usual Hilbert-space symplectic form of unconstrained spinors. Lapse and shift remain independent multipliers. The Chapter 11 action pullback gives Einstein equations on spanning timelike sectors; it is not the independent spinorial law and is not used as the starting point of the following selection proof.
+\section{The GR-normalized classical gravitational equation}\label{sec:closure}
+\textbf{Central equation [C/E].} In units $c=1$, the gravitational constraint and the complete classical evolution system are
+\begin{equation}\label{eq:constraint}
+\boxed{\C_G=\frac{16\pi G}{\sqrt\gamma}\left(\pi_{ij}\pi^{ij}-\frac12\pi^2\right)-\frac{\sqrt\gamma}{16\pi G}(R^{(3)}-2\Lambda),\qquad \D_{G,i}=-2\gamma_{ij}D_k\pi^{kj}.}
+\end{equation}
+\begin{equation}\label{eq:ham}
+\Htot=\int\dd^3x\left[N(\C_G+\C_m)-v^i(\D_{G,i}+\D_{m,i})\right]+\mathscr H_{\partial}.
+\end{equation}
+\begin{equation}\label{eq:grav}
+\boxed{\begin{aligned}
+\partial_t\gamma_{ij}&=\frac{\delta\Htot}{\delta\pi^{ij}},\\
+\partial_t\pi^{ij}&=-\frac{\delta\Htot}{\delta\gamma_{ij}},\\
+\C_G+\C_m&=0,\\
+\D_{G,i}+\D_{m,i}&=0.
+\end{aligned}}
+\end{equation}
+The matter canonical equations and compatible initial and boundary data are included. Equations \eqref{eq:constraint}--\eqref{eq:grav} are ADM general relativity \cite{adm}; their QGD representation uses \eqref{eq:founding}, \eqref{eq:matrix}, \eqref{eq:currentjet} and \eqref{eq:canonical}. They are the present classical counterpart of EFE, not merely an energy--momentum dispersion equation. The first evolution equation advances spatial geometry, the second its canonical momentum; the two constraint equations enforce admissible energy and momentum data. $\pi=\gamma_{ij}\pi^{ij}$; $R^{(3)}$ is intrinsic spatial curvature; $\mathscr H_{\partial}$ is the boundary charge appropriate to the chosen variational problem. $\Lambda$ is a fixed classical input, not derived vacuum energy.
+
+\subsection{Selection proof: why the coefficients are fixed}
+R023 in Chapter 12 begins with the common normal propagation $H[n]=n\sqrt{m^2+\gamma^{ij}p_ip_j}$. Its canonical particle bracket is
+\begin{equation}
+\{H[n_1],H[n_2]\}=(n_2\partial_i n_1-n_1\partial_i n_2)\gamma^{ij}p_j.
+\end{equation}
+The mass and derivatives of the spatial metric cancel. This motivates the classical local deformation consistency principle; the particle bracket alone does not imply full gravitational field constraints. Assume the canonical collective variables $(\gamma,\pi)$, independent lapse and shift, off-shell hypersurface-deformation algebra, spatial covariance, a reversible parity-even local two-derivative metric-only ansatz, common covariant matter and suitable boundary data. Within the restricted ansatz
+\begin{equation}
+\C_G=\frac{a}{\sqrt\gamma}(\pi_{ij}\pi^{ij}-\lambda_H\pi^2)-b\sqrt\gamma R^{(3)},\quad \D_{G,i}=-2\gamma_{ij}D_k\pi^{kj},
+\end{equation}
+let $V^i=\gamma^{ij}(n_1\partial_j n_2-n_2\partial_j n_1)$. The gravitational field bracket is
+\begin{align}
+\{\C_G[n_1],\C_G[n_2]\}&=ab\D_G[V]\\
+&\quad-2ab(2\lambda_H-1)\int\sqrt\gamma V^i\partial_i(\pi/\sqrt\gamma)\dd^3x.\notag
+\end{align}
+For the proof use $\delta\C_G[n]/\delta\pi^{ij}=2an(\pi_{ij}-\lambda_H\pi\gamma_{ij})/\sqrt\gamma$. The derivative-of-lapse term in the curvature variation with respect to $\gamma_{ij}$ is $-b\sqrt\gamma(D^iD^jn-\gamma^{ij}\Delta n)$. The ultralocal terms cancel in the antisymmetric bracket. Integrating the remaining expression by parts gives the displayed transport term and trace-gradient term. Off-shell equality to $\D_G[V]$ requires $ab=1$ and $\lambda_H=1/2$. The R022 static weak-field calibration fixes $b=1/(16\pi G)$, so $a=16\pi G$. A constant $2b\Lambda\sqrt\gamma$ is allowed without changing the derivative-of-lapse bracket. Standard covariant matter closes with the corresponding momentum generator, given its own consistent constraints. This is the restricted Hojman--Kucha\v r--Teitelboim-type reconstruction \cite{hkt}; it is not an assumption-free derivation from the spinor.
+
+\subsection{Equivalence to full Einstein dynamics}
+The canonical action is $\int(\pi^{ij}\dot\gamma_{ij}-N\C_{\rm tot}+v^i\D_{{\rm tot},i})\dd t\dd^3x$ plus matter symplectic terms and boundary terms. Varying $\pi$ yields \eqref{eq:canonical}. Eliminating $\pi$ gives
+\begin{equation}
+S_G=\frac1{16\pi G}\int N\sqrt\gamma\big(K_{ij}K^{ij}-K^2+R^{(3)}-2\Lambda\big)\dd t\dd^3x.
+\end{equation}
+With the appropriate boundary completion this is the Einstein--Hilbert action. It was reached through canonical consistency and calibration, not chosen as the initial spinorial interaction. Common matter then gives $G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi GT_{\mu\nu}$. Conversely Einstein evolution yields \eqref{eq:grav}, and the regular chart of \S\ref{sec:bridge} lifts all such local solutions. Four first-class constraints remove eight of twelve canonical metric phase-space dimensions, leaving two local physical configuration degrees of freedom and their momenta. The first-class algebra propagates the constraints under consistent evolution. This is a full local classical dynamical equivalence, covering rotating systems, strong gravity, radiation and cosmology, not only particle geodesics. Global topology, boundary charges and a well-posed gauge-fixed numerical evolution require the usual additional treatment.
+
+\textbf{Classical normalization excludes arbitrary vacuum profiles.} In the flow model, flat slices have $K^r{}_r=b'$ and $K^\theta{}_\theta=K^\phi{}_\phi=b/r$ for the opposite overall sign of $K$ (or all three negated in the convention \eqref{eq:canonical}); the quadratic constraint is unchanged. With $b=\sqrt f$,
+\begin{equation}
+R^{(3)}+K^2-K_{ij}K^{ij}=\frac2{r^2}(rf)'=0.
+\end{equation}
+Hence $rf=C_g$ and $f=2GM/(c^2r)$. The diagnostic $f=r_s/r+\epsilon r_s^2/r^2$ gives residual $-2\epsilon r_s^2/r^4$ and is excluded for $\epsilon\ne0$ in classical vacuum at $\Lambda=0$. Mathematical representation freedom is not physical solution freedom.
+
+\section{S007: Does the spinorial representation improve on EFE?}\label{sec:advantages}
+\textbf{Fair comparison.} EFE is not restricted to the raw ten component equations in arbitrary coordinates. Its ADM, tetrad, generalized harmonic and BSSN formulations, symmetry reductions and quantum matter couplings are available. A valid advantage must outperform a matched representation or solver, supply additional justified physical information, or make a new calculation tractable. A known exact solution written in a new basis is not a new gravitational prediction.
+
+\subsection{Exact canonical pullback: a direct equation in generating variables}
+An immediate consequence of the paired section is a canonical dressing in current coordinates. Fix lapse and shift as multipliers and consider spatial variations $\delta\gamma$. For the explicit constant spatial section below choose zero shift and a prescribed lapse, in an adapted Cartesian reference frame. Extend $\pi^{ij}$ to a symmetric $4\times4$ matrix $\Pi$ with zero time entries in an adapted coordinate reference frame. For $h=2(C^Td+d^TC)$, the canonical one-form is
+\begin{equation}\label{eq:oneform}
+\int\pi^{ij}\delta\gamma_{ij}\dd^3x=\int\tr(\Pi^T\delta h)\dd^3x=\int\tr[(4C\Pi)^T\delta d]\dd^3x.
+\end{equation}
+Thus the lifted momentum is $P_d=4C\Pi$. In six orthonormal spatial symmetric components, let $J$ be the linear map $\delta d\mapsto\delta\gamma$, and $S$ the restriction of the section $C^{-T}h/4$ to spatial variations with fixed temporal components. Then $JS=I_6$, $P_d=J^T\pi$. On this section the pullback two-form is exactly canonical: for tangent variations $(x,p),(y,q)$, $(J^Tp)^T(Sy)-(J^Tq)^T(Sx)=p^Ty-q^Tx$. Therefore the reduced chart is symplectically equivalent, not a new quantum canonical algebra. Extra current coordinates in the kernel of the spatial map do not acquire physical momenta from this pullback. The unrestricted map also contains lapse/shift directions, which are not propagating modes. The original spinor phases, occupations and fibre directions do not become canonical quantum degrees of freedom by this argument.
+
+An advantage within the QGD representation is that the paired map is affine and its section algebraic: no nonlinear inverse solve is required. With symmetric tetrahedral anchors of time component $-2$ and spatial norm $1.6$, the spatial section has Euclidean condition number one. This is a coordinate-conditioning result in the chosen norms, not a PDE conditioning or solver speed result; the direct spatial metric is also an identity chart.
+
+More generally, pull back the Hamiltonian in \eqref{eq:ham} by $\gamma(d)$ and $\pi=S^TP_d$ on the regular section. In a fixed temporal-component chart with constant anchors, the directly dressed classical equations are
+\begin{equation}\boxed{\dot d=S\frac{\delta\Htot}{\delta\pi},\qquad \dot P_d=-J^T\frac{\delta\Htot}{\delta\gamma},\qquad \C_{\rm tot}=0,\quad \D_{{\rm tot},i}=0.}\end{equation}
+With time-dependent prescribed lapse and zero shift add the derivative of the corresponding temporal section offset to $\dot d$. Other gauges use the appropriate section including temporal variations. Here $d$ denotes the vectorized current displacement and all spatial symmetric tensors are expressed in the six-component orthonormal basis. Multiplication by $J$ and $S^T$ recovers \eqref{eq:grav} exactly. This supplies a classical equation directly in the paired generating variables; it does not supply a new independently quantized spinor evolution. For a regular invertible point transformation $z=F(y)$ on a gauge-fixed first-order physical evolution system, the principal matrices transform by similarity, $A^i_y=(DF)^{-1}A_z^i DF$. Physical characteristics are unchanged. Additional auxiliary variables and constraints can modify numerical behavior, but the affine pullback alone cannot remove the physical nonlinear evolution or create additional propagating modes. This comparison does not prove that no future algorithm could improve on GR solvers.
+
+\subsection{Exact nonlinear gravitational-wave benchmark}
+For a nonstatic and nonspherical control, take the exact Rosen-coordinate plane-wave family (local patch, before a caustic),
+\begin{equation}
+\dd s^2=-\dd t^2+\dd z^2+a(u)^2\dd x^2+b(u)^2\dd y^2,\quad u=t-z,\quad a=\cos(ku),\quad b=\cosh(lu).
+\end{equation}
+Its only possibly nonzero Ricci null component in null coordinates is $R_{uu}=-(a''/a+b''/b)=k^2-l^2$. Thus $l=k$ is an exact nonlinear vacuum wave and $l\ne k$ is an off-shell vacuum control. On the given slice $N=1,v=0$, $K^i{}_j=\operatorname{diag}(a'/a,b'/b,0)$ in spatial order $x,y,z$. The intrinsic curvature is $R^{(3)}=-2(a''/a+b''/b+a'b'/(ab))$. The Hamiltonian and $z$ momentum residuals (up to conventional momentum density factors) are
+\begin{equation}
+\boxed{\mathcal R_H=-2(a''/a+b''/b)=2(k^2-l^2),\qquad \mathcal R_{M,z}=a''/a+b''/b.}
+\end{equation}
+The test lifts analytic metric jets into eight timelike spinors via \eqref{eq:paired}; evaluates the first current derivative through the matrix envelope \eqref{eq:currentjet}; and reconstructs the second jet through $\sigma''=2\Re(\Psi^\dagger O\Psi''+\Psi'^\dagger O\Psi')$. Compute constraints independently from the metric jets. For $k\in\{0.2,0.5,1,1.4\}$, $l\in\{k,0.8k,1.2k\}$, $101$ points per profile on $[-0.65,0.65]$, the exact four vacuum cases and eight deliberately nonvacuum cases agree with the benchmark. This verifies representational equivalence, not independent wave generation or a numerical evolution algorithm.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{Xr}
+\toprule Test & Maximum absolute discrepancy\\\midrule
+Metric (1,212 samples) & $1.42\times10^{-14}$\\
+First metric jet & $2.66\times10^{-15}$\\
+Second metric jet & $1.07\times10^{-14}$\\
+Hamiltonian residual vs analytical & $8.75\times10^{-14}$\\
+Momentum residual vs analytical & $4.38\times10^{-14}$\\
+Canonical two-form (1,000 random tests) & $3.56\times10^{-15}$\\
+$JS-I_6$ (entrywise max) & $1.12\times10^{-16}$\\\bottomrule
+\end{tabularx}
+\end{center}
+The same analytic metric jets provide the same accuracy without the spinor lift. The benchmark script also measures local batch overhead for 10,000 supplied jets: the direct constraint evaluation takes about $0.00013$ s and the spinor reconstruction plus constraints about $0.14$ s in the recorded run. This comparison deliberately includes creating the auxiliary spinors from the supplied jets; it is not a matched time evolution or a performance bound. It establishes no speed advantage for that implementation. Timings vary by hardware and software. See the supplied CSV, script and verification report.
+\subsection{Advantage ledger and interpretation}
+\begin{longtable}{p{.32\linewidth}p{.60\linewidth}}
+\toprule Candidate advantage & Assessment\\\midrule\endhead
+GR-normalized classical field evolution & Equivalent to ADM; no new observable or reduced number of physical modes.\\
+Algebraic reconstruction and exact derivatives & Concrete convenience within the spinorial representation; avoids solving a nonlinear inverse problem in the redundant current chart, not an improvement over direct metric coordinates.\\
+Exact finite-wavelength and zero-flux QMC & Useful inverse identities from quantum solutions in a stipulated central Dirac class; ordinary GR plus the same quantum propagation admits the same inverse identities. No exclusive advantage over matched theory demonstrated.\\
+Full matrix envelope & Retains spinorial orientation and phase information unavailable from the metric alone. A quantum-interface benefit relative to EFE alone, not a demonstrated new physical degree of freedom: GR coupled to quantum matter retains that matter information too.\\
+Strong fields and horizons & Regular horizon-crossing propagation and exact wave control verified. GR already has regular horizon charts and established strong-field formulations. No exclusive advantage.\\
+Computational efficiency & No speed advantage shown; the local lift test has overhead. No full PDE solver comparison performed.\\
+Quantum gravity prediction & Outstanding: no reciprocal independent quantum operator or measurable difference from matched quantum GR established.\\\bottomrule
+\end{longtable}
+The strongest mathematical benefit is integration: the same spinorial variables and derivatives give quantum-mechanical readouts, a regular effective geometry and a conditional classical canonical state. This is a useful organizing framework for quantum--classical calculations, not yet evidence of superiority over GR. Chapter 10's causal response and noise, and Chapter 12's joint-state envelope and correlation stress, must be included with the same regulator, state, conservation and boundary conditions as any comparator. Do not count a matter stress contribution twice or interpret auxiliary fibre directions as observable states. The exact classical sector is normalized to GR; distinct quantum predictions require an independently justified quantum completion.
+\section{Unified chapter result and standing research decision}
+The complete formulation to retain is
+\begin{align*}
+\text{Founding state:}\quad &\Psi_G=\alpha_G U_f\bm c/r,\\
+\text{Quantum correspondence:}\quad &\M_\mu^G=\mathcal P_\mu^D Q-i\hbar(\partial_\mu Q)Q,\\
+\text{Canonical data:}\quad &(\Psi_s,\M^{(s)})\longrightarrow(\gamma,\pi),\\
+\text{Classical gravitational law:}\quad &\boxed{\begin{aligned}\dot\gamma_{ij}&=\delta\Htot/\delta\pi^{ij},\\\dot\pi^{ij}&=-\delta\Htot/\delta\gamma_{ij},\\\C_{\rm tot}&=0,\qquad\D_{{\rm tot},i}=0.\end{aligned}}
+\end{align*}
+\textbf{Proof obligation already satisfied, conditionally.} The complete classical system is equivalent to EFE on regular local patches with the stated canonical, covariance, matter, derivative and boundary assumptions. No arbitrary classical vacuum correction is admissible. The equivalence is not a first-principles proof that the founding spinor generates these assumptions.
+
+\textbf{Outstanding physical equation [O].} In the selected first-order class, Eq. \eqref{eq:evolution} can become an independently closed gravitational equation only if its interaction and propagation matrices are physically specified from the joint state, matter and boundary data. A more general differential or nonlocal operator remains possible. In either case it must preserve mixture independence, causal and reciprocal response, energy--momentum balance, the physical constraints, and recover \eqref{eq:grav} in the appropriate classical limit. Do not assume a free Dirac operator or a local scalar mass shift can produce universal gravitation; the Chapter 1 obstruction remains. Do not reopen Fmicro as a prerequisite. Develop the quantum collective dynamics directly with the existing QMC and Chapter 10 response theory.
+
+\textbf{Quantum hierarchy retained from Chapters 10 and 12.} The operative quantum metric uses $\sigma_a^{(s)}(\hbar)=\sum_{n\ge0}\hbar^n\sigma_a^{(s,n)}$ in \eqref{eq:metric}; its dyads carry the corresponding Cauchy products. This formal series is not a strong-field convergence claim. For a joint scalar state $\Psi(x,y)$ the Chapter 12 envelope $\mathcal P_A=-i\hbar\nabla_A\ln\Psi$ and mixed tensor $\mathcal B_{AB}=-i\hbar\nabla_A\nabla_B\ln\Psi$ retain correlations. R024's exact reduced correlation stress in the stated joint Schr\"odinger model is $\Pi_{\rm corr}=n_A\langle|\mathcal P_A-\langle\mathcal P_A\rangle_f|^2\rangle_f/m_A$, with $f=\rho/n_A$ the conditional density. It is contained in the full matter stress and cannot be added twice. For mixed states use the density operator, not a nonlinear pure-state ensemble rule. Chapter 10's causal response $G_R$ and symmetrized stress noise $\mathcal N$ yield induced metric covariance $\kappa^2G_R\mathcal N G_R^*$, $\kappa=8\pi G$ in $c=1$ units. Induced noise does not determine an independent quantum gravitational commutator or homogeneous response. These established structures constrain the quantum completion of \eqref{eq:evolution}; they are not additional classical deviations.
+
+\textbf{Deferred investigations.} Black-hole quantum dynamics, information, entropy, cosmology and dark matter remain targets after the independent quantum law is better specified. The R021 exponential response is retained as a non-Einstein diagnostic for possible future collective response studies; with $q=-GM/r$ its far-field acceleration remains inverse-square, not MOND. No arbitrary classical departures are sanctioned.
+
+\clearpage
+\section{Verification and provenance}
+\begin{longtable}{p{.14\linewidth}p{.77\linewidth}}
+\toprule Record & Archived test outcomes (prior work, not new physical experiments)\\\midrule\endhead
+S001 & 800 matrix comparisons, maximum error $4.45\times10^{-16}$; 18 local driven trajectories, $1.24\times10^{-12}$ maximum probability discrepancy. Projected/full loop holonomies tested.\\
+S002 & 24 elastic well controls, max unitarity error $8.88\times10^{-16}$; 32 radial solutions, 192 inverse samples, max $A,B$ errors $7.80\times10^{-10},5.94\times10^{-10}$.\\
+S003 & 24 standing-wave trajectories, 360 inverse samples, 420 force comparisons. Max coefficient discrepancy $4.89\times10^{-10}$, force $2.26\times10^{-8}$.\\
+S004--S005 & Full current, envelope, spectral and differential identities checked; 100 fixed-frame tests; horizon trajectory error $1.57\times10^{-11}$.\\
+S006 & 9,097 numerical comparisons, two symbolic assertions, same-envelope control and 100 metric jet reconstructions. See original verification reports for scope and error definitions.\\
+S007 & New canonical pullback and nonlinear plane-wave comparisons in \S\ref{sec:advantages}, all acceptance checks passed. Local timings only, no solver comparison.\\\bottomrule
+\end{longtable}
+Reproduction: run \texttt{OPENBLAS\_NUM\_THREADS=1 python advantage\_check.py} (NumPy). The accompanying S001--S006 ZIP records contain their original scripts and readouts, including their stated limitations. Their prior tests were not rerun as part of this consolidation. Preserve all earlier chapters verbatim. No new physical data, new source law, or proved advantage over EFE is claimed. The research decision is to retain this chapter as the GR-normalized spinor-first classical and quantum-interface formulation.
+\begin{thebibliography}{9}
+\bibitem{internal} QGD Chapters 1 (\S11.3), 3 (\S3.5--3.6), 10 (operative quantum master metric and causal action), 11 (\S11.6), 12 v1.4 (R019--R024, particularly R023); S001--S007 research records, December 2026.
+\bibitem{adm} R. Arnowitt, S. Deser and C. W. Misner, The Dynamics of General Relativity, in \emph{Gravitation: An Introduction to Current Research}, 1962. \url{https://arxiv.org/abs/gr-qc/0405109}.
+\bibitem{hkt} S. A. Hojman, K. Kucha\v r and C. Teitelboim, Geometrodynamics Regained, \emph{Annals of Physics} 96 (1976), 88--135. \url{https://inspirehep.net/literature/113155}.
+
+\end{thebibliography}
+\end{document}

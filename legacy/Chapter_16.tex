@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,hyperref,fancyhdr}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}\lhead{QGD -- Chapter 16}\rhead{Effective evolution v1.0}\cfoot{\thepage}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\epsilon}
+\begin{document}
+\begin{center}{\LARGE\bfseries Chapter 16\\[5pt] Fundamental Effective Gravitational Equation of QGD}\\[8pt] Research consolidation P1--P5 $\mid$ v1.0 $\mid$ 6 December 2026\end{center}
+\section*{Abstract and verdict}
+We construct a local representative-independent spinorial lift of a GR-normalized, reciprocal Dirac--Hartree effective gravitational system. The gravitational amplitudes encode geometry and constrained unwrapped phases encode geometric momentum. The retained quasifree occupation operator supplies causal matter response. Matched local curvature and mass operators are explicitly varied. The regulated Hamiltonian and classical lift are conditionally closed; the nonlinear renormalized continuum initial-value map is not established. This is conditional success, not an independent derivation of gravity or a unique quantum prediction. Chapters 1--15 are preserved unchanged.
+\section{Objective and provenance}
+The target is $\partial_t\mathfrak Q=\mathfrak F_{\rm QGD}[\mathfrak Q]$ with admissible initial data, constraints, operators and couplings specified. The original Chapter 1 construction, preserved in (15.5.5), is
+\[\Psi_G=\frac{\alpha_G}{r}\begin{pmatrix}I&-R_f\\R_f&I\end{pmatrix}\begin{pmatrix}\psi_0e^{-iS_+/\hbar}\\\psi_1e^{-iS_+/\hbar}\\\psi_2e^{iS_-/\hbar}\\\psi_3e^{iS_-/\hbar}\end{pmatrix}.\]
+QMC gives $\mathcal P=\nabla S-i\hbar\nabla\ln\rho/2$. The Chapter 10 master metric is
+\[g_{\mu\nu}=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sum_{n\ge0}\hbar^n\sum_{k=0}^n\sigma^{(s)}_{a,k}\sigma^{(s)}_{b,n-k}\right].\]
+The construction below uses its regular algebraic dyadic branch; the formal series is not a convergence theorem. Chapter 14's projected equation and original force equation are retained, not replaced. Fmicro is legacy. The new lift extends Chapter 15.17; it does not establish that the original microscopic solution dynamically selects the freely chosen rays.
+\section{P1: state, rank and action normalization}
+Let $\Psi_s=\sqrt{n_s}e^{i\theta_s}u_s$, $u_s^\dagger u_s=1$, $w_a=u_s^\dagger B_a u_s$, $s_s=-\varepsilon_s$. For fixed rays and reference frame, $q=q_{\rm ref}+\sum_s s_sn_s^2d_s$, where $d_s$ are vectorized spatial dyads, and $A_{Is}=2s_sn_sd_{Is}$. Use dual momentum coordinates (off-diagonal factors included in the dual pairing). For full row rank,
+\[\vartheta=\kappa\theta=A^Tp,\qquad p=(AA^T)^{-1}A\vartheta.\]
+The Berry potential $-\kappa\int n^T\delta\theta$ equals $\int p^T\delta q$ modulo $-\delta\int n^T\vartheta$. Its pullback has the canonical symplectic form on the constrained quotient. The physical equivalence is equality of $(q,p)$, not equality of metric alone. Unwrapped action coordinates remove $\kappa$ locally; choose $\kappa=\hbar$ consistently with QMC, not as a proof of quantization. Global phase winding may obstruct this convention.
+
+Six spatial directions $e_i,e_i+e_j$ span symmetric spatial matrices (rescale to admissible current magnitude). For the full metric use ten timelike rays $(1,0),(1,\pm e_i/3),(1,(e_i+e_j)/3)$, $i<j$. The ten dyads in upper-triangular coordinate order have determinant $8/14348907$ and rank ten (exact check in accompanying script). Such currents are realizable by normalized Dirac spinors: a positive-energy free spinor with velocity $\mathbf v$ has normalized current $(1,\mathbf v)$ in the corresponding reference convention. With signed pairs and coefficient vector $d=D^{-1}\operatorname{vec}(g-\bar g)$, set
+\[n_{s,\pm}=\sqrt{(\sqrt{d_s^2+\ell_s^2}\pm d_s)/2},\quad \ell_s>0.\]
+Then $n_{s,+}^2-n_{s,-}^2=d_s$. Twenty spinors suffice, not a species count. Nonzero canceling representatives at flat geometry are not a claim of nonzero physical source. The construction requires allowed opposite signs. Lapse and shift are gauge inputs: reconstruct the full metric with them, and use the spatial differential for physical momentum. If the full metric is lifted, its amplitude velocity must include prescribed lapse/shift derivatives; the spatial pseudoinverse alone does not enforce them.
+
+Unrestricted polarization is not automatically gauge: the rest ray $(\cos(\alpha/2),e^{i\beta}\sin(\alpha/2),0,0)^T$ has fixed current but Berry curvature $-\kappa n\sin\alpha\,\dd\alpha\wedge\dd\beta/2$. A cotangent lift with independent $\pi_z=(D_zq)^Tp$ is an alternative, not the same bare phase space.
+\section{P2: common action and canonical correction}
+In units $c=1$, use the Chapter 10 CTP action $\Gamma=\Delta S_{\rm loc}+W_D^{\rm ren}$, with forward variation followed by identification of histories. Select no independent electromagnetic field and
+\begin{align*}S_{\rm loc}=\int\sqrt{-g}\,\dd^4x\big[& (R-2\Lambda)/(16\pi G)-U(M)\\&+\eps(c_R R^2+c_C W^2+\lambda_4 M^4+\lambda_R M^2R-Z_M(\nabla M)^2/2)\big],\end{align*}
+where $U=(M-m_0)^2/(4G_4)$. The EFT order $\eps$ is distinct from the physical $\hbar$ in Dirac evolution. Couplings, boundary terms and subtraction conditions must be supplied. No duplicate determinant and retained source.
+
+For the isolated $bR^2/(16\pi G)$ term, $b=\eps b_1$, set $\chi=1+2bR$, $a=\sqrt\gamma/(16\pi G)$, $P_\chi=-2aK$. Chapter 15.18 gives
+\[\mathscr C=\frac{\pi_T^2}{a\chi}+\frac{\chi P_\chi^2}{6a}-\frac{\pi P_\chi}{3a}+a(2\Lambda+(\chi-1)^2/(4b)-\chi R^{(3)}+2D^2\chi)+\mathscr C_m.\]
+On the regular classical-connected branch $R_0=4\Lambda-8\pi GT_0$, $P_{\chi,0}=\pi$, the correction at fixed original metric canonical momentum is
+\[\mathscr C_1/b_1=-2R_0\pi_T^2/a+R_0\pi^2/(3a)+a(R_0^2-2R_0R^{(3)}+4D^2R_0).\]
+The shift constraint correction is $2b_1\pi\partial_iR_0$. The symplectic correction is $\omega_1=-2b_1\int\delta\pi\wedge\delta R_0$. Thus $\iota_{X_1}\omega_0=\delta H_1-\iota_{X_0}\omega_1$. This isolated result does not determine the full quantum symplectic form. Geometric momentum below is not assumed to be quantum canonical.
+\section{P3: explicit covariant operators}
+With signature $(-+++)$ and standard curvature convention, define
+\begin{align*}L^{R^2}_{\mu\nu}&=2RR_{\mu\nu}-g_{\mu\nu}R^2/2+2(g_{\mu\nu}\Box-\nabla_\mu\nabla_\nu)R,\\
+L^{\mathrm{Ric}^2}_{\mu\nu}&=2R_{\mu\alpha\nu\beta}R^{\alpha\beta}-g_{\mu\nu}R_{\alpha\beta}R^{\alpha\beta}/2+\Box R_{\mu\nu}+g_{\mu\nu}\Box R/2-\nabla_\mu\nabla_\nu R,\\
+L^{W^2}&=2L^{\mathrm{Ric}^2}-2L^{R^2}/3,\\
+L^{M^2R}_{\mu\nu}&=M^2G_{\mu\nu}+(g_{\mu\nu}\Box-\nabla_\mu\nabla_\nu)M^2.
+\end{align*}
+The effective source is
+\begin{align*}\mathbb T_{\mu\nu}={}&T^{D,\rm ren}_{\mu\nu}-Ug_{\mu\nu}+\eps\lambda_4M^4g_{\mu\nu}\\&+\eps Z_M(\partial_\mu M\partial_\nu M-g_{\mu\nu}(\nabla M)^2/2)\\&-2\eps(c_R L^{R^2}_{\mu\nu}+c_C L^{W^2}_{\mu\nu}+\lambda_R L^{M^2R}_{\mu\nu}).\end{align*}
+The gravitational law is $G+\Lambda g=8\pi G\mathbb T$. The mass residual is
+\[\mathcal E_M=U'(M)+S_{\rm ren}-\eps(4\lambda_4M^3+2\lambda_RMR+Z_M\Box M)=0.\]
+A regular leading gap inverse is required; its linearization includes variations of geometry and state, not just a partial mass derivative.
+
+For $\{\Gamma^\mu,\Gamma^\nu\}=-2g^{\mu\nu}$, $\nabla_\mu=\partial_\mu+\Omega_\mu$, isolate the Dirac time derivative:
+\[h_D=-i\hbar(\Gamma^t)^{-1}\Gamma^i(\partial_i+\Omega_i)-i\hbar\Omega_t+(\Gamma^t)^{-1}M.\]
+For an isometry $B$ from the slice inner product to a fixed Hilbert space, $\widehat h_D=Bh_DB^{-1}+i\hbar\dot BB^{-1}$; in adapted time gauge $B=\gamma^{1/4}I$. Domains and boundary conditions must be specified.
+\section{Explicit gravitational wave lift}
+Use $K_{ij}=(\dot\gamma_{ij}-\mathcal L_\beta\gamma_{ij})/(2N)$, $p^{ij}=a(K^{ij}-\gamma^{ij}K)$ as geometric coordinates. Let $\rho=\mathbb T_{nn}$, $j_i=-\mathbb T_{in}$, $S_{ij}=\mathbb T_{ij}$ denote normal/spatial projections. Then
+\begin{align*}\mathcal V_{ij}&=2NK_{ij}+\mathcal L_\beta\gamma_{ij},\\
+\mathcal W_{ij}&=\mathcal L_\beta K_{ij}+D_iD_jN-N(R^{(3)}_{ij}+KK_{ij}-2K_{ik}K^k{}_j)\\&\quad+8\pi GN[S_{ij}-\gamma_{ij}(S-\rho)/2]+N\Lambda\gamma_{ij}.
+\end{align*}
+The geometric momentum derivative is
+\begin{align*}\mathcal K^{ij}=a[&\tfrac12\mathcal V^k{}_k(K^{ij}-\gamma^{ij}K)+\mathcal W^{ij}-\mathcal V^i{}_kK^{kj}-\mathcal V^j{}_kK^{ik}\\&+\mathcal V^{ij}K-\gamma^{ij}(\mathcal W^k{}_k-\mathcal V^{kl}K_{kl})].\end{align*}
+With $A^+=A^T(AA^T)^{-1}$ and $Av=0$, $\dot n=A^+\mathcal V+v$, $\dot\vartheta=\dot A^Tp+A^T\mathcal K$. The fundamental local lift is
+\[\boxed{i\hbar\dot\Psi_s=\left[\frac{i\hbar\dot n_s}{2n_s}-(\dot A^Tp)_s-(A^T\mathcal K)_s\right]\Psi_s.}\]
+For the full metric representation use the full rank differential and prescribed gauge velocities for $\dot n$, while $A$ in the phase relation remains the spatial differential. For fixed rays $\dot A$ follows from $\dot n$. This is a geometric lift, not an independent microscopic propagation law.
+\section{P4: retained state and constraints}
+Chapter 10 (10.10.3) gives $Z=\det(I-C_0+C_0U_-^\dagger U_+)$. On the diagonal, $\delta_+W_D=-\int\Tr(C\delta h)\dd t$ and $i\hbar\dot C=[\widehat h_D,C]$. In a finite common space, compatible canonical variables yield $H=H_{\rm loc}+\Tr(C h)$ and bracket $\{F,G\}=\{F,G\}_G+\Tr(C[F_C,G_C])/(i\hbar)$. This assumes the metric-dependent matter connection has been included in the canonical transformation. The full occupation kernel, not just its spectrum or density, is required. Earlier finite-state and FLRW benchmarks are evidence only for restricted regulated systems.
+
+Constraints are $R^{(3)}+K^2-K_{ij}K^{ij}-2\Lambda-16\pi G\rho=0$ and $D_j(K^j{}_i-\delta^j_iK)+8\pi Gj_i=0$. The common action gives $\nabla^\mu\mathbb T_{\mu\nu}=-\mathcal E_M\partial_\nu M$. Hence the gravitational residual $E=G+\Lambda g-8\pi G\mathbb T$ is divergence-free on the mass equation. In harmonic reduction $E_{\mu\nu}-\nabla_{(\mu}\mathcal C_{\nu)}+g_{\mu\nu}\nabla\cdot\mathcal C/2=0$, the subsidiary equation is $\Box\mathcal C_\nu+R_{\nu\mu}\mathcal C^\mu=0$. Zero initial gauge data propagate on regular solutions with uniqueness of the subsidiary problem. This is not a proof of existence for the coupled system or of its quantum canonical algebra.
+\section{P5: renormalization and perturbative closure audit}
+The continuum source uses a Hadamard two-point function with common geometric subtraction and spin parallel transport. Schematically $S_{\rm ren}=\mathscr D_S(\mathcal S_C-\mathcal H_\mu)+S_{\rm loc}$ and $T^{D,\rm ren}=\mathscr D_T(\mathcal S_C-\mathcal H_\mu)+T_{\rm loc}$. The finite ambiguity must be varied from one local functional: $\Delta T=-2\delta\Delta W/(\sqrt{-g}\delta g^{-1})$, $\Delta S=-\delta\Delta W/(\sqrt{-g}\delta M)$. Diffeomorphism invariance implies $\nabla^\mu\Delta T_{\mu\nu}=-\Delta S\partial_\nu M$. This does not specify the actual subtraction coefficients, ordering or state-dependent smooth remainder. The vacuum part may depend on higher metric jets; merely retaining $C$ does not prove instantaneous continuum closure.
+
+The controlled hierarchy is $\mathcal E_0[Q_0]=0$, $D\mathcal E_0[Q_0]Q_1=-\mathcal E_1[Q_0]$, with $i\hbar\dot C_1=[h_0,C_1]+[h_1,C_0]$. All higher-derivative terms assigned to the correction are evaluated on the leading solution. A consistent assignment of vacuum backreaction to leading or correction order must be supplied; the hierarchy does not resolve an ill-posed leading system. Linearized Ward identities follow on the leading solution. The first-order spinorial lift is obtained by differentiating the exact local lift. The notation $[\Psi_1]$ means a tangent to the quotient at $[\Psi_0]$, not an independent quotient of raw perturbations.
+\section{Final system and verdict}
+\[\boxed{\begin{gathered}i\hbar\dot\Psi_s=\mathcal L_s\Psi_s,\qquad i\hbar\dot C=[\widehat h_D,C],\\\mathcal E_M=0,\quad g=g[\boldsymbol\Psi_G],\quad\mathscr C=0,\quad\mathscr D_i=0.\end{gathered}}\]
+The operator $\mathcal L_s$ is the explicit lift above. Physical state: geometric quotient and complete quasifree occupation, with perturbative tangent data and regular gap branch. Supply gauge, boundary conditions, matching, regulator or renormalization, and compatible initial constraints.\par\medskip
+\begin{tabular}{lp{10cm}}\toprule Unknown & Verdict\\\midrule
+U1 & Conditional: explicit geometric spinorial lift.\\
+U2 & Partial: common action and regulated generator; continuum source and canonical closure unresolved.\\
+U3 & Conditional: general Dirac differential expression; domains required.\\
+U4 & Conditional: mass residual; invertible regular branch required.\\
+U5 & Conditional: rank-complete algebraic chart; no microscopic frame selection.\\
+U6 & Partial: Ward and subsidiary identities; coupled well-posedness and quantum algebra unresolved.\\
+U7 & Conditional: geometric quotient and retained quasifree state; full quantum symplectic realization unresolved.\\
+U8 & Conditional: local action normalization; global phase issues open.\\\bottomrule\end{tabular}
+\par\medskip
+G1 common action: conditional; G2 continuum evolution: incomplete; G3 conservation: structural on solutions; G4 GR correspondence: regular normalized sectors; G5 quantum prediction: matched corrections only; G6 covariance: conditional, with background entering solely through representation. Finite coefficients cannot be inferred uniquely from QMC and classical correspondence: adding $\eps\lambda R^2$ preserves both while changing the generic effective field equation. No unique new QGD prediction is claimed.
+
+\textbf{Endpoint:} conditional success. The remaining precise target is the common renormalized causal map from admissible geometry and matter data to their tangent evolution, with constraint preservation. Do not resume unrelated applications as a substitute for this proof.
+\section*{Internal source and evidence register}
+Canonical Chapters 1--15 v1.2, especially (15.5.5), (15.17.1)--(15.17.7), (15.18.1)--(15.18.3), 15.19, and Chapter 10 (10.10.3)--(10.10.7). P1--P5 research discussion consolidated here; earlier extended-state, covariant Hartree, FLRW and tensor-response scripts are archived separately. New exact checks in this package concern dyad rank and the isolated Hamiltonian expansion, not a continuum simulation.
+\end{document}

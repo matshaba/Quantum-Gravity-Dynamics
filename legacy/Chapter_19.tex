@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+rsfs.map}\pdfmapfile{+euler.map}\fi
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,array,fancyhdr,graphicx}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{QGD | Chapter 19}\rhead{Two-body dynamics v1.0}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\renewcommand{\thesection}{19.\arabic{section}}\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm d}\newcommand{\hc}{\hbar}\newcommand{\FJ}{\mathcal F_J}\newcommand{\FE}{\mathcal F_E}
+\begin{document}
+\begin{center}
+{\Large\bfseries QUANTUM GRAVITY DYNAMICS}\\[5pt]
+{\LARGE\bfseries Chapter 19: The Gravitational Two-Body Problem}\\[5pt]
+{\large Classical field evolution, collective wave orbits and radiation-driven reduction}\\[6pt]
+Version 1.0 \quad 7 December 2026
+\end{center}
+\noindent\textbf{Adoption and verdict.} This chapter collects R047 and R059--R062 as a separate application of Chapters 12--18. It establishes a restricted classical GR-normalized two-source evolution, an exact force functional of evolving occupied wave states in the Newtonian reduction, a numerical circular near-zone wave family, and a conditional adiabatic inspiral derived from its outgoing fluxes. It does \emph{not} solve the exact comparable-mass relativistic two-body problem, either in its conservative or radiating form. The ordinary Schr\"odinger--Poisson/Hartree--Fock limit is not an independent discovery of a new gravitational interaction. Chapters 1--18 remain unchanged.
+
+\section{From the fundamental equation to binary initial data}
+The complete master metric, rather than a prescribed scalar potential, connects the gravitational coordinates to the effective geometry:
+\begin{align}
+g_{\mu\nu}&=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sigma^{(s)}_a\sigma^{(s)}_b-\lambda_{\mathcal Q}\mathcal Q_{ab}\right],\\
+\sigma^{(s)}_a&=\bar\Psi_s\gamma_a\Psi_s,\qquad
+(\sigma_a^{(s)}\sigma_b^{(s)})(\hc)=\sum_{n\ge0}\hc^n\sum_{k=0}^{n}\sigma_{a,k}^{(s)}\sigma_{b,n-k}^{(s)}.
+\end{align}
+We denote the historical derivative coefficient by $\lambda_{\mathcal Q}$ to distinguish it from the contact scaling parameter used below. It is inactive in these examples; the coframe $T$ is the fixed reference coframe, not the physical Dirac tetrad. The $\hc$ convolution is retained in the theory, not evaluated by the Newtonian binary. The Chapter 14 spinorial effective Einstein equation and reciprocal first-order target architecture remain as stated there and in Chapter 18. In particular, the original QMC and its component-force chart give
+\begin{equation}
+\mathcal P=\nabla S-\frac{i\hc}{2}\nabla\ln\rho,\qquad
+\boxed{\mathbf F=\frac{imc^2}{\hc}f(\boldsymbol{\mathcal P}_2-\boldsymbol{\mathcal P}_0)=\frac{mc^2}{2}\nabla f.}
+\end{equation}
+This scalar chart is not a replacement for general tensorial stress. On the regular classical branch the Chapter 17/18 evolution is Einstein evolution in spinorial coordinates. The matter state, metric momentum, constraints, gauge and boundary data all matter; specifying two masses and centers is not specifying a gravitational Cauchy problem.
+
+\paragraph{Classical benchmark (R047).} In geometric units, take $\widetilde\rho_A=m(\pi^{3/2}s^3)^{-1}\exp(-r_A^2/s^2)$ at centers $\pm d/2$. Exact time-symmetric initial data are
+\begin{equation}
+\psi=1+\sum_A\frac{m}{2r_A}\operatorname{erf}(r_A/s),\quad
+\gamma_{ij}=\psi^4\delta_{ij},\quad K_{ij}=0,\quad \rho=\psi^{-5}\sum_A\widetilde\rho_A.
+\end{equation}
+Indeed $\Delta\psi=-2\pi\sum_A\widetilde\rho_A$ and $R^{(3)}=16\pi\rho$; the momentum constraint is zero. Evolve the GH system pulled back to the regular signed spinor-ratio chart, with the reciprocal geodesic dust equations and separate densitized baryon labels. For $m=.08$, $s=.8$, $d=5$, $t=1.4$, the finest $h=.125$ run has separation change $-.00450266$, Hamiltonian max residual $.001087$ and direct-metric trajectory difference about $3.1\times10^{-7}$ (refined comparison). This is a short, pre-caustic head-on calculation of diffuse clouds, not a compact-body orbit or an outgoing-radiation boundary solution. The weak-source limit was compared with Newtonian Euler--Poisson. No independent classical prediction or demonstrated speed advantage over GR follows.
+
+\section{Exact force in the occupied Newtonian branch}
+Use the Chapter 18 v1.2 leading occupied action (R057), its nonrelativistic limit (R058), equal masses $m$, orthogonal spin directions, two smooth modes, $n_A=|\psi_A|^2$. At vanishing residual reference order and matched contact coefficient $g_c=-2\ell G_4$,
+\begin{align}
+i\hc\partial_t\psi_A&=\left[-\frac{\hc^2}{2m}\Delta+m\Phi+g_c n_B\right]\psi_A,\quad B\ne A,\\
+\Delta\Phi&=4\pi Gm(n_1+n_2),\qquad \Phi\to0\quad(r\to\infty).\label{poisson}
+\end{align}
+Here the local contact HF model is solved numerically without expanding the subsequent orbital evolution in $g_c$; the matching itself is only first contact. No general correlated-state closure or arbitrary quantum metric corrections are implied. In the weak metric $g_{00}\simeq-1-2\Phi/c^2$, $f=-2\Phi/c^2$. The energy of the adopted equations is
+\begin{equation}
+E=K+U_G+U_c,\quad K=\sum_A\int\frac{\hc^2}{2m}|\nabla\psi_A|^2,\quad U_G=\frac12\int m(n_1+n_2)\Phi,\quad U_c=g_c\int n_1n_2.\label{energy}
+\end{equation}
+All spatial integrals are over $\mathbb R^3$ unless otherwise stated; fields are sufficiently regular and decaying. For fixed unit norm each, Ehrenfest yields $m\dot{\mathbf X}_A=\mathbf P_A$ and, without fixing the profiles,
+\begin{equation}
+\boxed{\begin{aligned}
+\dot{\mathbf P}_1={}&-Gm^2\iint n_1(\mathbf x)n_2(\mathbf y)
+\frac{\mathbf x-\mathbf y}{|\mathbf x-\mathbf y|^3}\dd^3x\dd^3y\\
+&-g_c\int n_1\nabla n_2\dd^3x,\qquad\dot{\mathbf P}_2=-\dot{\mathbf P}_1.
+\end{aligned}}\label{force}
+\end{equation}
+Self-forces vanish by antisymmetry, contact recoil by integration by parts; internal quantum stress has zero integrated force but alters density. The gravitational part equals $(mc^2/2)\int n_1\nabla f$. This is a nonlocal, exact mechanical force functional \emph{within the adopted PDE}, not a closed centroid ODE.
+
+\section{Why a universal central orbital law fails (R059)}
+For Gaussian densities $n_A=\exp[-|\mathbf x-\mathbf X_A|^2/s_A^2]/(\pi^{3/2}s_A^3)$, set $S^2=s_1^2+s_2^2$ and $d=|\mathbf X_2-\mathbf X_1|$. The exact instantaneous pair energy is
+\begin{equation}
+U(d,s_1,s_2)=-\frac{Gm^2}{d}\operatorname{erf}(d/S)+\frac{g_c}{\pi^{3/2}S^3}e^{-d^2/S^2}.
+\end{equation}
+The Gaussian action restriction (with a quadratic phase for width motion) has Hamiltonian
+\begin{equation}
+H_{\rm var}=\frac{|\mathbf p|^2}{2\mu}+\sum_A\left[\frac{\pi_A^2}{3m}+\frac{3\hc^2}{4ms_A^2}-\frac{Gm^2}{\sqrt{2\pi}s_A}\right]+U,\quad
+\mu=m/2,\quad\pi_A=3m\dot s_A/2.
+\end{equation}
+It is a variational trial model, not an invariant manifold. At $m=\hc=1$, $G=4$, $g_c=-2$, $d=3.2$, identical transverse velocities $\sqrt{G/(2d)}$, two different widths $.95$ and $1.4$ give forces $.3885263$ and $.3352006$. Internal radial chirps $\dot s=.4524801$ and $.2581989$ make both total energies $-2.0149207401$ with common angular momentum $2.5298221281$, without changing the force or centroid momenta. Even equal $E,J$ therefore do not fix the orbit for this class of states. A similar construction works at $g_c=0$.
+
+The covariance $\Sigma_{A,ij}=\langle(x_i-X_{A,i})(x_j-X_{A,j})\rangle$ has an exact initial tidal identity along the line of centers:
+\begin{equation}
+\left.\frac{\dd^2}{\dd t^2}(\Sigma_{xx}-\Sigma_{yy})\right|_0=-\frac{s_A^2}{m}\left(U_{dd}-\frac{U_d}{d}\right).
+\end{equation}
+Gaussian integration by parts derives this from the Heisenberg second-moment equation. It is generically nonzero: for the preceding widths $.3214316$ and $.4562256$. Spherical widths cannot close under evolution. Furthermore, an exact Gaussian with quadratic phase would require a polynomial potential of degree at most two, incompatible with the nonzero isolated Coulomb tail of \eqref{poisson}. These counterexamples constrain this matter-wave model, not all possible black-hole reductions.
+
+Actual R059 3D split-step evolution with self-consistent isolated Poisson convolution showed deformation and orbital differences. At $N=80,L=8.75,\Delta t=.015$, $t=1.2$, the narrow configuration's relative center was $(2.650093,1.781791)$, total momentum drift below $5.41\times10^{-13}$ and angular drift $1.44\times10^{-7}$; energy drift $5.96\times10^{-5}$. The width-only model did not uniformly improve the point orbit. A finite-domain mesh result is not a continuum error theorem.
+
+\section{Solve the wave profile before reducing the orbit (R060)}
+An alternative is the relative equilibrium of the full wave functional:
+\begin{align}
+\psi_A(t,\mathbf x)&=e^{-ie_A t/\hc}u_A(R_z(-\Omega t)\mathbf x),\\
+\boxed{\left[-\frac{\hc^2}{2m}\Delta+m\Phi[u]+g_c|u_B|^2-\Omega L_z\right]u_A=e_Au_A,}&\qquad L_z=-i\hc(x\partial_y-y\partial_x).\label{rot}
+\end{align}
+This is the variation of $E-\Omega J-\sum_A e_A\|u_A\|^2$. If a localized continuum critical point exists, its centroids rotate exactly. Equal-mass mirror symmetry gives $e_1=e_2=e$, $\mathbf X_1=+a\hat x$, $\mathbf X_2=-a\hat x$. Solve profiles and $\Omega$ with the centroid as continuation label, not a pinning force. The continuum identities include
+\begin{equation}
+\mathbf P_1=m\Omega a\hat y,\quad F_{\rm inward}=m\Omega^2 a,\quad
+2K+U_G+3U_c=0,\quad \dd E=\Omega\dd J\quad(\text{fixed norms}).
+\end{equation}
+The rotating functional is unbounded below (a translated boosted packet produces $-m\Omega^2 R^2/2$). Constrained descent failed; a matrix-free Newton--Krylov saddle root succeeded in finite boxes. Representative values at $a=3$:
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$N$&$L$&$\Omega$&unpinned residual&virial\\\midrule
+32&6&.19287483&$5.67\,10^{-10}$&-.03533\\
+48&9&.19277487&$5.49\,10^{-10}$&-.03777\\
+96&18&.19277487&$5.22\,10^{-9}$&-.03777\\
+64&9&.19276230&$9.71\,10^{-10}$&-.02284\\
+120&9&.19275002&$8.08\,10^{-10}$&-.00695\\\bottomrule
+\end{tabular}
+\end{center}
+At $N=48,L=9$ an independent inertial integration of the same discrete PDE for a complete predicted period ($32.593384$, $\Delta t=.024995$) had max centroid deviation $3.06\times10^{-5}$, final overlap $.999999877290$, phase-aligned wave mismatch $.0004954$, norm drift $9.29\times10^{-13}$ and energy drift $5.20\times10^{-7}$. This is genuinely evolving matter and gravity on the selected finite grid; it is neither a proof of nonlinear stability nor of an exact isolated eigenstate.
+
+\section{Outgoing channels: why circular recurrence is insufficient (R061)}
+Use units $m=\hc=1$ and $G=4$, $g_c=-2$ in the actual numerical examples. Outside the core the potential is Coulomb $-8/r$ to leading order. Expand $u=\sum_{lm}w_{lm}(r)Y_{lm}/r$. Each channel has lab energy $e_m=e+\Omega m$, and is open for $e_m>0$; infinitely many such $m$ exist for $\Omega>0$. A real isolated $L^2$ critical point must eliminate both incoming and outgoing propagating amplitudes in every open channel. A negative rotating $e$ or periodic-box recurrence does not show that. We do not prove nonexistence of all exceptional localized states.
+
+For the supplied near-zone densities, calculate the actual multipoles
+\begin{equation}
+\Phi_{LM}(r)=-\frac{4\pi G}{2L+1}\left[r^{-L-1}\int_0^r\rho_{LM}(s)s^{L+2}\dd s+r^L\int_r^\infty\rho_{LM}(s)s^{1-L}\dd s\right].
+\end{equation}
+Project the frozen gravity and contact potential into $V_{\alpha\beta}$, $\alpha=(l,m)$. Match the inner Dirichlet trace at $r_0$ and solve
+\begin{equation}
+w''_\alpha=\left[\frac{l(l+1)}{r^2}-2(e+\Omega m)\right]w_\alpha+2\sum_\beta V_{\alpha\beta}w_\beta.
+\end{equation}
+Coulomb outgoing $H_l^+$ ratios are used at the outer boundary for open channels; closed channels use decaying Whittaker ratios. For $w\sim A_{lm} H_l^+$, $k_m=\sqrt{2e_m}$, outgoing flux per packet is $\Gamma=\sum k_m|A_{lm}|^2$. The coupled centered radial system conserves the discrete current $\operatorname{Im}\sum w_i^*w_{i+1}/\Delta r$. Sharp cutoff overlap tests failed because high harmonics are contaminated by cutoff leakage; smooth-window comparisons and the coupled outgoing BVP replace them.
+
+At inner spacings $.225$, $.1875$, $.15$ the per-packet rates were $3.1994\times10^{-19}$, $2.7451\times10^{-19}$, $2.4086\times10^{-19}$ at $a=3$ (finite angular/radial settings differ slightly). The refined exterior's current-to-far-flux ratio was $.99961187$, residual $1.69\times10^{-17}$. Removing exterior multipoles reduced flux by about 43-fold. A nonzero derivative mismatch with the supplied real core remains, e.g. $1.90\times10^{-4}$ on the finest tested core; a true stationary isolated real core cannot feed outgoing current without inflow. The tiny positive exterior flux is not a matched nonlinear resonance or a proven lifetime. Full GR's outgoing tensor radiation also precludes eternal radiating helical symmetry with ordinary asymptotically flat finite-energy boundary conditions.
+
+\section{The adiabatic binary law (R062)}
+Let $q$ denote the remaining bound norm per packet, $a$ the centroid radius, $d=2a$, $b=qa$ and $\lambda=g_cq^2$. The full norm of core and escaped tail is conserved; $q$ is not a varying total CAR occupation. For the unit-norm family $U_A(\mathbf x;b,\lambda)$ the scaling of \eqref{poisson} and \eqref{rot} is exact:
+\begin{align}
+u_A(\mathbf x)&=q^2U_A(q\mathbf x;b,\lambda), &\|u_A\|^2&=q,\\
+e&=q^2e_1,&\Omega&=q^2\Omega_1,\\
+E&=q^3E_1,&J&=qJ_1,\qquad Q=Q_1/q.
+\end{align}
+Here $Q=\int(n_1+n_2)(x^2-y^2)$, and subscript 1 labels unit norm of each of the two packets. The gradient and gravitational terms scale as $q^2$ in the orbital operator; contact scales as $q^4$, giving $\lambda$. Direct scaled-grid tests gave energy and angular discrepancies below $8\times10^{-15}$.
+
+Differentiating the critical functional along a smooth exact branch gives the first law at fixed physical $g_c$,
+\begin{equation}
+\boxed{\dd E=\Omega\dd J+2e\dd q.}\label{firstlaw}
+\end{equation}
+At unit norm $\dd E_1=\Omega_1\dd J_1+I\dd\lambda$, $I=\int n_1n_2$. The virial and two eigenvalue expectations imply $3E_1-\Omega_1J_1+2U_c-2e_1=2K+U_G+3U_c=0$. Thus the variation in $q$ is not arbitrary.
+
+Let $\Gamma_1$ denote total outgoing norm per unit time per packet on the unit-norm branch; $P_{J,1}=\sum m\Gamma_{lm}$, $P_{E,1}=\sum(e_1+\Omega_1m)\Gamma_{lm}$. The scaled radial amplitude and wavenumber both scale as $q$, giving $\Gamma=q^3\Gamma_1$, $\FJ=2q^3P_{J,1}$, $\FE=2q^5P_{E,1}$. The factor two is for both packets. Then
+\begin{equation}
+\FE-\Omega\FJ=2e\Gamma,\qquad\dot q=-\Gamma,\quad\dot J=-\FJ,\quad\dot E=-\FE.
+\end{equation}
+By \eqref{firstlaw}, only two of these balance equations are independent. Holding $q$ fixed would imply $\dot E-\Omega\dot J=0$ instead of $-2e\Gamma$, a contradiction for nonzero $e\Gamma$. Rest energy can be restored by adding $2mc^2q$ to $E$ and $mc^2$ to $e$ and the corresponding norm flux to emitted energy.
+
+At $J_a\ne0$ the reduced, conditional orbital equation is
+\begin{equation}
+\boxed{\dot a=\frac{\Gamma J_q-\FJ}{J_a},\qquad\dot q=-\Gamma,\qquad\dot\theta=\Omega.}\label{orbit}
+\end{equation}
+Partial derivatives are at fixed other variable. For $J(a,q)=qJ_1(qa,g_cq^2)$, $J_a=q^2J_{1,b}$ and $J_q=J_1+bJ_{1,b}+2\lambda J_{1,\lambda}$. With $D=2P_{J,1}-\Gamma_1(J_1+2\lambda J_{1,\lambda})$ this is $\dot b=-q^2D/J_{1,b}$. In the algebraic special case $g_c=0$ (not a computed contact-free family), define $\bar m=P_{J,1}/\Gamma_1$. Where $\Gamma_1>0$ and $2\bar m-J_1,J_{1,b}>0$,
+\begin{align}
+q(b)&=q_0\exp\left[\int_{b_0}^b\frac{J_{1,b}(s)}{2\bar m(s)-J_1(s)}\dd s\right],\\
+t(b)-t(b_0)&=\int_b^{b_0}\frac{J_{1,b}(s)}{q(s)^2\Gamma_1(s)[2\bar m(s)-J_1(s)]}\dd s.
+\end{align}
+These quadratures solve the reduced system once its profile and flux functions are supplied; they do not solve the nonlinear wave eigenproblem or Einstein two-body field equations.
+
+\section{Numerical balance and its limits}
+Twelve unit-norm stationary profiles at $b=2.6,\ldots,3.1$ (step $.1$), $\lambda=-2,-1.94$ were evaluated at $N=80,L=9$. With $r_0=6,R=26$, finite radial and angular bases, outgoing rates per packet on $\lambda=-2$ increased from $3.2090\times10^{-19}$ at $b=3$ to $3.1135\times10^{-14}$ at $b=2.6$ (factor $9.70\times10^4$). An independent held-out profile at $(2.85,-1.97)$ gives rate $2.7431\times10^{-17}$, interpolated error $-1.471\%$. No fit to a target orbit was made.
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Run (model units)&Final $q$&Final $d$&Final $\Omega$&Elapsed $t$\\\midrule
+Matter, raw&.99294265&5.236959&.23589195&$1.65618\,10^{15}$\\
+Matter, $h^2$ sensitivity&.99297769&5.236774&.23588989&$3.04285\,10^{15}$\\
+With quadrupole, $c=1000$&.99608221&5.220453&.23738752&$4.34764\,10^{13}$\\\bottomrule
+\end{tabular}
+\end{center}
+Initial $q=1,d=6,\Omega=.19275620$. The raw reduced model shrinks by $12.72\%$, frequency rises $22.38\%$ and core norm decreases $.706\%$. Independent angular momentum balance error $2.76\times10^{-11}$, energy defect $1.0587\times10^{-4}$ ($1.829\%$ of emitted energy). The analytic grid first-law defect is
+\begin{align}
+\dot E_{\rm grid}+\FE={}&q^3(E_{1,b}-\Omega_1J_{1,b})\dot b\\
+&+q^2[3E_1-\Omega_1J_1+2\lambda(E_{1,\lambda}-\Omega_1J_{1,\lambda})-2e_1]\dot q.
+\end{align}
+The independently integrated defect $1.05875\times10^{-4}$ agrees with the observed defect; the virial term contributes $1.05867\times10^{-4}$. An empirical three-anchor $h^2$ sensitivity estimate reduces the discrepancy to $4.50\times10^{-6}$ ($.0777\%$ of emitted energy) but changes elapsed time by a factor $1.84$. This is not a certified continuum extrapolation. Phase counts and lifetimes are unresolved and have no calibrated astrophysical interpretation.
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{QGD_R062_Adiabatic_Inspiral.png}
+\caption{R062: outgoing matter-wave rates, conditional inspiral, and bound norm. The quadrupole comparison uses an illustrative dimensionless $c$; the dashed refinement is a sensitivity estimate.}
+\end{figure}
+
+At leading GR quadrupole order $P_{\rm GW}=32G\Omega^6 Q^2/(5c^5)$ and angular flux $P_{\rm GW}/\Omega$ may be added to the balance, not to norm loss. For equal point masses $mq$ (here $m=1$), it recovers $\dot d=-128G^3q^3/(5c^5d^3)$, the Peters circular formula. This is an external weak-field GR benchmark, not complete tensor-radiation dynamics or a QGD-specific prediction. The numerical examples primarily concern matter-wave escape, not black holes or ordinary astrophysical inspirals.
+
+\section{Interpretation and open gates}
+The important advance is the route from field dynamics through actual shape to an orbital law, without inventing a prescribed central force. The older classical GR-normalized branch is dynamically implemented on a restricted head-on problem; the occupied matter-wave branch adds internal phase, density and spin information. It can retain new slow variables and supply a useful reduction. Yet it is physically a matched ordinary mean-field limit, with no demonstrated advantage over conventional formulations. The additional degrees of freedom also obstruct a universal mass/separation-only force. The output at present is a conditional semi-analytical solution for equal occupied packets, not an exact comparable-mass relativistic solution. The next decisive requirements are a matched inner/outgoing solution with backreaction, stability in unrestricted perturbation sectors, convergence of tiny fluxes, and ultimately relativistic constraint-solved evolution with independent tensor radiation and invariant observables. Do not infer generic exact integrability from a change of coordinates or promote finite-box stationarity to isolated periodic motion.
+
+\paragraph{Reproducibility and sources.} R047, R059, R060, R061 and R062 research notes and corresponding packages contain the original code, failed tests, profiles, fluxes and results; Chapter 18 v1.2 supplies the matched effective equation. External normalization: P.~C.~Peters and J.~Mathews, \emph{Phys. Rev.} 131, 435 (1963), \href{https://doi.org/10.1103/PhysRev.131.435}{doi:10.1103/PhysRev.131.435}; P.~C.~Peters, \emph{Phys. Rev.} 136, B1224 (1964), \href{https://doi.org/10.1103/PhysRev.136.B1224}{doi:10.1103/PhysRev.136.B1224}. Coulomb conventions: \href{https://dlmf.nist.gov/33}{NIST DLMF Chapter 33}. See the R060--R062 notes for the helical-symmetry caveats and complete numerical settings. No independent new coefficients or physical emergence are claimed.
+\end{document}

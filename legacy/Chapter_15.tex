@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,array,mathrsfs,microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{QGD | Chapter 15}\rhead{Phase-action and variational QMC v1.2}
+\cfoot{\thepage}\setlength{\headheight}{14pt}
+\renewcommand{\thesection}{15.\arabic{section}}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Pq}{\boldsymbol{\mathcal P}}
+\newcommand{\E}{\mathfrak E}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\begin{document}
+\begin{center}
+{\Large\bfseries QUANTUM GRAVITY DYNAMICS}\\[6pt]
+{\LARGE\bfseries Chapter 15: Phase, Action and Variational QMC}\\[5pt]
+{\large From quantum phase cycles to gravitational wave dynamics}\\[8pt]
+Version 1.2 \quad 6 December 2026
+\end{center}
+\noindent\textbf{Adoption and scope.}
+This chapter integrates the Chapter 9 time--action hypothesis with the exact quantum--mechanical correspondence (QMC) of Chapter 12, the renormalized action of Chapter 10 and the gravitational wave and canonical machinery of Chapters 11--14. It strengthens, rather than replaces, the original intuition $E\tau=h$, $S=nh$ and the quantum scale $h/(4\pi)$. Phase winding, stationary variation and uncertainty are distinct statements. Version 1.1 adds the nonlinear canonical-wave bridge, moving-ray symplectic correspondence, common collective QMC action, reciprocal projection, and nonlinear vacuum and sourced checks. Version 1.2 appends the physical quotient, explicit intrinsic dyadic generator, harmonic wave formulation, canonical curvature correction and causal response. The results below are exact identities, established wave mechanics, controlled weak-field models, and a conditional GR-normalized gravitational representation. They do not establish a new independent quantum gravity Hamiltonian or solve the relativistic comparable-mass binary. The underlying reference spacetime remains fixed and flat; geometry is effective. Chapters 1--14, including both Chapter 14 equations, are retained unchanged.
+
+\section{The time--action principle}
+For a stationary scalar phase $\psi(t)=\psi(0)e^{-iEt/\hbar}$, a complete phase cycle obeys $|E|\tau=h$. For positive $E$,
+\begin{equation}
+\boxed{E\tau=h,\qquad S_t=\int_{t_0}^{t_1}E(t)\,\dd t,\qquad
+S_t=nh\ \text{for }n\text{ positive complete dynamical cycles}.}
+\end{equation}
+For changing energy in a fixed phase channel, $N_t=S_t/h$ is the unwrapped dynamical phase count, not necessarily an integer. An observable clock normally measures a relative energy gap: its cycle is $\Delta E\,\tau=h$ for constant positive gap. Geometric phases, when present, must be included separately. A uniform energy shift changes absolute phase but not an isolated state's observable evolution.
+
+For $\psi=\sqrt{\rho}\exp(iS/\hbar)$ the Hamilton--Jacobi phase convention gives $\mathbf p=\nabla S$, $E=-\partial_t S$. The spatial analogue is $p\lambda=h$ for a plane wave and one wavelength. The dimensionally consistent joint action is
+\begin{equation}
+\boxed{S[\gamma]=S_0+\int_\gamma(\mathbf p\cdot\dd\mathbf x-E\,\dd t).}
+\end{equation}
+The opposite sign, $\int(E\,\dd t-\mathbf p\cdot\dd\mathbf x)$, describes the opposite phase convention. The historical expression involving $tE-pX$ is an affine phase expression, not a quantity to integrate again against a length measure. On a closed loop in a nonzero, single-valued scalar wave,
+\begin{equation}
+\boxed{\oint_\gamma(\mathbf p\cdot\dd\mathbf x-E\,\dd t)=nh,\qquad n\in\mathbb Z.}
+\end{equation}
+Local branches of $S$ can differ by $nh$. This does not quantize arbitrary open-path actions or imply a single universal temporal period for a superposition. For gauge-coupled waves the canonical phase gradient, not the kinetic momentum alone, enters this winding statement.
+
+\subsection{Stationarity rather than restriction to an action level set}
+Let $A[q]=\int L(q,\dot q,t)\dd t$ be the off-shell classical trajectory functional (distinct from an on-shell phase field). Its phase satisfies
+\begin{equation}
+\delta e^{iA/\hbar}=\frac{i}{\hbar}e^{iA/\hbar}\delta A.
+\end{equation}
+Hence stationarity of phase under arbitrary endpoint-vanishing variations is precisely $\delta A=0$. Integration by parts gives
+\begin{equation}
+\delta A=\int \left(\frac{\partial L}{\partial q^i}-\frac{\dd}{\dd t}
+\frac{\partial L}{\partial\dot q^i}\right)\delta q^i\,\dd t=0.
+\end{equation}
+At a smooth stationary solution $A[q+\epsilon\eta]=A[q]+O(\epsilon^2)$. In semiclassical path integrals, rapidly varying nonstationary phases cancel under appropriate assumptions; stationary neighborhoods contribute. Multiple stationary paths and interference may survive. The original argument $\delta(nh)=0$ is not itself an Euler--Lagrange derivation, since varying only a fixed action level makes stationarity tautological.
+
+For example $q(t)=Xt/T+\epsilon\sin(\pi t/T)$, $0\le t\le T$, gives exactly
+\begin{equation}
+A[q]=\frac{mX^2}{2T}+\frac{m\pi^2\epsilon^2}{4T}.
+\end{equation}
+The stationary value $mX^2/(2T)$ is continuous, not generally $nh$. A quantum state may have zero winding; winding is not a classicality criterion.
+
+\section{The complex action of QMC}
+Chapter 12 (12.25)--(12.26) defines, on a node-free patch with fixed nonzero reference $\psi_*$,
+\begin{align}
+\boxed{\mathcal S=-i\hbar\ln(\psi/\psi_*)=S-\frac{i\hbar}{2}\ln(\rho/\rho_*)}
+\end{align}
+(up to a constant phase). Both energy and momentum arise from the same complex action:
+\begin{align}
+\boxed{\Pq=\nabla\mathcal S=\nabla S-\frac{i\hbar}{2}\nabla\ln\rho},\\
+\boxed{\mathcal E=-\partial_t\mathcal S=-\partial_t S+
+\frac{i\hbar}{2}\partial_t\ln\rho}.
+\end{align}
+Thus the exact differential and integrated form are
+\begin{equation}
+\boxed{\dd\mathcal S=\Pq\cdot\dd\mathbf x-\mathcal E\,\dd t,\qquad
+\mathcal S(x)-\mathcal S(x_0)=\int_\gamma(\Pq\cdot\dd\mathbf x-\mathcal E\,\dd t).}
+\end{equation}
+Equality holds on a chosen branch; closed loops have real circulation $nh$ and zero log-amplitude circulation. The real part maps to local mechanical phase quantities; imaginary parts encode the density's logarithmic derivatives, not separate momentum or energy eigenvalues. Nodes and globally nontrivial phases demand patches.
+
+\section{The quantum action scale as a theorem}
+Let $\rho$ be a normalized Cartesian probability density, with finite second moment and Fisher information and boundary terms vanishing. Set $\bar x=\avg{x}$ and
+\begin{equation}
+I_x=\int\rho(\partial_x\ln\rho)^2\dd x.
+\end{equation}
+Integration by parts yields $\int\rho(x-\bar x)\partial_x\ln\rho\,\dd x=-1$; Cauchy--Schwarz gives $(\Delta x)^2 I_x\ge1$. The imaginary QMC momentum $\operatorname{Im}\mathcal P_x=-\hbar\partial_x\ln\rho/2$ therefore implies
+\begin{equation}
+\boxed{\mathscr A_{Q,x}:=\Delta x\sqrt{\avg{(\operatorname{Im}\mathcal P_x)^2}}
+\ \ge\ \frac{\hbar}{2}=\frac{h}{4\pi}.}
+\end{equation}
+This is an exact action-dimensional uncertainty product, not a lower bound on absolute action or arbitrary variations. The same integration holds for one Cartesian coordinate of a joint configuration-space density, integrating all coordinates, subject to the same regularity assumptions. At nodes interpret derivatives weakly when the integrals remain finite.
+For the self-adjoint canonical momentum operator, integration by parts and polar decomposition give
+\begin{equation}
+\boxed{(\Delta \hat p_x)^2=\operatorname{Var}_\rho(\partial_x S)
++\frac{\hbar^2}{4} I_x.}
+\end{equation}
+For a Gaussian of width $b$, $\rho=(\sqrt{2\pi}b)^{-1}\exp[-x^2/(2b^2)]$, and $S=kx^2/2$, the exact results are $I_x=b^{-2}$,
+$(\Delta \hat p_x)^2=k^2b^2+\hbar^2/(4b^2)$ and $\mathscr A_{Q,x}=\hbar/2$ for every $k$. The total uncertainty product saturates only for $k=0$ (a constant phase gradient can also be added).
+
+\subsection{Temporal counterpart and the limits of the clock hypothesis}
+For a normalized pure state obeying $i\hbar\dot\psi=H\psi$ with self-adjoint $H$, in a fixed representation, $\mathcal E=i\hbar\dot\psi/\psi$ where defined. Then
+\begin{equation}
+\avg{\mathcal E}=\avg{H},\qquad
+(\Delta H)^2=\int\rho|\mathcal E-\avg{H}|^2\dd x .
+\end{equation}
+For the projective-state line element $\dd s_{\rm FS}^2=\langle\dd\psi|\dd\psi\rangle-|\langle\psi|\dd\psi\rangle|^2$, one has $\hbar\dd s_{\rm FS}=\Delta H\,\dd t$ for forward unitary evolution. Orthogonal endpoints require $\int\Delta H\,\dd t\ge\pi\hbar/2=h/4$; this is a different bound. An energy eigenstate can accumulate arbitrarily many phase cycles while having zero projective-state distance. There is no universal nonzero infinitesimal action variation or universal time observable asserted here.
+
+\subsection{Adopted strengthened principle}
+\begin{equation}
+\boxed{\begin{gathered}
+\oint\dd S=nh\quad\text{(complete scalar phase winding)},\\
+\delta A_{\rm cl}=0\quad\text{(classical stationary action)},\\
+\mathscr A_{Q,x}\ge h/(4\pi)\quad\text{(quantum action uncertainty)},\\
+\delta\mathscr A_{\rm QMC}=0\quad\text{(quantum wave variation)}.
+\end{gathered}}
+\end{equation}
+The last equation is made explicit below. These are distinct, compatible statements. Classical correspondence involves negligible relevant quantum corrections and controlled interference, not quantization of the classical open-path action.
+
+\section{Variational QMC and wave dynamics}
+For a constant mass $m$ and real scalar potential $U$, use the real functional
+\begin{equation}
+\boxed{\mathscr A_{\rm QMC}=\int\dd t\,\dd^3x\,
+\rho\left[\operatorname{Re}\mathcal E-\frac{|\Pq|^2}{2m}-U\right].}
+\end{equation}
+The explicit functional is exactly Chapter 12 (12.31):
+\begin{equation}
+\mathscr A_{\rm QMC}=-\int\dd t\,\dd^3x
+\left[\rho\partial_t S+\frac{\rho|\nabla S|^2}{2m}+\rho U+
+\frac{\hbar^2}{8m}\frac{|\nabla\rho|^2}{\rho}\right].
+\end{equation}
+Variation in $S$ with endpoint and boundary terms vanishing yields continuity. Independent variation in $\rho$ yields the quantum Hamilton--Jacobi equation; the functional derivative of the Fisher term is $Q$. Explicitly,
+\begin{align}
+\partial_t\rho+\nabla\cdot(\rho\nabla S/m)&=0,\\
+\partial_t S+\frac{|\nabla S|^2}{2m}+U+Q&=0,\quad
+Q=-\frac{\hbar^2}{2m}\frac{\nabla^2\sqrt\rho}{\sqrt\rho}.
+\end{align}
+The two equations combine into
+\begin{equation}
+\boxed{\partial_t\mathcal S+\frac{(\nabla\mathcal S)^2}{2m}+U
+-\frac{i\hbar}{2m}\nabla^2\mathcal S=0,}
+\end{equation}
+where the square is bilinear, not a modulus. Equivalently,
+\begin{equation}
+i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\nabla^2\psi+U\psi.
+\end{equation}
+The Fisher term and the complex Laplacian are two descriptions of the same quantum information, not independent corrections. This is a derivation from the adopted Schr\"odinger variational functional, not a derivation of that functional solely from a winding number or an uncertainty inequality. The latter alone do not select a unique Hamiltonian. The result demonstrates that a quantum action can be stationary even though a quantum state is not confined to a single classical path.
+
+\section{The complete adopted gravitational action}
+From Chapter 10 (10.3.2), with $c=1$ and formal powers of $\hbar$ retained,
+\begin{align}
+\boxed{\begin{aligned}
+\Gamma_{\rm QGD}^{\rm ren}={}&\frac1{16\pi G_N}
+\int\dd^4x\sqrt{-g}(R-2\Lambda_{\rm ren})+S_{\rm GHY}[g]\\
+&+S_{\rm F1}^{\rm cl}[\psi,A;g]
++\sum_{n\ge1}\hbar^n\Gamma_n^{\rm ren}[g,\psi,A;\varrho].
+\end{aligned}}
+\end{align}
+Here $\varrho$ is the specified quantum state (not the Born density $\rho$). The original F1 sector is the adopted symmetrized Dirac, scalar four-fermion and Maxwell action, in the chapter's natural-unit conventions:
+\begin{equation}
+S_{\rm F1}^{\rm cl}=\int\sqrt{-g}\,\dd^4x
+\left[\frac i2\bar\psi\gamma^\mu\overleftrightarrow D_\mu\psi
+-m_0\bar\psi\psi+G_4(\bar\psi\psi)^2-\frac14F_{\mu\nu}F^{\mu\nu}\right].
+\end{equation}
+The complete founding Axiom I metric is
+\begin{equation}
+\boxed{g_{\mu\nu}=T^a{}_{\mu}T^b{}_{\nu}
+\left[\eta_{ab}-\sum_s\varepsilon_s\sigma_a^{(s)}\sigma_b^{(s)}
+-\lambda\mathcal Q_{ab}\right].}
+\end{equation}
+The coframe $T^a{}_{\mu}$ is fixed and distinct from the stress tensor. The separate historical derivative slot is inactive in the supported branch; quantum dynamics remain present in the operative convolution
+\begin{equation}
+\boxed{g_{\mu\nu}(\hbar)=T^a{}_{\mu}T^b{}_{\nu}
+\left[\eta_{ab}-\sum_s\varepsilon_s\sum_{n\ge0}\hbar^n
+\sum_{k=0}^n\sigma_{a,k}^{(s)}\sigma_{b,n-k}^{(s)}\right].}
+\end{equation}
+The formal expansion is not a convergence theorem. No extra Fisher energy or Newtonian field energy should be added to the full action if already represented by its matter or metric terms. Causal nonlocal terms require the specified closed-time-path action, varied on the forward branch before identifying histories. The action normalizes the classical gravity sector to GR; an independent quantum gravitational spinor measure has not been supplied.
+
+\subsection{Preserved spinorial starting point}
+The original four-mode construction of Chapters 1, 11, 13 and 14 remains
+\begin{equation}
+\Psi_G=\frac{\alpha_G}{r}
+\begin{pmatrix}I&-R_f\\R_f&I\end{pmatrix}
+\begin{pmatrix}\psi_0e^{-iS_+/\hbar}\\\psi_1e^{-iS_+/\hbar}\\
+\psi_2e^{iS_-/\hbar}\\\psi_3e^{iS_-/\hbar}\end{pmatrix}.
+\end{equation}
+For the collective generating spinors, write $\sigma_a^{(s)}=\bar\Psi_s\gamma_a\Psi_s$ and $s_s=-\varepsilon_s$. For fixed Hermitian reference-frame current matrices $B_a$ this is $\Psi_s^\dagger B_a\Psi_s$. The pullback of the metric variation gives the first Chapter 14 equation, with SI normalization restored,
+\begin{equation}
+\boxed{\left(G^{ab}+\Lambda_{\rm ren}g^{ab}
++\sum_{n\ge1}\hbar^n\mathcal H_{(n)}^{ab}-\frac{8\pi G}{c^4}T_{\rm cl}^{ab}\right)
+\sigma_b^{(s)}\gamma_a\Psi_s=0.}
+\end{equation}
+A regular rank-complete generating map and compatible matter dynamics are required to infer the full metric equation. Direct spinor dependence or an active derivative slot requires its additional variational terms.
+
+\section{A nonlinear gravitational wave representation}
+Let $z^A$ be real coordinates of the generating spinors, $g_{\mu\nu}=M_{\mu\nu}(z)$ in a Cartesian reference chart with fixed coframe. Define $J_{\mu\nu,A}=\partial_A M_{\mu\nu}$ and $K_{\mu\nu,AB}=\partial_A\partial_B M_{\mu\nu}$. For metric-mediated dependence, the exact functional chain rule gives $\delta\Gamma/\delta z=J^*\delta\Gamma/\delta g$.
+In harmonic coordinates, the classical reduced Ricci equation of Chapter 11 has the form
+\begin{equation}
+R_{\mu\nu}=-\tfrac12 g^{\alpha\beta}\partial_\alpha\partial_\beta g_{\mu\nu}
++\mathscr R_{\mu\nu}^{\rm NL}(g,\partial g).
+\end{equation}
+The trace-reversed classical source is
+\begin{equation}
+\mathscr B_{\mu\nu}=\frac{8\pi G}{c^4}(T_{\mu\nu}-\tfrac12g_{\mu\nu}T)
++\Lambda g_{\mu\nu}.
+\end{equation}
+The chain rule gives
+\begin{equation}
+\boxed{\begin{aligned}
+J_{\mu\nu,A}g^{\alpha\beta}\partial_\alpha\partial_\beta z^A
+={}&2(\mathscr R_{\mu\nu}^{\rm NL}-\mathscr B_{\mu\nu})\\
+&-K_{\mu\nu,AB}g^{\alpha\beta}
+\partial_\alpha z^A\partial_\beta z^B .
+\end{aligned}}
+\end{equation}
+This is exact in the classical metric-normalized harmonic sector. It is a projected wave equation, not an invertible equation for every spinor component. The kernel of $J$ needs a lift or gauge; the harmonic and Einstein constraints must be satisfied. If the metric map has explicit coordinate dependence, its additional derivatives must be kept. The formal quantum extension replaces $\mathscr B$ by $\mathscr B-\sum_{n\ge1}\hbar^n(\mathcal H_{\mu\nu}^{(n)}-g_{\mu\nu}\mathcal H^{(n)}/2)$, with the full quantum metric. Higher derivatives and retarded kernels can change the order and character of the evolution equation; no general second-order hyperbolicity is claimed.
+
+\subsection{Matrix QMC transport}
+The Chapter 13 matrix QMC on a nonzero spinor in the fixed reference frame is
+\begin{equation}
+\mathsf P_\mu=-i\hbar\frac{(\partial_\mu\Psi)\Psi^\dagger}{\Psi^\dagger\Psi}.
+\end{equation}
+Direct differentiation yields the exact identities
+\begin{align}
+\partial_\mu\Psi&=\frac{i}{\hbar}\mathsf P_\mu\Psi,\\
+\partial_\mu\partial_\nu\Psi&=\frac{i}{\hbar}(\partial_\mu\mathsf P_\nu)\Psi-
+\frac1{\hbar^2}\mathsf P_\nu\mathsf P_\mu\Psi,\\
+\boxed{\partial_\mu\sigma_a=\frac{i}{\hbar}\Psi^\dagger
+(B_a\mathsf P_\mu-\mathsf P_\mu^\dagger B_a)\Psi.}
+\end{align}
+For $\Box_0=g^{\mu\nu}\partial_\mu\partial_\nu$ in this chart the metric dyads obey
+\begin{equation}
+\Box_0(\sigma_a\sigma_b)=\sigma_a\Box_0\sigma_b+\sigma_b\Box_0\sigma_a+
+2g^{\mu\nu}(\partial_\mu\sigma_a)(\partial_\nu\sigma_b).
+\end{equation}
+This gives a constructive exact QMC substitution into the projected wave equation, retaining cross terms and spin orientation. It does not make $\mathsf P_\mu$ an arbitrary independent matrix. Commutation of ordinary derivatives requires
+\begin{equation}
+\left[\partial_\mu\mathsf P_\nu-\partial_\nu\mathsf P_\mu
+-\frac{i}{\hbar}[\mathsf P_\mu,\mathsf P_\nu]\right]\Psi=0.
+\end{equation}
+Only the action on the spinor is required here; full matrix flatness is not implied. The scalar projection misses the Chapter 12 orientation remainder: for $u=\Psi/\sqrt{\rho_D}$ and $\mathcal P_i^D=-i\hbar\Psi^\dagger\partial_i\Psi/\rho_D$,
+\begin{equation}
+\hbar^2\|\partial_i\Psi\|^2/\rho_D=|\mathcal P_i^D|^2+
+\hbar^2\|(I-uu^\dagger)\partial_i u\|^2 .
+\end{equation}
+This is a gradient identity, not a Dirac Hamiltonian density.
+
+\section{A constructive first-order gravitational wave limit}
+For the weak transverse-traceless sector in $c=1$ units and with the convention $g=\eta+h$, the normalized quadratic action is
+\begin{equation}
+A_{\rm TT}=\int\dd t\,\dd^3x\left[
+\frac{\dot h_{ij}^{\rm TT}\dot h_{ij}^{\rm TT}
+-\partial_k h_{ij}^{\rm TT}\partial_k h_{ij}^{\rm TT}}{64\pi G}
++\frac12 h_{ij}^{\rm TT}T_{ij}^{\rm TT}\right].
+\end{equation}
+For compact or decaying data with appropriate boundary conditions, $q=h^{\rm TT}/\sqrt{32\pi G}$, $p=\dot q$, $J=\sqrt{8\pi G}T^{\rm TT}$ obey
+\begin{equation}
+\dot q=p,\qquad\dot p=-\Omega^2q+J,\qquad\Omega=\sqrt{-\nabla^2}.
+\end{equation}
+On nonzero spatial modes set $a=(\Omega^{1/2}q+i\Omega^{-1/2}p)/\sqrt2$. Then
+\begin{equation}
+\boxed{i\partial_t a=\Omega a-\frac1{\sqrt{2\Omega}}J,}
+\end{equation}
+equivalent to $\ddot h^{\rm TT}-\nabla^2h^{\rm TT}=16\pi G T^{\rm TT}$ for the real field with its canonical momentum. This is an exact first-order representation of the linearized physical modes, not a full nonlinear or local four-component spinor equation. The square-root operator is spatially nonlocal, the static constraint sector is not included, and the canonical amplitude $a$ is not assumed to be the original algebraic gravitational spinor.
+
+\section{Weak gravitational variational test}
+Combining the Newtonian static gravitational field energy of Chapter 5 and the QMC action gives the controlled single-orbital mean-field model
+\begin{equation}
+\boxed{\mathscr A=-\int\dd t\,\dd^3x\left[\rho\partial_tS+
+\frac{\rho|\Pq|^2}{2m}+m\rho\Phi+
+\frac{|\nabla\Phi|^2}{8\pi G}\right].}
+\end{equation}
+Independent variation yields the Schr\"odinger--Poisson system
+\begin{equation}
+i\hbar\dot\psi=-\frac{\hbar^2}{2m}\nabla^2\psi+m\Phi\psi,
+\qquad \nabla^2\Phi=4\pi Gm|\psi|^2 .
+\end{equation}
+For $\Phi\to0$ at infinity, set $f=-2\Phi/c^2$. With $\mathbf v=\nabla S/m$, the phase-flow equation is exactly
+\begin{equation}
+\boxed{m(\partial_t+\mathbf v\cdot\nabla)\mathbf v
+=\frac{mc^2}{2}\nabla f-\nabla Q.}
+\end{equation}
+Thus the original force is the gravitational part of the quantum phase-flow force. Neglect of $\nabla Q$ and controlled single-stream correspondence recover the classical Newtonian equation. The self-consistent potential here is a mean-field model; an actual many-body theory requires the proper joint state, source and self-interaction prescription. It is not the full relativistic tensor field.
+
+\subsection{Independent Newtonian quantum binary}
+For the joint two-body relative Hamiltonian (not the preceding mean-field model), let $\mu=m_1m_2/(m_1+m_2)$, $C=Gm_1m_2$, and $U=-C/r$. The normalized relative ground state is
+\begin{equation}
+\psi(r,t)=\frac{e^{-r/a-iEt/\hbar}}{\sqrt{\pi a^3}},\qquad
+a=\frac{\hbar^2}{\mu C},\qquad E=-\frac{\mu C^2}{2\hbar^2}.
+\end{equation}
+For $r>0$, $\operatorname{Re}\Pq=0$, $\operatorname{Im}\Pq=(\hbar/a)\hat{\mathbf r}$ and
+\begin{equation}
+Q=\frac{\hbar^2}{2\mu}\left(\frac{2}{ar}-\frac1{a^2}\right),
+\qquad U+Q=E.
+\end{equation}
+The phase-flow force is zero despite a nonzero attractive gravitational force; quantum amplitude gradients supply the balance. No classical orbit, exact relativistic binary or microscopic emergence is established by this stationary nonrelativistic model. Its controlled physical regime requires nonrelativistic binding and weak gravity.
+
+\section{Canonical continuation of Chapter 14}
+The second adopted target equation remains
+\begin{equation}
+\boxed{\begin{aligned}
+i\kappa\partial_t\Psi_s={}&\widehat H_{0,s}\Psi_s+\mathcal N_s[\bm\Psi_G]\\
+&-s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}\Gamma_a\Psi_s .
+\end{aligned}}
+\end{equation}
+Chapter 14 already gives an exact constrained paired realization of classical ADM evolution: fixed current rays, signed amplitudes and relative phases provide local canonical coordinates. It is not an unrestricted quantum Hamiltonian. The new variational route must respect this positive result and test a generalization rather than assume that the missing kinetic term may be appended by hand.
+The relevant one-forms are
+\begin{align}
+\Theta_{\rm ADM}&=\int\dd^3x\,\pi^{ij}\delta\gamma_{ij},\\
+\Theta_{\rm spinor}&=\frac{i\kappa}{2}\sum_s\int\dd^3x
+(\Psi_s^\dagger\delta\Psi_s-\delta\Psi_s^\dagger\Psi_s).
+\end{align}
+A general local spinor realization requires a physical map from constrained phase space, equality of the pulled-back symplectic two-forms (up to canonical equivalence), correct null directions, and a Hamiltonian with reciprocal matter variation. Lapse and shift must remain subject to the correct constraints. Matching along the paired chart alone does not prove an unconstrained extension. In canonical coordinates with the stated Berry one-form and a well-defined Hamiltonian one obtains $i\kappa\dot\Psi_s=\delta H/\delta\Psi_s^\dagger$; otherwise a projected or noncanonical symplectic equation is necessary. $\kappa$ is not yet derived as a new physical constant or identified with $\hbar$ by the action-count argument.
+
+\section{Exact nonlinear canonical-wave correspondence}
+The linear TT map of Section 15.7 extends to any differentiable real local-in-time Hamiltonian on a canonical chart. Let $q,p$ be dual real canonical fields and $\Omega$ a fixed positive self-adjoint invertible reference operator (zero modes treated separately). Define
+\begin{equation}
+ a=\frac{\Omega^{1/2}q+i\Omega^{-1/2}p}{\sqrt2},\quad
+ q=\frac{\Omega^{-1/2}(a+a^*)}{\sqrt2},\quad
+ p=\frac{-i\Omega^{1/2}(a-a^*)}{\sqrt2}.
+\end{equation}
+The integrated one-form satisfies
+\begin{equation}
+\frac{i}{2}\int(a^*\delta a-\delta a^*a)
+=\int p\delta q-\frac12\delta\int pq.
+\end{equation}
+Thus the symplectic form is unchanged and
+\begin{equation}
+\boxed{i\dot a=\frac{\delta H}{\delta a^*}
+=\frac{\Omega^{-1/2}H_q+i\Omega^{1/2}H_p}{\sqrt2}.}
+\end{equation}
+With $H_0=\frac12\int(p^2+q\Omega^2q)$, $H=H_0+H_{\rm int}+H_m$, and metric-only momentum-independent matter coupling, this reads
+\begin{equation}
+\boxed{\begin{aligned}
+i\dot a&=\Omega a+\mathcal N[a,a^*]-(2\Omega)^{-1/2}J,\\
+\mathcal N&=\frac{\Omega^{-1/2}H_{{\rm int},q}
++i\Omega^{1/2}H_{{\rm int},p}}{\sqrt2},\\
+J&=-H_{m,q}=\tfrac12(D_qg)^*[\sqrt{-g}\,T].
+\end{aligned}}
+\end{equation}
+The adjoint contracts the metric indices; the variation holds canonical matter, lapse and shift fixed. Momentum-dependent coupling adds $i\Omega^{1/2}H_{m,p}/\sqrt2$. Gauge, boundary and ADM constraints are retained. Outside weak TT, the positive reference $\Omega$ is only a splitting choice; the unreduced ADM quadratic form is not positive. A time-dependent $\Omega$ requires connection terms. This complexification is not quantization. For a nonzero scalar component, $\mathcal E_a=i\hbar\dot a/a$ gives its QMC temporal phase/amplitude law directly, not a physical energy eigenvalue in general.
+ 
+\section{Moving spinor sections and their canonical action}
+In a smooth local regular configuration section let
+\begin{equation}
+\Psi_s=\sqrt{n_s(q)}e^{i\theta_s}u_s(q),\quad
+u_s^\dagger u_s=1,\quad n_s>0,
+\end{equation}
+where the signed current dyads reproduce the effective metric. Put $D_{sI}=\partial_I n_s$, assume full column rank, and set the real orientation one-form
+\begin{equation}
+ \mathcal B_I=i\kappa\sum_s n_su_s^\dagger\partial_Iu_s.
+\end{equation}
+The Berry one-form, integrated over space when needed, is
+\begin{align}
+\Theta_{\rm spinor}&=-\kappa\sum_s n_s\delta\theta_s+\mathcal B_I\delta q^I\\
+&=(\kappa D^T\theta+\mathcal B)_I\delta q^I-
+\delta(\kappa\sum_s n_s\theta_s).
+\end{align}
+Consequently choose $p=\kappa D^T\theta+\mathcal B$ and, as one convenient local phase gauge,
+\begin{equation}
+ L=D(D^TD)^{-1},\qquad \theta=L(p-\mathcal B)/\kappa.
+\end{equation}
+This yields exactly
+\begin{equation}
+\boxed{\delta\Theta_{\rm spinor}=\delta\Theta_{\rm ADM}}
+\end{equation}
+after pullback to this section. This is a constructive extension of the fixed paired rays of Chapter 14: orientations may vary and their Berry curvature is compensated. Metric rank alone does not imply density rank. The section, anchor norms and unwrapped phase gauge are nonunique; $\kappa$ remains a coordinate normalization. If necessary use the cotangent lift $P_z=(D_z\gamma)^*\pi$ with momenta annihilating vertical directions instead. Derivative-dependent sections require functional adjoints and rank/existence checks.
+
+\subsection{Why the unrestricted Berry law is not established}
+For $\sigma_a=\Psi^\dagger B_a\Psi$ the unrestricted canonical brackets would be
+\begin{equation}
+ \{\sigma_a,\sigma_b\}=\frac{1}{i\kappa}\Psi^\dagger[B_a,B_b]\Psi.
+\end{equation}
+For Dirac $B_i=\alpha_i$, $B_0=-I$, the state $(\sqrt3/2,0,0,1/2)^T$ gives $\{g_{11},g_{12}\}=3/(2\kappa)$ for its signed dyad, whereas ADM configuration brackets vanish. Small cancelling opposite-sign spectator pairs can give metric rank ten without removing the nonzero bracket. The Berry two-form also does not descend by simply dropping phases when norms vary. Thus a constrained projection is essential; the bare matter torque is not by itself a physical canonical law.
+
+\subsection{The common collective QMC variational principle}
+The following is an exact identity on a nonzero spinor patch:
+\begin{equation}
+\mathcal E_s^D=i\hbar\frac{\Psi_s^\dagger\dot\Psi_s}{n_s},\qquad
+\boxed{\frac{\kappa}{\hbar}n_s\operatorname{Re}\mathcal E_s^D
+=\frac{i\kappa}{2}(\Psi_s^\dagger\dot\Psi_s-\dot\Psi_s^\dagger\Psi_s).}
+\end{equation}
+The real projected QMC energy weighted by density is precisely the Berry kinetic term, not necessarily physical energy density; $\operatorname{Im}\mathcal E_s^D=\hbar\dot n_s/(2n_s)$ encodes density change. In the moving section
+\begin{equation}
+\mathcal E_s^D=-\hbar\dot\theta_s+
+\frac{i\hbar\dot n_s}{2n_s}+i\hbar u_s^\dagger\dot u_s.
+\end{equation}
+The single collective action is therefore
+\begin{equation}
+\boxed{\mathscr A_{\rm coll}=\int dt\left[
+\frac{\kappa}{\hbar}\sum_s\int d^3x\,n_s\operatorname{Re}\mathcal E_s^D+
+\Theta_m(\dot{\rm matter})-H_{\rm ADM}\right].}
+\end{equation}
+Here $H_{\rm ADM}$ is the adopted full classical Hamiltonian of Chapters 13--14 including reciprocal matter and boundary terms, with $p=\kappa D^T\theta+\mathcal B$ and the lapse/shift constraints. This is a rewriting of the action, not a second kinetic term added to it. The kinetic identity gives $p_I\dot q^I-d_t(\kappa\sum n_s\theta_s)$ off shell, with endpoint term adjusted. Independent phase and configuration variations of $\delta\mathscr A_{\rm coll}=0$ then yield
+\begin{equation}
+\kappa D(\dot q-H_p)=0,\qquad
+-\dot p-H_q+(D_qp)^T(\dot q-H_p)=0.
+\end{equation}
+Full column rank implies $\dot q=H_p$, $\dot p=-H_q$. Phase shifts $\eta$ satisfying $D^T\eta=0$ leave the action invariant up to the endpoint term. They are representation redundancy, not additional observables. The same action in $a$ gives Section 15.10, and where the physical Legendre map is regular elimination of momentum gives the second-order field law.
+
+Writing $V^I=H_{p_I}, K_I=H_{q^I}$, the physical spinorial pushforward is
+\begin{equation}
+\boxed{\begin{aligned}
+i\kappa\dot\Psi_s={}&\left(\frac{i\kappa D_{sI}V^I}{2n_s}-\kappa\dot\theta_s\right)\Psi_s\\
+&+i\kappa\sqrt{n_s}e^{i\theta_s}(\partial_Iu_s)V^I,\\
+\dot\theta_s={}&(\partial_q\theta_s)V-(\partial_p\theta_s)K .
+\end{aligned}}
+\end{equation}
+For momentum-independent metric matter, its source contribution in this phase gauge is $(L H_{m,q})_s\Psi_s$. The ambient variation $-s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}B_a\Psi_s$ must be correctly projected. These results establish a common variational origin for both representations, on a regular classical section. They do not select an independent microscopic Hamiltonian or quantize the classical fields. The full formal quantum metric and renormalized causal action of Section 15.5 remain; higher derivatives or history kernels generally require additional variables or controlled order reduction.
+
+\section{Nonlinear wave and sourced-field checks}
+\paragraph{Vacuum wave benchmark.}
+In the standard areal $T^3$ Gowdy metric, $ds^2=t^{-1/2}e^{\lambda/2}(-dt^2+d\vartheta^2)+t[e^P(dx+Qdy)^2+e^{-P}dy^2]$, the Hamiltonian is
+\begin{equation}
+ H=\frac12\int d\vartheta\left[\frac{p_P^2+e^{-2P}p_Q^2}{t}
+ +t(P_\vartheta^2+e^{2P}Q_\vartheta^2)\right].
+\end{equation}
+The constraint reconstruction is $\lambda_t=t[P_t^2+P_\vartheta^2+e^{2P}(Q_t^2+Q_\vartheta^2)]$, $\lambda_\vartheta=2(p_P P_\vartheta+p_Q Q_\vartheta)$. The exact restricted family $W=BJ_0(t)\cos\vartheta$, $P=\ln\cosh W$, $Q=\tanh W$, $\lambda=B^2[t^2(J_1^2-J_0J_2)/2+tJ_0J_1\sin^2\vartheta]+\lambda_0$ satisfies both wave equations and constraints. It is locally polarized by a Killing-basis rotation, not two independent polarizations. An independent two-field numerical evolution with non-geodesic target data verifies the canonical complex representation. Benchmark: H. Ringstr\"om, \emph{Cosmic Censorship for Gowdy Spacetimes}, Living Rev. Relativ. 13 (2010), 2, \href{https://doi.org/10.12942/lrr-2010-2}{doi:10.12942/lrr-2010-2}.
+
+\paragraph{Exact sourced cosmology.}
+Use a flat homogeneous FLRW unit comoving cell, zero shift, metric $\operatorname{diag}(-N^2,V^{2/3},V^{2/3},V^{2/3})$, and a canonical real massless scalar as benchmark matter (not a new F1 constituent). The action yields
+\begin{equation}
+ H=N\left(-6\pi GVp_V^2+\frac{P_\phi^2}{2V}\right).
+\end{equation}
+Vary lapse before $N=1$. For $P_\phi>0$, the exact expanding solution is
+\begin{equation}
+ V=V_0+\sqrt{12\pi G}P_\phi t,\quad
+ p_V=-\frac{P_\phi}{\sqrt{12\pi G}V},\quad
+ \phi=\phi_0+\frac{\ln(V/V_0)}{\sqrt{12\pi G}}.
+\end{equation}
+Independent four-dimensional Ricci differentiation verifies all Einstein components. Seven current rays $(-1,0),(-1,\pm b e_i)$ with fourteen signed generators reproduce the metric by assigning $d_{i\pm}=(V^{2/3}-1)/(2b^2)$, $d_0=1-N^2-6d_{i\pm}$, paired norms $A\pm d_\ell/(4A)$ and the phase gauge above. This is a sourced nonlinear exact classical symmetry reduction and lift, not a generic binary solution.
+
+\begin{center}\small
+\begin{tabular}{p{0.58\linewidth}p{0.33\linewidth}}
+\toprule
+Additional verification & Result\\\midrule
+Nonlinear complex Hamiltonian / kinetic identity & exact\\
+Moving-ray metric / density rank & $1.13\times10^{-14}$ / 10\\
+Compensated symplectic FD error & $4.49\times10^{-8}$\\
+Gowdy exact wave and constraints & analytic; Ricci sample $1.29\times10^{-30}$\\
+Non-geodesic real vs complex evolution & $2.35\times10^{-11}$\\
+Gowdy spinor metric / momentum lift & $5.73\times10^{-13}$ / $3.47\times10^{-18}$\\
+FLRW Hamiltonian, constraint, Einstein tensor & exact symbolic\\
+FLRW spinor metric / momentum & $9.38\times10^{-13}$ / $1.31\times10^{-15}$\\
+FLRW wave / projected matter derivative & $4.81\times10^{-11}$ / $1.85\times10^{-10}$\\\bottomrule
+\end{tabular}
+\end{center}
+These are algebraic, analytic and deterministic numerical checks, not independent quantum predictions. Reproducible artifacts: \texttt{QGD\_Canonical\_Wave\_Bridge\_*} and \texttt{QGD\_Collective\_QMC\_Action\_*}.
+
+\section{What microscopic information is still needed?}
+The common collective action inherits its Hamiltonian from the adopted normalized action. Instantaneous matter density and phase need not determine collective dynamics. For a test two-level Hamiltonian $H_\Delta(q)=\tfrac\Delta2[I+\sin q\,\sigma_x+\cos q\,\sigma_z]$, the ground wave and zero ground energy are independent of $\Delta>0$. Linearizing the Bloch equations about its ground state gives $\ddot x+(\Delta/\hbar)^2 x=-(\Delta/\hbar)^2 q$ and $F=-\Delta(x+q)/2$. The retarded response is
+\begin{equation}
+ F(\omega)=\frac\Delta2\frac{(\omega+i0)^2}{(\Delta/\hbar)^2-(\omega+i0)^2}q(\omega).
+\end{equation}
+At low frequency this gives $F\simeq-M_{\rm ind}\ddot q$, $M_{\rm ind}=\hbar^2/(2\Delta)$. Exact Bloch integrations for two gaps verify the linear small-drive response at absolute errors below $2\times10^{-12}$. This counterexample to instantaneous ground-state selection is not a microscopic gravity model. The missing operator must incorporate actual dynamical matter information. For $\widehat F_I=-\partial_I H_m$ its causal linear response is
+\begin{equation}
+ \chi^R_{IJ}(t,t')=\frac{i}{\hbar}\Theta(t-t')
+ \langle[\widehat F_I(t),\widehat F_J(t')]\rangle,
+\end{equation}
+together with explicit contact variation $\langle\partial_J\widehat F_I\rangle$. The next gate is selection from the actual F1 matter action and the renormalized response of Chapters 5--7 and 10, with Ward contacts, physical polarization projection, and specified quantum state. No independent wave generator or new quantum coefficients follow from the canonical identity alone.
+
+\section{Evidence, integration and next gate}
+\begin{center}\small
+\begin{tabular}{p{0.47\linewidth}p{0.44\linewidth}}
+\toprule
+Test & Status\\\midrule
+Free-path action / stationary variation & exact symbolic identity\\
+Gaussian Fisher scale and momentum variance & exact symbolic identity\\
+Newtonian quantum binary cancellation & exact symbolic identity\\
+Matrix QMC bilinear derivative & residual $4.31\times10^{-15}$\\
+Matrix mixed spinor second derivative & residual $4.78\times10^{-16}$\\
+Linear TT canonical first-order equation & zero symbolic residual\\
+General nonlinear independent spinor dynamics & open\\
+Relativistic comparable-mass two-body solution & open\\\bottomrule
+\end{tabular}
+\end{center}
+The numerical residuals are deterministic floating-point derivative checks, not field-solution or experimental errors. The accompanying research note, Python verifier (SymPy and NumPy), and results preserve the derivation and reproducibility record. No higher-order quantum prediction is inferred merely from rewriting a GR-normalized action.
+
+\paragraph{Internal source map.}
+Physical PDF pages below refer to the preceding 544-page consolidated Chapters 1--14 v1.3. The derivation draws on the following relevant sections; the reread was targeted rather than every line of all 525 earlier pages.
+\begin{center}\small
+\begin{tabular}{r p{0.25\linewidth} p{0.53\linewidth}}
+\toprule
+Ch. & PDF pages & Role\\\midrule
+1 & 2--3 & founding metric, action and normalization\\
+2 & 46, 50 & rank and generating redundancy\\
+3 & 76, 80 & four-mode spinor and radial QMC precursor\\
+4 & 93--95, 116 & variational chain rule and polar wave equation\\
+5 & 137, 150 & Newtonian static field energy\\
+6 & 183, 306--310 & renormalized action and response\\
+7 & 320, 326 & causal state source and wave energy\\
+8 & 375, 378 & physical projection and constraints\\
+9 & 389--395 & time, phase winding, action and clocks\\
+10 & 419--423, 437, 447 & quantum metric, action and CTP\\
+11 & 457--461 & wave factorization and harmonic Ricci law\\
+12 & 483--487, 499--501, 508 & complex QMC, action and joint correlations\\
+13 & 515, 517--520 & matrix QMC, lift and ADM dynamics\\
+14 & 526--544 & both spinor laws, canonical paired chart, force and binary tests\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Research priority.}
+The local canonical bridge and common collective action have now been established. Derive a physically selected collective response from the specified matter and renormalized action, not from a freely chosen phase gauge. Retain both first-order and second-order projected wave routes. Require exact GR normalization on the regular classical branch, source reciprocity, causal response, conservation, appropriate boundary and initial conditions, and independent tests before new physical claims. Chapter 15 is the foundation for that next investigation, not a declaration that the open gate has been crossed.
+\section{Representative-independent gravitational evolution}
+The physical state is the equivalence class of metric configuration and its conjugate momentum, together with physical matter and boundary data, rather than an individual spinorial representative. On a regular local metric-mediated classical chart, let $q^I$ be physical canonical configuration coordinates and $p_I$ their momenta. For normalized ray sections $u_s(q)$ write
+\[
+ \Psi_s=\sqrt{n_s(q)}e^{i\theta_s}u_s(q),\quad D_{sI}=\partial_I n_s,\quad
+ B_I=i\kappa\sum_s n_s u_s^\dagger\partial_Iu_s.
+\]
+With $D$ of full column rank, the Berry potential equals $p_I\dd q^I$ modulo an exact differential for $p=\kappa D^T\theta+B$. At fixed $q$, phase changes in $\ker D^T$ are null directions; differentiating the identity proves that the quotient symplectic structure is canonical. Ray rephasings require the compensating phase or canonical gradient shift; they do not change the physical flow. Constraint evolution is inherited from the adopted ADM action under this regular lift, not an independent new constraint algebra.
+
+In real coordinates on a chosen canonical spinor section with tangent matrix $S$, let $W_0$ represent the exterior derivative of the ambient Berry potential, using real and imaginary blocks, $W_0=2\kappa\left(\begin{smallmatrix}0&-I\\I&0\end{smallmatrix}\right)$. The symplectic projection is
+\begin{equation}
+ P_{\rm sym}=S(S^TW_0 S)^{-1}S^TW_0,\qquad
+ \mathfrak P F=iP_{\rm sym}(-i F).
+\end{equation}
+The latter is real-linear, not generally complex-linear. On the section, the common first-order equation is
+\begin{equation}
+\boxed{i\kappa\partial_t\boldsymbol\Psi=
+ \mathfrak P\left[\frac{\delta H_G^{\rm ext}}{\delta\boldsymbol\Psi^\dagger}
+ -\{s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}B_a\Psi_s\}_s\right].}
+\end{equation}
+Here the ambient extension agrees with the canonical Hamiltonian on the section; its normal derivatives do not change the projected evolution. The matter variation is that of the existing action for metric-mediated, momentum-independent matter. The displayed projection cannot be omitted for arbitrary raw spinors. This equation is a realization of the Chapter 14 research target, conditioned on the classical canonical matching and the constraints. It is not an unrestricted bare Berry law or an independent quantum Hamiltonian.
+
+\section{Explicit nonlinear generator and physical wave propagation}
+Use $c=1$, $\beta^i$ the shift in the convention $\dot\gamma=\cdots+\mathcal L_\beta\gamma$, and retain Chapter 13's classical normalization. Write $V_{ij}=\dot\gamma_{ij}$, $K^{ij}=\dot\pi^{ij}$, $\pi=\gamma_{ij}\pi^{ij}$. Vary the lapse and shift before gauge fixing. The ADM Hamiltonian gives
+\begin{align}
+V_{ij}={}&\frac{32\pi G N}{\sqrt\gamma}(\pi_{ij}-\tfrac12\gamma_{ij}\pi)+\mathcal L_\beta\gamma_{ij},\\
+K^{ij}={}&\frac{N\sqrt\gamma}{16\pi G}(-R^{ij}+\tfrac12\gamma^{ij}R-\Lambda\gamma^{ij})\\
+&+\frac{\sqrt\gamma}{16\pi G}(D^iD^jN-\gamma^{ij}D^2N)\nonumber\\
+&+\frac{16\pi G N}{\sqrt\gamma}\left[\tfrac12\gamma^{ij}(\pi_{mn}\pi^{mn}-\tfrac12\pi^2)
+-2\pi^i{}_k\pi^{jk}+\pi\pi^{ij}\right]\nonumber\\
+&+\mathcal L_\beta\pi^{ij}+\tfrac12N\sqrt\gamma S^{ij}.\nonumber
+\end{align}
+$R^{ij},R$ are spatial curvatures, and $S^{ij}$ is the projected spatial stress. In a fixed affine chart $n=b+Dq$, $p=\kappa D^T\theta$, $L=D(D^TD)^{-1}$,
+\begin{equation}
+ i\kappa\dot\Psi_s=\left[\frac{i\kappa(DV)_s}{2n_s}-(LK)_s-\kappa\eta_s\right]\Psi_s,\quad D^T\eta=0.
+\end{equation}
+Vectorize the metric and its dual consistently in this equation. The QMC temporal energy on nonzero components is $i\hbar\dot\Psi_s/\Psi_s$; its representative-dependent part is not an invariant energy eigenvalue. Inverting the first ADM equation gives a second-order spatial metric system and the weak-field TT wave equation $\ddot h^{TT}-\Delta h^{TT}=16\pi G S^{TT}$. Fixed lapse/shift alone is not generally strongly hyperbolic: the unconstrained vector block has a nontrivial Jordan form, with its momentum removed by the constraint.
+
+\paragraph{Hyperbolic alternative.}
+Let $C^\mu=g^{\alpha\beta}(\Gamma[g]-\bar\Gamma)^\mu_{\alpha\beta}$ relative to the fixed flat reference. Add the gauge-fixing action $-\int\sqrt{-g}C_\mu C^\mu/(32\pi G)$ to the normalized Einstein action. Its trace-reversed exact equation is
+\begin{align}
+ R_{\mu\nu}-\nabla_{(\mu}C_{\nu)}+\tfrac12 C_\mu C_\nu-C_\lambda\Delta\Gamma^\lambda_{\mu\nu}
+ ={}&8\pi G(T_{\mu\nu}-\tfrac12g_{\mu\nu}T)\nonumber\\
+ &+\Lambda g_{\mu\nu}.
+\end{align}
+On $C=0$ this equals the Einstein equation. With $B_{\mu\nu}=C_\mu C_\nu/2-C_\lambda\Delta\Gamma^\lambda_{\mu\nu}$ the Bianchi identity yields $\Box_g C_\nu+R_{\nu\lambda}C^\lambda=2\nabla^\mu(B_{\mu\nu}-g_{\mu\nu}\operatorname{tr}B/2)$. Compatible vanishing initial gauge constraint and normal derivative propagate by homogeneous uniqueness. The gauge term's symplectic potential vanishes on $C=0$, and its symplectic current vanishes for tangent variations $\delta C=0$. The principal part is $-g^{\alpha\beta}\partial_\alpha\partial_\beta g_{\mu\nu}/2$. The first-order derivative reduction has a positive symmetrizer for $N>0$, positive spatial metric, treating ten metric components as wave coordinates. This does not imply ten physical polarizations or generic hyperbolicity of arbitrary raw spinors or derivative-coupled quantum matter.
+
+In the first-derivative gauge-fixed action the ten metric velocities have a nonsingular (not positive-definite) Hessian $M$. For symmetric component basis $E_I$,
+\[
+M_{IJ}=-\frac{\sqrt{-g}\,g^{00}}{32\pi G}
+  [E_I:E_J\ \text{with both indices raised}
+  -\tfrac12\operatorname{tr}_g E_I\operatorname{tr}_g E_J].
+\]
+Writing the Lagrangian density as $\dot q^TM\dot q/2+\ell^T\dot q+L_0$, its Hamiltonian is $(p-\ell)^TM^{-1}(p-\ell)/2-L_0$. Here $p$ is the ten-component gauge-fixed momentum, not the six-component ADM momentum; constrained physical symplectic equivalence holds with compatible boundary data. This supplies $V=H_p$ and $K=-H_q$ for the following direct lift.
+
+\section{Intrinsic dyadic phase and canonical gravitational equation}
+On the fixed-reference classical algebraic branch, choose any regular generating set of constant normalized current rays $u_s$, not a universally prescribed basis. With $w_{sa}=u_s^\dagger B_a u_s$, $c_s=\operatorname{vec}(T^T w_sw_s^T T)$, use the actual nonlinear dyads
+\begin{equation}
+q=q_{\rm ref}+\sum_s s_s n_s^2 c_s,\qquad A_{Is}=2s_s n_s c_s^I,\quad \operatorname{rank}A=\dim q.
+\end{equation}
+For a spatial chart take the corresponding spatial restriction. Positive densities, regular Lorentzian branch and locally unwrapped phases are required. All densities are free. Equality of Berry and canonical one-forms, up to the fixed boundary primitive, requires
+\begin{equation}
+\boxed{\kappa\theta=A^Tp,\qquad p=\kappa(AA^T)^{-1}A\theta.}
+\end{equation}
+Indeed $-\kappa n^T\dd\theta\simeq\kappa\theta^T\dd n=p^T\dd q$. The redundant directions now are density redistributions with $A\delta n=0$ at fixed $p$, with compensating phase changes. For $V=H_p$, $K=-H_q$ from the adopted Hamiltonian,
+\begin{align}
+ \dot n&=A^T(AA^T)^{-1}V+v,\quad Av=0,\\
+ \kappa\dot\theta&=\dot A^Tp+A^TK.
+\end{align}
+The gravitational equation is therefore
+\begin{equation}
+\boxed{i\kappa\partial_t\Psi_s=
+ \left[\frac{i\kappa\dot n_s}{2n_s}-(\dot A^Tp)_s-(A^TK)_s\right]\Psi_s.}
+\end{equation}
+For time-independent $c_s$, $(\dot A^Tp)_s=\kappa\theta_s\dot n_s/n_s$. This connection term is required by nonlinear phase consistency. The physical trajectory does not depend on the choice of $v$. The matter source for the full metric chart is $K_m=\sqrt{-g}\operatorname{vec}(T^{\mu\nu})/2$ in dual coordinates. For $J_s=-s_s\sqrt{-g}T^{ab}\sigma_b B_a\Psi_s$, the exact source in this fixed-ray lift is
+\begin{equation}
+ -(A^TK_m)_s\Psi_s=u_su_s^\dagger J_s.
+\end{equation}
+This establishes the nonlinear generator from the actual dyadic differential rather than an arbitrary density anchor; no independent propagation coefficient is introduced.
+
+\paragraph{Scope and obstruction.}
+A rest ray $u=(\cos(\alpha/2),e^{i\beta}\sin(\alpha/2),0,0)^T$ has unchanged four-current at fixed $n$ but vertical Berry curvature $-\kappa n\sin\alpha\,\dd\alpha\wedge\dd\beta/2$. Thus unrestricted raw polarization directions cannot all be gauge under the bare Berry form if the physical state consists only of metric and momentum. An unrestricted orientation cotangent lift avoids this obstruction: let $z$ collect the real spinor components, $q=F(z)$, $B=D_zF$, and introduce independent $\pi_z=B^Tp$. Then $\pi_z^T\dd z=p^T\dd q$ and
+\begin{equation}
+\boxed{\dot z=B^T(BB^T)^{-1}V+w,\quad Bw=0,\qquad
+\dot\pi_z=\dot B^Tp+B^TK.}
+\end{equation}
+The source derivative is the full adjoint pullback. This is local and representative-independent without fixed rays but requires independent momentum coordinates. These are compatible versions of the same regular classical physical law; do not conflate their different phase constraints.
+
+\section{Quantum extension: canonical correction and causal state}
+The quantum action of Chapter 10 contains both matched local curvature terms and causal state-dependent kernels. Its Euclidean form factors (10.5.7)--(10.5.8) have $F_2=\alpha_C^{\rm fin}+F_C$ and $F_0=\alpha_R^{\rm fin}+F_R-V_L^2/(2K_L)$, with the same regulator and matching. Although the direct-loop $F_R(0)=0$, the matched scalar coefficient need not vanish. The full metric series changes its differential; for an algebraic formal $A_\hbar$ with right-invertible $A_0$, $R_\hbar=R_0(A_\hbar R_0)^{-1}$ is a formal right inverse, not a convergence or dynamical selection theorem.
+
+\paragraph{A local canonical correction derived from the action.}
+Consider just the matched Lorentzian $R^2$ subaction $\sqrt{-g}(R-2\Lambda+bR^2)/(16\pi G)$, $b=O(\hbar)$ the total coefficient in this normalization, with no assigned sign or numerical value. For nonzero $b$ use $\chi=1+2bR$ and $U=2\Lambda+(\chi-1)^2/(4b)$ to replace it by $\sqrt{-g}(\chi R-U)/(16\pi G)$ with matching boundary term. Its field equation is $\chi G_{\mu\nu}+(g_{\mu\nu}\Box-\nabla_\mu\nabla_\nu)\chi+U g_{\mu\nu}/2=8\pi G T_{\mu\nu}$ and $6b\Box R-R+4\Lambda=8\pi G T$. For $K_{ij}=(\dot\gamma_{ij}-\mathcal L_\beta\gamma_{ij})/(2N)$, $w=(\dot\chi-\beta^i\partial_i\chi)/N$, $a=\sqrt\gamma/(16\pi G)$, the canonical momenta are
+\[
+ \pi^{ij}=a[\chi(K^{ij}-\gamma^{ij}K)-\gamma^{ij}w],\qquad P_\chi=-2aK.
+\]
+The local constraints are
+\begin{align}
+\mathscr C_{\rm loc}={}&\frac{\pi_{T,ij}\pi_T^{ij}}{a\chi}
+ +\frac{\chi P_\chi^2}{6a}-\frac{\pi P_\chi}{3a}
+ +a(U-\chi R^{(3)}+2D^2\chi)+\mathscr C_m,\\
+\mathscr D_i={}&-2\gamma_{ij}D_k\pi^{jk}+P_\chi\partial_i\chi+\mathscr D_{m,i},
+\end{align}
+where the subscript $T$ denotes traceless projection. The unreduced local theory requires an additional canonical pair; its formal mode mass squared $1/(6b)$ must not be interpreted as a predicted QGD particle. On the perturbatively controlled classical-connected branch, $\chi=1+2bR_{\rm cl}+O(b^2)$ with $R_{\rm cl}=4\Lambda-8\pi G T_{\rm cl}$. Pulling back the canonical potential after variation gives
+\begin{equation}
+\boxed{\Theta_{\rm eff}=\Theta_{\rm metric}+\Theta_m+
+ \int\dd^3x\,2bP_{\chi,0}\,\delta R_{\rm cl}+O(b^2).}
+\end{equation}
+The additional term has generally nonzero exterior derivative. The old gravity and matter variables need not remain canonical even when the extra heavy branch is removed.
+
+For a flat FLRW cell with retained massless scalar, $\Lambda=0$, proper time, $V=a_F^3$, $p_\phi=V\dot\phi$, $x=8\pi G\rho=4\pi Gp_\phi^2/V^2$, $H=\dot V/(3V)$, the first-order local result is
+\[
+ H^2=x/3-6bx^2+O(b^2),\quad R=-2x+144bx^2+O(b^2).
+\]
+Both independent Einstein components and the trace of the corrected equation have zero residual through first order. With $a_0=1/(16\pi G)$ and $|bx|\ll1$, the metric momentum $p_V=-4a_0H(1+8bx)$ differs from the canonical momentum on the reduced branch:
+\begin{align}
+ \Theta_{\rm eff}&=p_{\rm eff}\delta V+p_\phi\delta\phi+C\delta p_\phi+O(b^2),\\
+ p_{\rm eff}&=-4a_0H(1+20bx),\quad C=48a_0 bVH x/p_\phi.
+\end{align}
+For $p_\phi\ne0$, set $\phi_{\rm eff}=\phi-C$; the difference from $p_{\rm eff}\delta V+p_\phi\delta\phi_{\rm eff}$ is the exact differential $\delta(p_\phi C)$. In a regular reduced volume chart the gravitational phase constraint uses $p_{\rm eff}$ rather than $p_V$. This is a concrete canonical quantum-effective correction, not a full predicted cosmological evolution: other operators, state and nonlocal terms are omitted, and benchmark scalar matter is not a new F1 constituent.
+
+\paragraph{Causal quantum wave response.}
+Chapter 10's massive stationary vacuum TT loop has $z=k^2-(\omega+i0)^2$ and spectral weight $\rho_C(s)=\beta_s^3(5-2\beta_s^2)/(1920\pi^2)$ above $s=4M^2$, with $\beta_s=\sqrt{1-4M^2/s}$. Its matched form factor is $F_2^R(z)=F_2(0)+\int\dd s\,\rho_C(s)[1/s-1/(s+z)]$. Put $Z=\partial_t^2+k^2$, $g_\ell=32\pi G\hbar$ in consistent loop units. For a prescribed normalized TT source and zero independent past bath response,
+\begin{align}
+ (Z+s)y_s&=J,\quad y_s\ \text{retarded},\\
+ J_{\rm eff}&=J-g_\ell Z\left[F_2(0)J+\int\dd s\,\rho_C(s)(J/s-y_s)\right],\\
+ i\dot a&=|k|a-J_{\rm eff}/\sqrt{2|k|}+O(\hbar^2).
+\end{align}
+This is the order-reduced mean response at one loop, not a new independent Hamiltonian for the eliminated state. A smooth compact pulse gives a post-pulse threshold tail proportional to $t^{-5/2}\sin(\sqrt{k^2+4M^2}\,t+\text{phase})$ when the source transform is nonzero at threshold. In the degenerate populated soft limit the independent retarded stress term has contact $P h$ plus $15A\int^t\dd t'\,j_2(v_F k(t-t'))/[v_F k(t-t')]^2\,\dot h(t')$, $A=p_F^5/(15\pi^2\mu)$. At zero mass $15A=4\rho$ and the anisotropic stress reproduces the flat-background collisionless kernel; the pressure contact is not a graviton mass. State dependence, Ward contacts, noise and interacting higher vertices remain from the actual CTP action. The continuum cannot be replaced by finitely many local amplitudes exactly. Do not count a one-loop resummation as higher loops.
+
+\section{Extended evidence and research gate}
+The following independent symbolic and numerical tests concern the adopted normalized theory or declared quantum-effective sectors, not independent predictions. The detailed derivations, executable checks and results are archived with this revision.
+\begin{center}\small
+\begin{tabular}{p{0.57\linewidth}p{0.32\linewidth}}
+\toprule
+Benchmark & Result\\\midrule
+Sourced Bianchi I, scalar and constraints & exact symbolic\\
+Lema\^itre Schwarzschild inside/outside horizon, both ADM evolutions & exact symbolic\\
+Vacuum and null-sourced harmonic pp-waves & exact symbolic\\
+Gauge-fixed action EL residual & $1.09\times10^{-11}$\\
+Harmonic FLRW, three independent dyadic families & metric error $1.04\times10^{-9}$\\
+Dyadic symplectic / reciprocal source & $5.68\times10^{-14}$ / $2.44\times10^{-15}$\\
+Unrestricted moving orientation cotangent momentum & $5.80\times10^{-10}$\\
+Bare Berry vertical curvature & nonzero exact obstruction\\
+Local $R^2$ ADM Legendre and reduced phase & exact symbolic\\
+Local scalar FLRW corrected field residuals & zero through $O(b)$\\
+Vacuum causal pulse continuum vs quadrature & below $1.5\times10^{-13}$\\
+Population derivative transport identity & $8.67\times10^{-18}$\\\bottomrule
+\end{tabular}
+\end{center}
+The classical gravitational equation is established as a constrained local representative-independent realization on regular branches. Physical covariance here means well-defined flow on the metric--momentum quotient with compatible spacetime gauge and constraints, not universal gauge freedom of all raw wavefunctions. The quantum extension now has a specific local canonical example and causal linear response, but no universal bare spinor-only quantum equation or fully evaluated nonlinear quantum kernel. The immediate gate is to derive the consistent canonical/extended-state quantum evolution from the full state-dependent action and its physical symplectic structure. The previous binary problem is not the active research target. Both Chapter 14 equations remain unchanged.
+
+\end{document}

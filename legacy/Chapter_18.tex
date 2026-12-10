@@ -1,0 +1,676 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+rsfs.map}\pdfmapfile{+euler.map}\fi
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,array,mathrsfs,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{QGD | Chapter 18}\rhead{Effective interacting dynamics v1.0}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\renewcommand{\thesection}{18.\arabic{section}}\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm d}\newcommand{\tr}{\operatorname{tr}}\newcommand{\vv}{\operatorname{vec}}\newcommand{\PS}{\boldsymbol\Psi_G}\newcommand{\K}{\mathcal K}\newcommand{\RR}{\mathcal R}\newcommand{\E}{\mathscr E}\newcommand{\PP}{\mathfrak P}
+\newcommand{\Orest}{O(\epsilon^2,\epsilon\ell^2)}
+\begin{document}
+\begin{center}
+{\Large\bfseries QUANTUM GRAVITY DYNAMICS}\\[6pt]
+{\LARGE\bfseries Chapter 18: Effective Interacting Spinorial Dynamics}\\[5pt]
+{\large A causal first-order gravitational--matter evolution law}\\[8pt]
+Version 1.0 \quad 7 December 2026
+\end{center}
+\noindent\textbf{Adoption and scope.} This chapter consolidates R049--R054, following the classical Chapter 17 and the causal research record R041. Chapters 1--17 are preserved unchanged. We obtain an explicit GR-normalized classical spinorial generator with moving orientations, a particular canonical curvature correction, and a matched finite-order semiclassical interacting source. The latter includes local curvature terms, free Dirac vacuum and nonvacuum stress, and first order in the scalar contact coupling, with a common retarded prescription. It has been evaluated on genuinely inhomogeneous massless and massive non-conformally-flat branches. On an arbitrary curved background the prescription and its Ward identity are conditional on the regularity of the free metric derivative and the matched causal extension. This is not a proof of a general nonlinear quantum Cauchy problem, not a microscopic derivation of the Einstein law, and not a new exact binary solution. All renormalized Wilson coefficients, state preparation and classical normalization are physical inputs. Numerical residuals below are verification errors in declared units, not measurements of nature.
+
+\section{Foundations and notation}
+The Chapter 1 spinor and Chapter 12 quantum--mechanical correspondence (QMC) remain the starting point:
+\begin{equation}
+\Psi_G=\frac{\alpha_G}{r}\begin{pmatrix}I&-R_f\\R_f&I\end{pmatrix}
+\begin{pmatrix}\psi_0e^{-iS_+/\hbar}\\\psi_1e^{-iS_+/\hbar}\\\psi_2e^{iS_-/\hbar}\\\psi_3e^{iS_-/\hbar}\end{pmatrix},\qquad
+\boldsymbol{\mathcal P}=\nabla S-\frac{i\hbar}{2}\nabla\ln\rho .
+\end{equation}
+The complete master metric and operative convolution are
+\begin{align}
+\boxed{g_{\mu\nu}=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sigma_a^{(s)}\sigma_b^{(s)}-\lambda\mathcal Q_{ab}\right]},\quad &\sigma_a^{(s)}=\bar\Psi_s\gamma_a\Psi_s,\\
+(\sigma_a^{(s)}\sigma_b^{(s)})(\hbar)&=\sum_{n\ge0}\hbar^n\sum_{k=0}^n\sigma_{a,k}^{(s)}\sigma_{b,n-k}^{(s)}.
+\end{align}
+The historical derivative slot $\lambda\mathcal Q$ is inactive on the algebraic branch, not deleted. The fixed reference coframe $T$ is distinct from the physical Dirac tetrad; curvature is effective. The convolution is an operative formal series, not an independently calculated series of microscopic coefficients. $F_{\rm micro}$ remains legacy. The two Chapter 14 gravitational forms remain
+\begin{align}
+\left(G^{ab}[g(\PS)]+\Lambda g^{ab}+\sum_{n\ge1}\hbar^n\mathcal H_{(n)}^{ab}\right)\sigma_b^{(s)}\gamma_a\Psi_s
+&=\frac{8\pi G}{c^4}T^{ab}_{\rm cl}\sigma_b^{(s)}\gamma_a\Psi_s,\\
+i\kappa\partial_t\Psi_s&=\widehat H_{0,s}\Psi_s+\mathcal N_s[\PS]-s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}\Gamma_a\Psi_s .
+\end{align}
+Here $s_s=-\varepsilon_s$, $\Gamma_a$ are Hermitian current matrices, not Christoffel symbols. The first relation has Einstein correspondence on rank-complete regular generating sectors; the second is the target architecture. Its actual single-spinor realization requires the symplectic mapping below. The original scalar force $\mathbf F=(mc^2/2)\nabla f=imc^2 f(\boldsymbol{\mathcal P}_2-\boldsymbol{\mathcal P}_0)/\hbar$ is retained on its component chart, not substituted for arbitrary dynamical tensor stress. This chapter uses $c=\hbar_{\rm QFT}=1$ in field-theory formulas, $K=8\pi G$ (not $\kappa$), and signature $(-+++)$. In usual units the Einstein coupling is $8\pi G/c^4$. Dirac matter spinors are quantum fields; $\Psi_s$ are commuting collective gravitational coordinates. $B$ denotes the matrix auxiliary matter potential, not the geometric differential. Distinguish the scalar curvature $R$, the coincident Dirac Wick matrix $R_0$ and the covariance $C_0$.
+
+\section{An arbitrary-orientation classical cotangent equation (R049)}
+Start from the adopted harmonic gauge-fixed Einstein action, up to the appropriate boundary primitive, in a reference Cartesian chart and zero harmonic target:
+\begin{equation}
+\mathcal L_G=\frac{\sqrt{-g}}{2K}\left[g^{\mu\nu}(\Gamma^a_{\mu b}\Gamma^b_{\nu a}-\Gamma^a_{\mu\nu}\Gamma^b_{ab})-\tfrac12 C_a C^a-2\Lambda\right],\quad C^a=g^{\mu\nu}\Gamma^a_{\mu\nu}.
+\end{equation}
+This is Einstein evolution on compatible gauge constraints; its off-constraint extension is not identical to the damped GH system in Chapter 17. For ten orthonormal symmetric matrices $E_I$, let $q_I=E_I:g$, $p_I=\partial\mathcal L_G/\partial\dot q_I$. This is the full gauge-fixed metric Legendre momentum, not the six ADM momenta. The time Hessian and geometric velocities are explicit:
+\begin{align}
+M_{IJ}&=-\frac{\sqrt{-g}\,g^{00}}{4K}\left[\tr(E_Ig^{-1}E_Jg^{-1})-\tfrac12\tr(g^{-1}E_I)\tr(g^{-1}E_J)\right],\\
+V&=M^{-1}(p-\ell_G),\qquad \ell_G=\left.\frac{\partial\mathcal L_G}{\partial\dot q}\right|_{\dot q=0},\\
+K_G&=\frac{\partial\mathcal L_G}{\partial q}-\partial_i\frac{\partial\mathcal L_G}{\partial(\partial_i q)},\quad
+K_m=-\frac{\delta H_m}{\delta q}=\tfrac12\sqrt{-g}\,\vv(T^{\mu\nu}),\\
+\dot q&=V,\qquad \dot p=K_G+K_m .
+\end{align}
+Derivatives of $\mathcal L_G$ hold first jets fixed before substituting $V$. The reciprocal matter formula uses metric-mediated canonical matter with no metric-velocity dependence in these variables, $\delta H_m=-\int\sqrt{-g}T^{\mu\nu}\delta g_{\mu\nu}/2$. For general derivative couplings the joint canonical structure changes. No universal canonical split is assumed for a nonlocal quantum action.
+
+Let $z$ concatenate real and imaginary parts of the actual spinors, $q=F(z)$ from the algebraic master metric and $D_zF=J_g$ have rank ten. The constrained real cotangent momentum is $\pi_z=J_g^Tp$. Its one-form and exact evolution are
+\begin{align}
+\pi_z^T\dd z&=p^T\dd q,\quad p=(J_gJ_g^T)^{-1}J_g\pi_z,\quad R_g=J_g^T(J_gJ_g^T)^{-1},\\
+\dot z&=R_g V+(I-R_gJ_g)w,\\
+\dot\pi_z&=(D_zJ_g[\dot z])^Tp+J_g^T(K_G+K_m).
+\end{align}
+$w$ is arbitrary smooth vertical motion (representation choice). Differentiating shows preservation of the cotangent image and identical $q,p$ evolution for equivalent admissible physical states. Define $P_s=(\pi_{\mathrm{Re},s}+i\pi_{\mathrm{Im},s})/2$, $\Xi_s=\Psi_s+iP_s/\kappa$ and $\Upsilon_s=(\Psi_s,\Xi_s)^T$. The complex variational convention gives the exact raw gradient
+\begin{equation}
+\boxed{\mathcal J_s[T]=\frac{\delta H_m}{\delta\Psi_s^\dagger}=-s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}\Gamma_a\Psi_s.}
+\end{equation}
+The full unprojected source acts in the \emph{momentum} equation. With $V_s$ the complex form of $\dot z$, $K_G^s$ half the complex form of $(\dot J_g)^Tp+J_g^TK_G$, the explicit doubled wave law is
+\begin{equation}
+i\kappa\partial_t\Upsilon_s=\begin{pmatrix}i\kappa V_s\\i\kappa V_s-K_G^s\end{pmatrix}+
+\begin{pmatrix}0\\\mathcal J_s[T]\end{pmatrix}.
+\end{equation}
+The companion is a phase-space coordinate, not a new particle. The raw single-spinor Berry equation fails in general: at fixed canonical momentum, matter alters $\dot p$ but not $\dot q$ directly, whereas $J_g\,\mathrm{real}(-i\mathcal J/\kappa)$ need not vanish (sample max 1.589752). This is a concrete symplectic obstruction, not a source sign error. In the doubled formulation the free flat Hessian has $C^{ii}=-M_0$, $C^{\mu\nu}+C^{\nu\mu}=0$ for distinct indices; retain the nonzero antisymmetric mixed blocks in reconstructing momentum unless the boundary primitive is changed. Its linear Fourier generator has frequencies $\omega^2=|\mathbf k|^2$; ten gauge-fixed components are not ten physical polarizations. Constraints leave the usual two TT modes. The exact vacuum flow minus the linearized free operator fixes the nonlinear remainder; no bare microscopic Hamiltonian has been identified.
+
+R049 evolved unrestricted orientations in a periodic Einstein--scalar test with nonzero TT wave, $N=48,\Delta t=.005,T=.16$. Metric and velocity differences against an independently evolved reduced-Ricci system were $2.64\times10^{-11}$ and $7.48\times10^{-11}$. Distinct ray families and vertical controls gave final physical metric difference $1.80\times10^{-11}$ despite different spinors. Hamiltonian/momentum residuals were $1.04\times10^{-10}$ and $5.02\times10^{-11}$. These are symmetry-restricted numerical correspondence tests, not global existence or a speed advantage.
+
+\section{The moving single-spinor section (R050)}
+To eliminate the companion locally, choose independent normalized moving rays $u_s(q,x,t)$, $w_{sa}=u_s^\dagger\Gamma_a u_s$, and $A_{Is}=s_s\vv(w_sw_s^T)_I$ of rank ten. With a positive baseline $m_*$ set
+\begin{align}
+m&=m_*+A^T(AA^T)^{-1}(q-q_*-A m_*),\
+n_s&=\sqrt{m_s},\quad D_{sI}=\partial n_s/\partial q_I,\quad
+\Psi_s=\sqrt{n_s}e^{i\theta_s}u_s.
+\end{align}
+This is a local section where $m_s>0$ and $D$ has rank ten; differentiating $D$ includes the motion of rays. The normalized Berry connections and phase map are
+\begin{equation}
+b_I=i\kappa\sum_s n_s u_s^\dagger\partial_Iu_s,\qquad b_t=i\kappa\sum_s n_s u_s^\dagger(\partial_tu_s)_q,\qquad L_D=D(D^TD)^{-1},
+\end{equation}
+\begin{equation}
+\boxed{\kappa\theta=L_D(p-b),\qquad p=\kappa D^T\theta+b.}
+\end{equation}
+Use unwrapped overlap phases in a regular local branch. Denote the reconstructed complex state by $F_t(q,p)$ (prescribed $x$-dependence suppressed). The complete time-dependent Berry pullback is
+\begin{equation}
+F_t^*\Theta_B=p^T\dd q+\mathscr A_t\dd t-\dd(\kappa n^T\theta),\quad
+\mathscr A_t=\kappa\theta^T(\partial_t n)_q+b_t.
+\end{equation}
+At fixed time its two-form is canonical. The Berry Hamiltonian restricted to the moving section must contain $H_{\rm phys}+\int\mathscr A_t$; omission produces spurious chart-dependent dynamics. With total derivatives along $V$, the actual local equation is
+\begin{align}
+i\kappa\dot\Psi_s={}&\left[\frac{i\kappa( D V+n_t)_s}{2n_s}-(\dot L_D(p-b))_s-(L_D(K_G-\dot b))_s\right]\Psi_s\notag\\
+&+i\kappa\sqrt{n_s}e^{i\theta_s}\dot u_s-(L_DK_m)_s\Psi_s .
+\end{align}
+The last term is the symplectically projected raw gradient. In realified variables define $S_t$ and $\Omega_B$ by
+\begin{equation*}S_t=D_{(q,p)}\mathrm{real}(F_t),\qquad \Omega_B=\begin{pmatrix}0&-2\kappa I\\2\kappa I&0\end{pmatrix}.\end{equation*}
+Define $P_t=S_t(S_t^T\Omega_B S_t)^{-1}S_t^T\Omega_B$ and
+\begin{equation}
+\boxed{\PP_{\Psi,t}\mathcal J=i\,\mathrm{comp}\left[P_t\,\mathrm{real}(-i\mathcal J)\right]=\{-(L_D K_m)_s\Psi_s\}_s.}
+\end{equation}
+Project the real Hamiltonian vector, not the complex gradient as if $P_t$ were complex linear. With $\widehat H_0$ the transported free linearization from R049, $\mathcal N_{\rm cl}$ the remaining exact vacuum flow (including motion of the chosen section), this supplies a local single-spinor realization of the Chapter 14 form. No microscopic selection of the section or independent polarization physics is claimed.
+
+R050 reported symplectic two-form error $3.41\times10^{-14}$, projected source error $3.87\times10^{-17}$ (bare mismatch .00652294), and moving-section derivative error $5.13\times10^{-10}$. The direct complex inhomogeneous scalar test at $N=48,\Delta t=.0025$ agreed with independent metric evolution to $1.218\times10^{-8}$. A different section required smaller timesteps. One seed at $\Delta t=.005$ left the Lorentzian domain during an ambient RK stage; a section-adapted canonical retraction repaired the test (metric and momentum differences $1.44\times10^{-12}$ and $1.41\times10^{-13}$ versus canonical RK). This repair does not prove ambient numerical stability or global section coverage. The companion formulation remains available on regular rank-ten sheets without a single-spinor section choice.
+
+\section{Local quantum-effective canonical correction (R051)}
+Adopt the local action from Chapter 15 for a real massless classical scalar $\phi$ and matched coefficient $b_R$:
+\begin{equation}
+S_J=\int\sqrt{-g}\left[\frac{R+b_RR^2}{2K}-\tfrac12g^{\mu\nu}\phi_\mu\phi_\nu\right]\dd^4x .
+\end{equation}
+Isolate this operator with $\Lambda=0$. Introduce $\chi=1+2b_R R[g]$, $U_\chi=(\chi-1)^2/(4b_R)$ and Einstein metric $h=\chi g$. With $X=h^{ab}\phi_a\phi_b$, the conformally transformed action is
+\begin{equation}
+\int\sqrt{-h}\left[\frac{R[h]-\tfrac32 (\nabla\ln\chi)^2}{2K}-\frac{(\chi-1)^2}{8Kb_R\chi^2}-\frac{X}{2\chi}\right]\dd^4x.
+\end{equation}
+On the smooth perturbative sheet $\chi=1+2Kb_RX+O(b_R^2)$. The $\chi$ kinetic term is second order in the small coefficient; its contribution to the stationarity equation shifts $\chi$ only at second order because the algebraic Hessian is $O(1/b_R)$. Thus
+\begin{equation}
+\boxed{P(X)=-\tfrac12X+\tfrac{Kb_R}{2}X^2,\qquad g_{ab}=(1-2Kb_RX)h_{ab}+O(b_R^2).}
+\end{equation}
+Einstein-frame source $(1-2Kb_RX)\phi_a\phi_b+h_{ab}P$ and scalar equation $\nabla_a^h[(1-2Kb_RX)\nabla_h^a\phi]=0$ are second order. Require small curvature and derivative scales and Lorentzian scalar principal tensor $(1-2Kb_RX)h^{ab}-4Kb_R\phi^a\phi^b$, not merely small $b_R R$. No high-frequency scalaron data or all-order equivalence inferred \cite{fieldred}.
+
+For the gauge-fixed Einstein-frame metric momentum and scalar momentum $\pi$, let $X_0=\gamma^{ij}\phi_i\phi_j-\pi^2/\gamma$, $\gamma=\det\gamma_{ij}$. The first-order matter Hamiltonian is $H_{m,0}-b_R\int NK\sqrt\gamma X_0^2/2$. The physical Jordan metric must be encoded, not the auxiliary $h$. The generating functional (type II) is
+\begin{equation}
+F_2[Q,\Phi_J;p_E,\pi_E]=\int\left[p_E\cdot Q+\pi_E\Phi_J+2Kb_R(p_E\cdot Q)X_0(Q,\Phi_J,\pi_E)\right]\dd^3x .
+\end{equation}
+It gives $q_E=Q+2Kb_RX_0Q$ and, through first order,
+\begin{align}
+p_J&=p_E+2Kb_R[X_0p_E+(p_E\cdot Q)\partial_Q X_0],\\
+\phi_E&=\Phi_J+2Kb_R(p_E\cdot Q)\partial_{\pi_E}X_0,\\
+\pi_J&=\pi_E-4Kb_R\partial_i[(p_E\cdot Q)\gamma^{ij}\partial_j\Phi_J].
+\end{align}
+The scalar coordinates are transformed jointly; $\Phi_J$ is not a second physical scalar. This canonical map uses the transformed gauge, not bare harmonic Jordan momentum. Writing $\mathcal G_1=\int2K(p\cdot q)X_0$, the physical-coordinate correction is
+\begin{equation}
+\boxed{H_{J,1}=-\int\frac{NK\sqrt\gamma}{2}X_0^2+\{H_0,\mathcal G_1\},\qquad H_J=H_0+b_R H_{J,1}+O(b_R^2).}
+\end{equation}
+The local spinor correction is $i\kappa b_R DF_t\,\mathrm{pr}_G X_{H_{J,1}}$ with joint matter evolution. This is an actual canonical correction from a specified local action. It does not establish the off-shell quantum canonical momentum for general nonlocal kernels. If $b_R=\hbar b_1$ after matching, it contributes at first order in that series, but $b_1$ is not predicted by QGD.
+
+R051 controls the $b_R$ expansion on inhomogeneous scalar+TT data. Independent original metric residuals at $b_R=.008,.004,.002,.001$ were $1.637\times10^{-5},4.094\times10^{-6},1.024\times10^{-6},2.559\times10^{-7}$; at zero $8.472\times10^{-11}$. Canonical symplectic defect was $7.33\times10^{-15}$, independent Hamiltonian directional audit $1.49\times10^{-13}$. Direct corrected spinor vs canonical metric difference $2.676\times10^{-9}$ at $b_R=.002,\Delta t=.002$; Jordan vs mapped Einstein tangent difference $9.773\times10^{-8}$ reduced to $2.442\times10^{-8}$ at half coefficient. Larger-coefficient negative tests failed derivative-expansion control despite quadratic scaling; they are not valid controlled physical benchmarks.
+
+\section{The complete matched finite-order state equation (R052--R054)}
+Use independent small bookkeeping parameters $\epsilon$ (total weak mean backreaction) and $\ell$ (contact order $G_4\mapsto\ell G_4$). Keep $\epsilon,\epsilon\ell$, discard $\Orest$. These are not automatically the physical $\hbar$ expansion. Assume a smooth globally hyperbolic spin spacetime and regular chart; independent classical matter variables $m_{\rm cl}$ with covariant equations $F_m=0$ and stress $T_{\rm cl}$; one initially quasifree Hadamard Dirac state with smooth compatible preparation; no graviton loops, no general correlated $C$-only closure, and acceptably small smeared stress fluctuations for physical mean-field interpretation. Leading Dirac mean stress is a spectator in the $\epsilon$ expansion, not double counted in $T_{\rm cl}$. Leading geometry solves
+\begin{align}
+\E_0[g_0,m_0]&=G[g_0]+\Lambda g_0-KT_{\rm cl}[g_0,m_0]=0,\quad F_m[g_0,m_0]=0,\\
+i\hbar\partial_t C_0&=[h_D[g_0,0],C_0],\qquad R_0=R_{\rm ren}[g_0,C_0].
+\end{align}
+$h_D$ is the time generator obtained from the covariant free Dirac equation in a fixed-Hilbert-space isometric comparison, including time-dependent tetrad and measure. Specify full positive CAR covariance data, not a mere density. Adopt locally covariant point splitting with improved conserved Dirac stress \cite{DHP}; apply its differential operator to the smooth Hadamard remainder, with parallel transport and matched local shifts. Bare coincident contractions are not used.
+
+The R033 auxiliary action on the closed time path (CTP) is $\Gamma_D[g,B]-\int_C\sqrt{-g}\,U(B)$, where $\delta_B\Gamma_D=-\sqrt{-g}R$ in trace pairing, $L(X)=\tr(X)I-X$, $L^{-1}(Y)=\tr(Y)I/3-Y$, $U(B)=\tr[BL^{-1}(B)]/(4G_4)$. All histories are varied before identifying them. At first contact order,
+\begin{equation}
+\boxed{B_1=-2G_4L(R_0),\qquad W(R_0)=\tr[R_0L(R_0)],\qquad U_1=G_4W(R_0).}
+\end{equation}
+The two-history first-contact cumulant is $G_4\int_C\sqrt{-g}W(R_0)$ with the common Wick scheme; do not add a second copy on top of the auxiliary saddle. With $C=C_0+\ell C_1$,
+\begin{equation}
+\boxed{i\hbar\partial_t C_1=[h_D[g_0,0],C_1]+[h_{B_1}[g_0],C_0].}
+\end{equation}
+Here $h_{B_1}$ is the local matrix perturbation converted from the covariant Dirac operator to the same Hamiltonian comparison. For a smooth source, the bisolution perturbation is $G_{\rm ret} B_1 S_0+S_0 B_1G_{\rm ret}^{\sharp}$ (second slot Dirac adjoint); compatible initial-state terms if present must be retained. Scalar and vector external-field Wick normalization is supported by locally covariant QFT \cite{Zahn}, not a theorem for every interacting matrix channel.
+
+Define the geometric local variations
+\begin{align}
+\mathcal H_{R^2,ab}&=2RR_{ab}-\tfrac12g_{ab}R^2+2(g_{ab}\Box-\nabla_a\nabla_b)R,\\
+\mathcal H_{\mathrm{Ric}^2,ab}&=2R_{acbd}R^{cd}-\tfrac12g_{ab}R_{cd}R^{cd}+\Box R_{ab}+\tfrac12g_{ab}\Box R-\nabla_a\nabla_bR,\\
+\mathcal H_{C^2}&=2\mathcal H_{\mathrm{Ric}^2}-\tfrac23\mathcal H_{R^2}.
+\end{align}
+They are metric variations divided by $\sqrt{-g}$ of their respective squared-curvature densities; four-dimensional Euler term handled separately at boundaries. $b_R,b_C$ matched in normalization $(R-2\Lambda+\epsilon b_R R^2+\epsilon b_C C_W^2)/(2K)$. The quantum source evaluated on leading data is
+\begin{equation}
+\boxed{\begin{aligned}
+\mathcal T_Q={}&T_D^{\rm ren}[g_0,C_0]+\ell\left(\K_{\rm ret}[B_1]-g_0U_1+T_{\rm match,contact}\right)\\
+&-K^{-1}\big(b_R\mathcal H_{R^2}[g_0]+b_C\mathcal H_{C^2}[g_0]\big).
+\end{aligned}}\label{eq:source}
+\end{equation}
+Any independent finite operator $T_{\rm match,contact}$ must be varied in both auxiliary and stress equations if $B$-dependent. The particular tested models neglect such extra operators at declared matching. The state and geometry-dependent finite retarded response is defined in the next section. At weak backreaction, $g=g_0+\epsilon g_1$, $m_{\rm cl}=m_0+\epsilon m_1$, and
+\begin{equation}
+\boxed{D\E_0[g_0,m_0](g_1,m_1)=K\mathcal T_Q,\qquad DF_m[g_0,m_0](g_1,m_1)=0.}\label{eq:tangent}
+\end{equation}
+This is a triangular initial-value coefficient problem, not a resummed semiclassical fixed point. Metric feedback into $T_D,\K_{\rm ret}$ contributes at $O(\epsilon^2)$ here but not if quantum stress is leading. Initial data include the first-order constraints, gauge and freely specifiable permitted homogeneous gravitational data (including radiation); no higher-derivative fast branch is introduced. For prescribed smooth $\mathcal T_Q$ on a common regular slab, the linearized hyperbolic Einstein--matter system in a compatible gauge gives local existence and uniqueness up to gauge. Bianchi identity and the matter equations propagate compatible gauge and physical constraints. This is conditional on suitable hyperbolicity, admissible initial/boundary data, and the source regularity below, not a nonlinear general semiclassical theorem.
+
+\subsection{The spinorial gravitational equation}
+In the local geometric section of Section~18.3, $p$ here encodes metric/velocity by the geometric GR Legendre map rather than the true off-shell quantum canonical momentum. Set $K_Q=\sqrt{-g_0}\,\vv(\mathcal T_Q^{\mu\nu})/2$, evaluated on leading metric; use physical gauge-appropriate generator. In the harmonic chart of Section~18.2 the precise retained-order lift is
+\begin{equation}
+\boxed{i\kappa\dot\PS=i\kappa(\partial_tF_t)_{q,p}+i\kappa DF_t(V,K_G+K_m+\epsilon K_Q)+\Orest.}\label{eq:lift}
+\end{equation}
+It is evaluated coefficientwise along \eqref{eq:tangent}. Equivalently write the target compact architecture
+\begin{equation}
+\boxed{\begin{aligned}
+i\kappa\partial_t\PS={}&\widehat H_0\delta\PS+\mathcal N_{\rm cl}[\PS;t]\\
+&+\PP_{\Psi,t}\mathcal J[T_{\rm cl}+\epsilon\mathcal T_Q]+\Orest,\\
+\mathcal J_s[T]&=-s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}\Gamma_a\Psi_s .
+\end{aligned}}\label{eq:final}
+\end{equation}
+Here the quantum stress in the last term is expanded about $g_0$ consistently; both operators defined through the classical action and chart of Sections~18.2--3, not arbitrary fits. $\delta\PS$ is relative to the regular flat representative used to define $\widehat H_0$; one can instead absorb the reference constant into $\mathcal N_{\rm cl}$. The physical source projection and moving time term are essential. Append the matter covariance and gap equations, classical matter, full master metric and constraints from Chapter 17. The full extended state includes leading fields and their perturbations, covariance and preparation needed by the retarded functional. It is not solely the instantaneous raw $\PS$; a general quantum operator algebra is not claimed. The R051 local canonical Hamiltonian applies to its own corrected canonical section; do not add it twice to the geometric source in \eqref{eq:lift}.
+
+\section{Causal interacting stress by reciprocity (R053)}
+At fixed local spin-frame matrix insertion, the R033 single mixed CTP response need not be separately conserved off gap. We normalize it using only the free state. For a compactly supported symmetric inverse-metric variation $k^{\mu\nu}$ let $g_\delta^{-1}=g^{-1}+\delta k$. Transport the \emph{free} covariance backwards from a common future Cauchy surface beyond the compact support of $k$, using a covariant frame comparison. Denote the variation of the locally renormalized coincident Wick matrix by
+\begin{equation}
+D_A R_0[k]=\left.\frac{\dd}{\dd\delta} R_{\rm ren}[g_\delta,C_\delta^A]\right|_0 .
+\end{equation}
+This future-fixed comparison is only the mathematical definition of an advanced derivative; the actual physical system has initial data. Differentiate the free bisolution, tetrad and parametrix consistently, not just the wavefunction. The weak retarded source is defined by
+\begin{equation}
+\boxed{\begin{aligned}
+\int\sqrt{-g}\,k^{\mu\nu}\K_{\rm ret}[B]_{\mu\nu}
+={}&-\int\sqrt{-g}\,g_{\mu\nu}k^{\mu\nu}\tr(R_0 B)\\
+&+2\int\sqrt{-g}\,\tr(BD_A R_0[k]).
+\end{aligned}}\label{eq:adjoint}
+\end{equation}
+Transposing the advanced derivative means the stress responds to $B$ only in its causal past; compact tests outside $J^+(\operatorname{supp}B)$ give zero. Away from coincidence, the one-sided metric comparison gives the transposed free stress--bilinear commutator, with factor $1/2$ for inverse-metric perturbation (metric relative Cauchy evolution, \cite{Sanders}). Local terms include the explicit volume contact and derivatives of the same free tadpole subtraction. A shift $R_0\mapsto R_0-(f_0+f_R R)I$ induces
+\begin{equation}
+T_{\rm ct}=f_0\tr(B)g-2f_R\big[(\tr B)G+(g\Box-\nabla\nabla)\tr B\big].
+\end{equation}
+Thus the matching must be joint. A new independent arbitrary kernel is not fitted. On gap, combining the volume contact and $-gU_1$ gives the useful compressed expression
+\begin{equation}
+\boxed{\K_{\rm ret}[B_1]-gU_1=G_4gW(R_0)+2(D_A R_0)^* B_1 .}\label{eq:compressed}
+\end{equation}
+The star is the adjoint in the test pairings of \eqref{eq:adjoint}, not a pointwise Hermitian matrix adjoint. This fixes the source in \eqref{eq:final} at retained contact order without requiring a nonlinear determinant in arbitrary $B$.
+
+\subsection{Ward identity and conditional regularity}
+Under compact inverse-metric diffeomorphism variation $k=-2\nabla^{(\mu}\xi^{\nu)}$, the future-fixed state is the diffeomorphic pullback and $D_A R_0[k]=\xi^\nu D_\nu R_0+[\Omega_\xi,R_0]$, $\Omega_\xi=J^{\mu\nu}\nabla_\mu\xi_\nu$, $J^{\mu\nu}=-[\gamma^\mu,\gamma^\nu]/8$ in the Clifford convention of R033. Integration by parts in \eqref{eq:adjoint} gives
+\begin{equation}
+\nabla_\mu\K_{\rm ret}[B]^\mu{}_{\nu}=-\tr(R_0D_\nu B)+\nabla_\mu\tr([B,R_0]J^\mu{}_{\nu}).
+\end{equation}
+The spin-torque term matters for a general matrix. On gap $[B_1,R_0]=0$, $\partial_\nu U_1=-\tr(R_0D_\nu B_1)$, hence
+\begin{equation}
+\boxed{\nabla_\mu(\K_{\rm ret}[B_1]^{\mu\nu}-g^{\mu\nu}U_1)=0.}
+\end{equation}
+Metric-only curvature variations and the free conserved Dirac stress are separately conserved. During external switching, include the switching Ward source, not the constant-coupling identity. The physical initial data must be prepared compatibly. This covariance argument holds distributionally given a differentiable covariant Wick prescription; arbitrary initial-leg terms must be matched.
+
+General existence condition: if the advanced free Wick derivative is continuous for compact smooth metric test variations, \eqref{eq:adjoint} defines a finite distribution. Smoothness of the stress for smooth insertions requires more. Off diagonal the bilinear Wick commutator has a microlocal product construction: in each Wightman ordering the causal covectors at each slot have the same time orientation, so cannot cancel to zero. In a convex neighborhood the stress--bilinear product has scaling degree at most seven; extensions differ by local derivatives up to order three. A covariant extension preserving the bound that neither argument covector vanishes yields smooth output after testing against smooth $B$. The available extension machinery \cite{BF} does not by itself prove that the parameter-dependent Hadamard metric derivative and the common CTP normalization always realize this bound, with uniform estimates and arbitrary initial legs. This is the precise remaining arbitrary-background analytical gate. The next sections explicitly evaluate branches where smoothness is obtained. Do not promote the distributional definition alone to a general nonlinear continuum solution.
+
+\section{Free semiclassical and local curvature benchmarks (R052)}
+For leading real massless scalar data, the four-dimensional combination $C_W^2=E_4+2R_{ab}R^{ab}-2R^2/3$ permits a joint first-order local field redefinition. Use leading $R=KX$, $R_{ab}=K\phi_a\phi_b$, with $X=h^{ab}\phi_a\phi_b$. The controlled physical mapping and scalar Lagrangian are
+\begin{equation}
+\boxed{\begin{aligned}
+g_{ab}&=h_{ab}+\epsilon[4Kb_C\phi_a\phi_b-2K(b_R+b_C/3)Xh_{ab}],\\
+P(X)&=-X/2+\epsilon K(b_R+4b_C/3)X^2/2
+\end{aligned}}\quad+O(\epsilon^2).
+\end{equation}
+This follows by writing curvature-squared differences from their leading matter substitutions as terms proportional to the leading Einstein residual and removing them with a local metric redefinition. It is not a proof of the full disformal canonical transformation. The inhomogeneous scalar+TT benchmark with $b_R=.4,b_C=.6$ validates the original metric equation independently, including the Weyl variation. A second branch takes a massless conformal Dirac vacuum plus conformal thermal state on leading flat dust FLRW. For one four-component Dirac field, in the matched $\Box R=0$ trace scheme,
+\begin{equation}
+\langle T^a{}_a\rangle=\frac{(1/20)C_W^2-(11/360)E_4}{16\pi^2},\quad
+\rho_A=\frac{11H^4}{960\pi^2},\quad p_A=\rho_A\quad(\text{leading dust}),
+\end{equation}
+and the thermal difference has $\rho_T=7\pi^2 T_c^4/(60a^4)$, $p_T=\rho_T/3$. On noncompact spatial slices the conformal vacuum has no added radiation integration constant. The curvature-squared source adds $\rho_L=p_L=81b_R H^4/(2K)$ on leading dust. Both Friedmann equations and the Ward identity were audited after evolving the leading and correction coefficients; the corrected complex spinors were also directly evolved in a harmonic-time chart.
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+$\epsilon$ & original metric residual & omit Weyl response & scalar $|\Box\phi|$\\\midrule
+.004 & $2.8413\,10^{-6}$ & $5.2090\,10^{-4}$ & $1.7596\,10^{-8}$\\
+.002 & $7.1037\,10^{-7}$ & $2.6057\,10^{-4}$ & $4.3992\,10^{-9}$\\
+.001 & $1.7769\,10^{-7}$ & $1.3031\,10^{-4}$ & $1.0988\,10^{-9}$\\
+0 & $8.219\,10^{-11}$ & $8.219\,10^{-11}$ & $4.010\,10^{-12}$\\\bottomrule
+\end{tabular}\\[4pt]
+\begin{tabular}{rrrr}\toprule
+$\epsilon$ (FLRW) & 00 residual & spatial residual & $a(1)$\\\midrule
+.1 & $1.5971\,10^{-8}$ & $5.3236\,10^{-9}$ & 1.19119184895\\
+.05 & $3.9927\,10^{-9}$ & $1.3309\,10^{-9}$ & 1.19116513707\\
+.025 & $9.9817\,10^{-10}$ & $3.3272\,10^{-10}$ & 1.19115178114\\\bottomrule
+\end{tabular}
+\end{center}
+Both coefficient sequences quarter under halving; the missing-Weyl residual instead halves. FLRW Ward residual $1.69\times10^{-21}$, geometric roundtrip $1.58\times10^{-14}$, direct spinor scale comparison $8.30\times10^{-12}$ at $\Delta t=.001$. The local inhomogeneous and free homogeneous tests are complementary; they do not by themselves evaluate an arbitrary interacting inhomogeneous vacuum.
+
+\section{Inhomogeneous interacting massless source (R053)}
+Use leading flat dust FLRW in conformal time $\eta$, compact cubic periodic comoving torus of side $L=2\pi$, $a=(1+h\eta/2)^2$, $h=.25$. Massless Dirac vacuum is charge-conjugation and chirally symmetric (half-occupied zero modes carry no stress), supplemented by finite positive-energy modes with equal occupation of both spin states. For signs $s=\pm$, choose normalized modes
+\begin{equation}
+f_s=\frac{e^{isk(x-s\eta)}+A e^{is(k+q)(x-s\eta)+i\varphi_s}}{\sqrt{L^3(1+A^2)}},\qquad N_s=2w|f_s|^2,
+\end{equation}
+$k=q=1$, $A=.45$, $w=.8$, $\varphi_+=0,\varphi_-=.7$. They are smooth positive-CAR finite-rank state differences. With $n=(N_++N_-)/a^3$ and $j=(N_+-N_-)/a^3$, the matched matrix $R_0=(n\beta-j\gamma^x)/4$, so $W=-N_+N_-/a^6$, $B_1=G_4(n\beta-j\gamma^x)/2$. The reference vacuum matrix vanishes by symmetry, but its stress does not; its first vector insertion of stress vanishes by charge conjugation. Vacuum current response would enter the gap at higher contact order. The conformal Hamiltonian potential of beam $s$ is $G_4a^{-2}N_{-s}$. The exact prepared retarded phase is
+\begin{equation}
+\theta_s(\eta,x)=-G_4\int_{-.4}^{\eta} w_{\rm sw}(u)a(u)^{-2} N_{-s}(u,x-s(\eta-u))\dd u,
+\end{equation}
+where the smooth switch reaches unity at $-.2$. The evolving vector insertion is not pure gauge on expanding unequal profiles: $F_{\eta x}=G_4(a'/a)a^{-2}(N_+-N_-)$ in the constant-coupling region. The causal phases change stress while leaving density transport unchanged. Put $E_s=s2w\operatorname{Im}(f_s^*\partial_xf_s)+sN_s\partial_x\theta_s$, $E=E_++E_-$, $P=E_+-E_-$, $D=N_+N_-$; the beam stress is
+\begin{equation}
+\rho_b=E/a^4+G_4D/a^6,\quad j_b=P/a^4,\quad p_x=\rho_b,\quad p_y=p_z=G_4D/a^6.
+\end{equation}
+The kinetic energy includes twice the contact piece prior to adding $-gU_1$, with $U_1=-G_4D/a^6$. Exact transport $E'+P_x=-G_4 a^{-2} D'$, $P'+E_x=-G_4 a^{-2}D_x$ then supplies both energy and momentum Ward equations. Dropping the auxiliary term fails them. Add the free vacuum Casimir coefficient $\rho_C=2\sum_{\bm n\ne0}|\bm n|^{-4}/(\pi^2L^4)=.002149534766$ (from periodic Poisson sum), redshift $\rho_C/a^4,p_C=\rho_C/(3a^4)$, conformal anomaly and matched local $R^2$ correction as above. The Casimir term is not renormalized away. $G_4=.04$ in test units.
+
+In comoving synchronous dust gauge take $g=a^2\operatorname{diag}(-1,1+2\epsilon u,1+2\epsilon v,1+2\epsilon v)$ and $\delta\rho_d=-\rho_d(u+2v)$ for the chosen initial density. For total quantum $(\rho,j,p_x,p_y)$, with $\mathcal H=a'/a$, the coefficient system is
+\begin{align}
+2\mathcal H(u'+2v')-2v_{xx}&=Ka^2(\rho+\delta\rho_d),& 2\partial_x v'&=Ka^2j,\\
+v''+2\mathcal H v'&=-Ka^2p_x/2,& u''+v''+2\mathcal H(u'+v')-v_{xx}&=-Ka^2p_y.
+\end{align}
+Initial data solve both constraints including the zero mode; mean expansion initially isotropic at correction order, independent physical free data may be added subject to constraints. The spatial equations are evolved, not simply solving the instantaneous constraints. At 32 spatial nodes with independent characteristic and spectral time evolution, the stress Ward energy/momentum residuals are $2.10\times10^{-13}$ and $3.15\times10^{-13}$; omitting auxiliary stress gives $5.78\times10^{-6}$. Hamiltonian/momentum propagation errors $2.41\times10^{-14}$ and $1.14\times10^{-14}$. Actual inhomogeneous metric tangent max .006003; contact-only inhomogeneous metric coefficient $6.203\times10^{-5}$ and coefficient linearity error $6.64\times10^{-15}$. Full Einstein residuals at $\epsilon=.01,.005,.0025$ are $6.860\times10^{-5},1.724\times10^{-5},4.322\times10^{-6}$; they quarter. Signed spinorial lift error $2.64\times10^{-14}$. These verify the constrained weak backreaction and isolate the contact effect at tangent order, not arbitrary finite-order physical detectability. R041 had an earlier inhomogeneous conformal radiation branch; here the new feature is the explicit adjoint prescription, colliding-mode causal phases and independent dust geometry. In a separate flat transport test advanced--retarded pairing error $6.51\times10^{-19}$; wrong time orientation error .0024821. This establishes the direction of reciprocity, not an all-channel vacuum kernel.
+
+\section{Massive interacting Weyl-curved vacuum (R054)}
+\subsection{Absolute matched vacuum}
+On $\mathbb R_t\times S^2_a\times S^1_L$ with static metric $\dd s^2=-\dd t^2+a^2\dd\Omega^2+\dd z^2$ ($z$ periodic of length $L$),
+\begin{equation}
+R=2/a^2,\qquad R_{ab}R^{ab}=2/a^4,\qquad C_W^2=4/(3a^4)\ne0.
+\end{equation}
+The periodic-circle massive filled negative-energy vacuum is gapped and Hadamard. Sphere eigenvalues $\pm n/a$ have multiplicity $2n$ per sign \cite{CH}; with $k_j=2\pi j/L$, $\lambda_{nj}^2=(n/a)^2+k_j^2$, $E_{nj}^2=m^2+\lambda_{nj}^2$, $d_n=4n$. Each spatial eigenvector gives a two-level mass block $h=m\sigma_3+\lambda\sigma_1$. Vacuum symmetries imply $R_0=(S_0/4)I$, $W=3S_0^2/4$, $B_1=bI$, $b=-3G_4S_0/2$, $U_1=G_4W$. This is a scalar gap of the full matrix action, not a scalar approximation imposed on a general state.
+
+The spatial heat trace is $2V(4\pi s)^{-3/2}F(s)$, $V=4\pi a^2 L$, with
+\begin{equation}
+F(s)=2t\sum_{n\ge1}n e^{-tn^2}\sum_{w\in\mathbb Z}e^{-w^2L^2/(4s)},\qquad t=s/a^2,
+\end{equation}
+and $F(s)=1+a_1s+a_2s^2+O(s^3)$, $a_1=-1/(6a^2)$, $a_2=-1/(60a^4)$, consistent with the Dirac heat coefficients \cite{Vass}. Fix scale $\mu$ and $\Delta=m^2-\mu^2$, $p_1=a_1-\Delta$, $p_2=a_2-\Delta a_1+\Delta^2/2$. Local covariant Pauli--Villars determinants with masses $M_r^2=m^2+r\Lambda_{\rm PV}^2$, weights $(-1)^r\binom{3}{r}$, produce the common multiplier $(1-e^{-s\Lambda_{\rm PV}^2})^3$. Subtract the local heat polynomial before removing the regulator. The finite vacuum energy and pressures are
+\begin{align}
+\rho&=\frac1{8\pi^2}\int_0^\infty\frac{\dd s}{s^3}e^{-\mu^2s}\left[e^{-\Delta s}F(s)-1-p_1s-p_2s^2\right],\\
+p_a&=-\rho-\tfrac12\partial_{\ln a}\rho,\qquad p_z=-\rho-\partial_{\ln L}\rho,\qquad S_0=\partial_m\rho.
+\end{align}
+The local polynomial matches volume, Einstein and curvature-squared terms at fixed $\mu$. No subtraction depends on topology. Set $m=.73$, $a=1.4$, $L=4.2$, $\mu=1.1$. The calculated values are
+\begin{equation*}
+\begin{aligned}
+C_W^2&=.34707760655,&\rho&=.0006011468404,\\
+p_a&=-.00107676082,&p_z&=.00119198902,\qquad S_0=-.00366508881.
+\end{aligned}
+\end{equation*}
+With $G_4=.04$ the gap $b=.000219905329$, $U_1=4.02986280\times10^{-7}$; contact energy $bS_0+U_1=-U_1$.
+
+\subsection{Retarded pressure, finite contacts and smoothness}
+Here the vacuum mixed response is nonzero, unlike the C-odd vector channel. Define $w_a=(n/a)^2/2$, $w_z=k_j^2$. The vacuum Bloch vector is $r_0=-(\lambda,0,m)/E$, and the linear retarded scalar perturbation obeys $\delta\dot r=2(\lambda,0,m)\times\delta r+2b(t)e_3\times r_0$. Therefore $\delta r_x=(\lambda m/E^3)\RR_E[b]$, where $\RR_E[f](t)=2E\int_{-\infty}^t\sin[2E(t-u)]f(u)\dd u$. Pressure per filled block is $d_n w_i\delta r_x/(V\lambda)$. Static pressure mass derivative $K_{0,i}=\partial_m p_i$. A second local contact is mandatory:
+\begin{equation}
+K_{2,i}=\frac{m}{24\pi^2}\int_0^\infty\frac{\dd s}{s}\big[e^{-m^2s}F_i(s)-e^{-\mu^2s}\big],\quad F_a=F+\tfrac12\partial_{\ln a}F,\quad F_z=F+\partial_{\ln L}F.
+\end{equation}
+It is the $z^2$ coefficient of the retarded pressure response (frequency convention $e^{-izt}$, $\operatorname{Im}z>0$). The subtraction is fixed by the curvature--mass counterterm of the same determinant: its derivative $F'_{\rm ct}(m)=m\int e^{-\mu^2s}(1-e^{-s\Lambda_{\rm PV}^2})^3\dd s/s/(48\pi^2)$ gives $2F'_{\rm ct}\ddot b$ in spatial stress, cancelling the log divergence. Varying regulator masses as functions of physical mass ensures $M_r\delta M_r=mb$. Independent finite derivative-contact operators, if adopted, require matching. The explicit finite result is
+\begin{align}
+K_i(z)&=K_{0,i}+z^2K_{2,i}+\sum_{n,j}\frac{d_n w_i m}{VE^3}\frac{z^4}{4E^2(4E^2-z^2)},\\
+\boxed{\begin{aligned}\delta p_i(t)={}&K_{0,i}b(t)-K_{2,i}\ddot b(t)\\&+\sum_{n,j}\frac{d_nw_i m}{16VE^7}\RR_E[b^{(4)}](t).\end{aligned}}\label{eq:massive}
+\end{align}
+For smooth past-compact $b$ (or constant after a smooth switch), integration by parts gives $\RR_E[b]=b-b''/(4E^2)+\RR_E[b^{(4)}]/(16E^4)$ and $|\RR_E[f](t)|\le |f(t)|+\int_{-\infty}^t |f'(u)|\dd u$. By $w_i\le E^2$ and spatial counting $N(E)=O(E^3)$, the residual series converges uniformly on compact time slabs, cutoff tail $O(E_{\max}^{-2})$. Every time derivative has the same estimate with a differentiated smooth source. Thus \eqref{eq:massive} is a finite smooth causal response on this actual massive nonconformal homogeneous scalar channel, not only a distribution. $\delta\rho_D=bS_0$ follows from the constant unperturbed diagonal energy at first order; after the switch, all components of the total stress Ward vanish on the static background. This argument does not prove arbitrary spatial response regularity.
+
+At imaginary frequency $z=i\sigma$, a separate heat integral can be derived by Laplace inversion of $1/[E(E^2+\sigma^2/4)]$ using $D(x)=\operatorname{Dawson}(x)/x$, $D(0)=1$. Replace the unsubtracted integrand by $e^{-\Delta s}F_i(s)D(\sigma\sqrt{s}/2)$ minus its constant and linear Taylor terms, multiply by $m e^{-\mu^2s}/(4\pi^2s^2)$ and integrate. This independent evaluation agrees with \eqref{eq:massive}'s spectral kernel at cutoff 640 to $3.358\times10^{-10}$ ($\sigma=.65$) and $9.523\times10^{-9}$ ($\sigma=1.5$); fourfold convergence under doubling. $K_{0,a}=.00564730562$, $K_{0,z}=.0000156814001$, $K_{2,a}=.00299194$, $K_{2,z}=.00115997$. Finite PV-plus-matching differences converge to the same heat limit as $\Lambda_{\rm PV}^{-2}$. Static mass finite difference error $4.32\times10^{-10}$, independent backward scale vs forward scalar Bloch response pairing $3.70\times10^{-14}$, wrong orientation .02144. The nonzero volume contact cancels the derivative of the scalar-density volume in the adjoint formula. This is an independent check of \eqref{eq:adjoint}, not an assumed static substitution of a flat-space kernel.
+
+\subsection{Constraint-matched curved backreaction}
+Smoothly switch $b$ from zero to its gap value on $[-10,0]$ with derivative proportional to $\exp[-1/(1-x^2)]$ for $x=2t/10+1\in(-1,1)$. In the physical region $t\ge0$ the pressure retains a nonzero oscillatory memory in \eqref{eq:massive}. The transient per unit $b$ has maximum .0002820520; cutoff $64\to96$ change $7.02\times10^{-13}$, independent individual-mode Bloch evolution discrepancy $2.63\times10^{-10}$. An initial shorter switching test failed the declared memory-convergence tolerance; the longer smooth preparation and refined spectral sum repair it. The physical source is $\rho_Q=\rho-U_1$, $p_{Q,i}=p_i+\delta p_i-U_1$; no gravitational constraint imposed during external switching.
+
+Support the leading product by independent classical magnetic Maxwell flux (neutral Dirac field) and $\Lambda=1/(2a^2)$, $K\rho_{B0}=1/(2a^2)$, $p_{B,a}=\rho_{B0}$ and $p_{B,z}=-\rho_{B0}$. Evolve the homogeneous sphere and circle factors $A=a(1+\epsilon u)$, $C=1+\epsilon v$. The leading static Hamiltonian constraint is degenerate with respect to radius at fixed magnetic flux: the curvature shift exactly cancels the classical density shift. Fixed exact flux would require $\rho_Q=0$ and is incompatible here. Choose permissible first-order classical flux initial data instead, $\rho_B(A)=(\rho_{B0}-\epsilon\rho_Q)(a/A)^4$; the leading flux and $\Lambda$ are unchanged. This is not tuning the finite vacuum stress away. Linearized spatial equations are
+\begin{equation}
+u''=-K(\rho_Q+p_{Q,z})/2,\qquad v''=2u/a^2+K(\rho_Q-p_{Q,a})-u''.
+\end{equation}
+Zero initial metric and velocity corrections with the corrected flux satisfy the linear constraints. Actual integration to $t=1$ gives contact-only tangent $\Delta(u,v)=(5.22439\times10^{-6},-2.04457\times10^{-5})$ and half/full coefficient linearity error $1.52\times10^{-11}$. Independent curvature audit on reconstructed finite-$\epsilon$ metrics with exact classical magnetic density:
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+$\epsilon$ & 00 residual & sphere residual & circle residual\\\midrule
+.02 & $-2.884\,10^{-7}$ & $6.968\,10^{-7}$ & $-1.061\,10^{-7}$\\
+.01 & $-7.211\,10^{-8}$ & $1.747\,10^{-7}$ & $-2.654\,10^{-8}$\\
+.005 & $-1.803\,10^{-8}$ & $4.393\,10^{-8}$ & $-6.173\,10^{-9}$\\
+0 & $5.551\,10^{-17}$ & $2.643\,10^{-11}$ & $1.586\,10^{-10}$\\\bottomrule
+\end{tabular}
+\end{center}
+Fixed-flux negative control has linear Hamiltonian residual $-.01509834$. Other components vanish by symmetry, not a general nonsymmetric constraint test. In a regular equatorial coordinate patch $x=a(\theta-\pi/2),y=a\varphi,z=z_0$, the lifted physical metric is
+\begin{equation*}g=\operatorname{diag}(-1,(A/a)^2,(A/a)^2\cos^2(x/a),C^2).\end{equation*}
+Local signed-spinor reconstruction error $1.29\times10^{-14}$ and tangent differential error $2.48\times10^{-10}$. This is a lift on the evolved geometric trajectory, not direct raw spinorial evolution in this particular test; R051--52 already tested direct complex evolution in separate branches. No global flat coordinate or phase chart on the compact product is asserted. The finite-$\epsilon$ truncation residual can exceed the tiny $\epsilon G_4$ effect; the contact coefficient itself is isolated at tangent order. If flux were held fixed, different admissible leading data or a nonanalytic perturbation would be required, not supplied here.
+
+\section{Operational scope and research ledger}
+The classical and matched semiclassical gravitational equation is now explicit within the declared effective approximations. Its computation is unambiguous on a supported regular branch given the state, matched coefficients and compatible initial/boundary data:
+\begin{enumerate}
+\item Solve the leading classical Einstein--matter system and evolve the free Dirac covariance $C_0$ with prescribed Hadamard preparation.
+\item Evaluate the renormalized Wick matrix $R_0$ and conserved free stress; construct $B_1,U_1$ from the auxiliary gap. Evolve $C_1$ by the free retarded insertion.
+\item Evaluate the matched causal stress by \eqref{eq:adjoint} or the explicit branch kernel, add local curvature variations once, then solve \eqref{eq:tangent} with compatible constraints and independently allowed homogeneous radiation.
+\item Reconstruct the physical effective metric and spinor state by the master metric and regular phase/cotangent chart. Use the coefficient equation \eqref{eq:lift} (or its equivalent \eqref{eq:final}) for the local evolution. Do not promote a finite-coefficient resummation to exact quantum gravity.
+\end{enumerate}
+For clarity, the complete coupled evolution and constraints of the adopted effective system are collected as
+\begin{equation}
+\boxed{\begin{aligned}
+i\kappa\partial_t\PS&=\widehat H_0\delta\PS+\mathcal N_{\rm cl}[\PS;t]
+ +\PP_{\Psi,t}\mathcal J[T_{\rm cl}+\epsilon\mathcal T_Q]+\Orest,\\
+i\hbar\partial_t C_0&=[h_D[g_0,0],C_0],\\
+i\hbar\partial_t C_1&=[h_D[g_0,0],C_1]+[h_{B_1}[g_0],C_0],\\
+B_1&=-2G_4 L(R_0),\qquad R_0=R_{\rm ren}[g_0,C_0],\\
+g_{\mu\nu}&=g_{\mu\nu}[\PS;\hbar]\quad\text{from the full master metric},\\
+F_m[g,m_{\rm cl}]&=0,\qquad \mathscr C=0,\qquad \mathscr D_i=0
+\quad\text{through retained order}.
+\end{aligned}}\label{eq:complete}
+\end{equation}
+The source is \eqref{eq:source} with \eqref{eq:compressed}; the leading and tangent fields are computed by \eqref{eq:tangent} and its leading equation, not a nonlinear iteration of the displayed system. The constraints here are those of Chapter 17 with the total effective stress, expanded to the same order. All quantities have been defined or declared as matched input above.
+The original question was a dynamical law rather than another equivalent static Einstein identity. This is a substantial effective answer: a GR/EFT-normalized field equation and reciprocal causal matter evolution with prescribed coefficients. No two-body simplification or new observational prediction follows merely from the reparametrization. Strong-field classical binaries remain a separate application; no exact comparable-mass solution was found. The fully quantum operator, gravity's microscopic emergence from collective matter waves, and independent higher-$\hbar$ predictions are not established.
+
+\begin{center}\small
+\begin{tabular}{p{.13\linewidth}p{.77\linewidth}}\toprule
+Ledger & Disposition after R054 (extends Chapter 16--17 ledger)\\\midrule
+U1,U2 & Explicit local geometric spinorial generator, derived moving section; local $R^2$ canonical correction and matched first-contact causal effective source. Arbitrary-background regularity conditional, no microscopic selector.\\
+U3,U4 & Free Dirac propagation and auxiliary contact gap determined; full vacuum+exchange stress evaluated on declared curvature and state branches. General matrix smoothness and preparation remain conditional.\\
+U5 & Full master metric retained, explicit regular algebraic lift and operative convolution; independent microscopic coefficients, derivative slot and global atlas not determined.\\
+U6 & Ward conservation from common matched variation; conditional linearized hyperbolic constraints with compatible data; actual inhomogeneous and Weyl-curved checks. No generic nonlinear boundary theorem.\\
+U7 & Geometric phase momentum; R051 selected corrected local canonical structure; arbitrary nonlocal off-shell quantum symplectic/connected-state closure unresolved.\\
+U8 & Local unwrapped phase and chart transitions; global branch selection/physical quantum gauge atlas unresolved.\\\bottomrule
+\end{tabular}
+\end{center}
+Independent physical inputs: renormalized masses, field content, $G,\Lambda,G_4,b_R,b_C$, other allowed matched finite operators, state preparation and classical initial/boundary data. An arbitrary covariance is not a substitute for higher connected correlations. The final general analytic gate is a parameter-dependent free Hadamard/metric derivative lemma and covariant microlocal extension for all Clifford channels yielding a smooth retarded source on arbitrary regular curved geometry, with source estimates. The homogeneous massive scalar estimate and massless vector tests do not replace that theorem. If the quantum source is leading rather than spectator, its metric feedback and nonlocal coupled Cauchy estimates are additional requirements. The effective equation of this chapter is adopted at its explicit finite order, not as an unrestricted unitary microscopic law.
+
+\section*{Source and evidence register}
+Primary internal records R049 (unrestricted cotangent), R050 (moving symplectic section, including failed chart and repaired retraction), R051 (local canonical correction and controlled regime), R052 (matched local/free semiclassical), R053 (causal adjoint and inhomogeneous vector), R054 (massive Weyl-curved closure). R033, R034 and R041 provide the common first-contact action and prior causal programme; Chapters 10, 12, 14--17 remain foundational. The archived source, executable checks and result logs include negative controls and actual parameters. Chapter 18 has no new numerical result beyond these records; all tables are drawn from them. Earlier text and pages are preserved. External normalization references are below.
+\begin{thebibliography}{9}
+\bibitem{fieldred} J. C. Criado and M. P\'erez-Victoria, \emph{Field redefinitions in effective theories at higher orders}, JHEP 03 (2019) 038, \href{https://arxiv.org/abs/1811.09413}{arXiv:1811.09413}.
+\bibitem{DHP} C. Dappiaggi, T.-P. Hack and N. Pinamonti, \emph{The extended algebra of observables for Dirac fields and the trace anomaly of their stress-energy tensor}, \href{https://arxiv.org/abs/0904.0612}{arXiv:0904.0612}, Eqs. 33--35, Theorem 4.1.
+\bibitem{Zahn} J. Zahn, \emph{The renormalized locally covariant Dirac field}, \href{https://arxiv.org/abs/1210.4031}{arXiv:1210.4031}; \emph{Locally covariant charged fields and background independence}, \href{https://arxiv.org/abs/1311.7661}{arXiv:1311.7661} (external backgrounds, not generic matrix interacting gravity).
+\bibitem{Sanders} K. Sanders, \emph{The locally covariant Dirac field}, \href{https://arxiv.org/abs/0911.1304}{arXiv:0911.1304}, Theorem 4.18.
+\bibitem{BF} R. Brunetti and K. Fredenhagen, \emph{Microlocal analysis and interacting quantum field theories: Renormalization on physical backgrounds}, \href{https://arxiv.org/abs/math-ph/9903028}{arXiv:math-ph/9903028}.
+\bibitem{CH} R. Camporesi and A. Higuchi, \emph{On the eigenfunctions of the Dirac operator on spheres and real hyperbolic spaces}, \href{https://arxiv.org/abs/gr-qc/9505009}{arXiv:gr-qc/9505009}.
+\bibitem{Vass} D. V. Vassilevich, \emph{Heat kernel expansion: User's manual}, \href{https://arxiv.org/abs/hep-th/0306138}{arXiv:hep-th/0306138}.
+\end{thebibliography}
+
+\clearpage
+\setcounter{section}{10}\setcounter{page}{15}
+\providecommand{\WF}{\operatorname{WF}}\providecommand{\C}{\mathcal C}\providecommand{\Kret}{\mathcal K_{\rm ret}}\providecommand{\eps}{\epsilon}
+
+\begin{center}
+{\Large\bfseries QUANTUM GRAVITY DYNAMICS}\\[5pt]
+{\LARGE\bfseries Chapter 18 v1.1: Causal Regularity Addendum}\\[4pt]
+{\large The matched first-contact equation on regular curved backgrounds}\\[6pt]
+7 December 2026 \quad R055--R056
+\end{center}
+\noindent\textbf{Adoption and scope.} This append-only revision supersedes specifically the additional smooth-response proviso in Sections 18.6 and 18.10 of v1.0, under the conditions below. The earlier 14 pages of Chapter 18 and Chapters 1--17 remain unchanged. R055 derived a local regularity theorem for the matched first-contact adjoint source; R056 internally audited the proof, including the rank-two Dirac spectral clusters and the full spatial symbol composition. It is a mathematical research proof using established free-field microlocal and pseudodifferential results, not external referee certification or a theorem about full nonlinear quantum gravity. The gravitational and matter equations, normalization, QMC and master metric are unchanged.
+
+\section{Regularity theorem for the prescribed first-contact source}
+Fix a smooth time-oriented globally hyperbolic spin spacetime without physical boundary and a gauge-invariant quasifree Hadamard free Dirac state. Fix the ordinary smooth locally covariant Wick subtraction and finite local matched coefficients of Section 18.5. On compact observation slabs vary the inverse metric by $g_\lambda^{-1}=g^{-1}+\lambda h$, with $h$ a compact smooth symmetric tensor and $\lambda$ sufficiently small. Transport the free covariance backwards from the same free data on a common future Cauchy surface on which the metrics agree in a neighborhood. Use the local symmetric spin-frame comparison for the matrix Wick expectation. Write
+\begin{equation}
+A h=D_A R_0[h]=\left.\frac{\dd}{\dd\lambda}R_{\rm ren}[g_\lambda,C_\lambda^A]\right|_0 .
+\end{equation}
+Here $R_0$ denotes the renormalized Dirac matrix, not the scalar curvature. For a smooth compact spin-matrix insertion $B$, beta-Hermitian in the conventions of R033, the adopted weak retarded response of (18.6.2) is
+\begin{equation}
+\langle h,\Kret[B]\rangle=-\int\dd V\,(g_{\mu\nu} h^{\mu\nu})\tr(R_0 B)+2\int\dd V\,\tr(B A h).
+\end{equation}
+The adjoint is in these density/bundle pairings. We establish
+\begin{equation}
+\boxed{\begin{gathered}A:C_c^\infty\longrightarrow C^\infty,\qquad A^*:C_c^\infty\longrightarrow C^\infty,\\
+\operatorname{supp}\Kret[B]\subseteq J^+(\operatorname{supp}B).\end{gathered}}\label{reg}
+\end{equation}
+The continuous maps are local on compact observation slabs; estimates are for fixed background/state and prescribed test supports. All smooth Clifford-matrix channels are allowed, not only scalar or vector. A smooth past-prepared source without spatial compactness is obtained by causal localization. No assertion of infinite-time adiabatic limits, singular sources, physical boundaries, uniform estimates in arbitrary metric families or nonlinear coupled feedback is made. Transport from a future surface is a mathematical comparison in the derivative, not a future physical boundary condition on the actual evolution. We prove the two mapping properties independently; a smooth-output operator need not have a smooth-output transpose (e.g. $h\mapsto f(y)h(x_0)$).
+
+\section{Forward metric differentiability: spectral clusters and finite losses}
+On a compact Cauchy slice use a fixed isometric Hilbert-space comparison. In a smooth small metric family the first-order Dirac Hamiltonian has principal eigenvalues $\lambda_\pm=\beta\cdot\xi\pm N|\xi|_\gamma$ (common shift convention inessential), with spectral projectors of rank two in the four-component representation and gap $\Delta=2N|\xi|_\gamma$. The principal symbols and estimates are smooth on a common conic region. The standard free Dirac Cauchy-projector construction identifies the Hadamard symbols \cite{GS}. The symbolic construction of \cite{CM} is useful, but its simple-eigenvalue remark is not a rank-two theorem. Here is the relevant cluster induction including all spatial composition terms.
+
+Write $\#$ for symbol composition and $\eta$ for formal inverse high frequency, not physical $\hbar$. Let $H=\eta^{-1}(h_1+\eta h_0+\cdots)$ and $\delta X=\partial_tX+(i/\eta)[h_1+\eta h_0+\cdots,X]_{\#}$. Suppose a Hermitian partial projection $P$ satisfies $D=P\#P-P=O(\eta^j)$, $E=\delta P=O(\eta^{j-1})$ with principal $P_0$; the base $P=P_0$ satisfies this at $j=1$. The exact identities
+\begin{equation}
+[P,D]_{\#}=0,\qquad \delta D=E\#P+P\#E-E
+\end{equation}
+imply $[P_0,D_j]=0$ and $i[h_1,D_j]=E_{j-1}P_0+P_0E_{j-1}-E_{j-1}$. Since $h_1$ is scalar on each spectral cluster, the former makes $D_j$ diagonal and the latter makes the diagonal blocks of $E_{j-1}$ zero. The order-$j$ correction $\eta^j X_j$ is unique:
+\begin{align}
+(X_j)_{++}&=-(D_j)_{++},& (X_j)_{--}&=(D_j)_{--},\\
+(X_j)_{+-}&=i(E_{j-1})_{+-}/\Delta,& (X_j)_{-+}&=-i(E_{j-1})_{-+}/\Delta .
+\end{align}
+These enforce the two equations at the next order and Hermiticity. Only the inter-cluster gap enters; low-frequency cutoff changes are smoothing. This gives arbitrary finite-order projections $P_{\lambda,n}$ with order $-n$ transport defect $E_{\lambda,n}=\partial_tP_{\lambda,n}+i[H_\lambda,P_{\lambda,n}]$ in the ordinary high-frequency calculus. Each finite coefficient depends smoothly on finitely many metric jets, including the spatial derivatives in composition. Global compact-slice charts are joined in the bundle calculus by principal-symbol lifts and successive unique corrections. No smooth selection of an exact vacuum or of individual degenerate eigenvectors is required.
+
+At the common future time $T$, the Hadamard Cauchy covariance $C(T)$ differs from $P_{\lambda,n}(T)$ by order at most $-n-1$ plus smoothing, via the standard Hadamard projector and smooth difference of Hadamard states. The finite symbols can be common there. For $C_\lambda(t)=U_\lambda(t,T)C(T)U_\lambda(T,t)$ the exact remainder identity is
+\begin{align}
+C_\lambda(t)-P_{\lambda,n}(t)={}&U_\lambda(t,T)[C(T)-P_{\lambda,n}(T)]U_\lambda(T,t)\notag\\
+&-\int_T^t U_\lambda(t,s)E_{\lambda,n}(s)U_\lambda(s,t)\dd s .
+\end{align}
+The common smooth slab has propagator energy estimates on every fixed Sobolev scale. Duhamel gives $U_\lambda-U_0=O(\lambda)$ as $H^{s+1}\to H^s$. R056 tightens R055: norm differentiability of the propagator is proved allowing two losses, not presupposed on a fixed $L^2$ space. In $H^{s+2}\to H^s$ the difference quotient tends to
+\begin{equation}
+\partial_\lambda U_0(t,s)=-i\int_s^t U_0(t,v)(\partial_\lambda H_0(v))U_0(v,s)\dd v,
+\end{equation}
+with error $O(\lambda)$ by a second Duhamel subtraction. Time derivatives add finite further losses. For each required finite $C^r$ kernel estimate, take $n$ large enough to absorb them; an operator bounded $H^{-s}\to H^s$ with $s>r+3/2$ has a $C^r$ kernel on a compact spatial slice (use delta derivatives and Sobolev embedding). Thus the remainder and its metric derivative have arbitrarily prescribed finite regularity with continuous seminorm estimates. No infinite-order uniform Borel sum over arbitrary metric tests is required.
+
+The physical subtraction is still the free local covariant Hadamard prescription, not the auxiliary projector. In local normal variables the Hadamard singularity is built from $U/\sigma$ and $V\log\sigma$ with a Dirac derivative and smooth geometric coefficients. On equal-time spacelike sections the restriction is uniformly transverse to the characteristic cone for the small metric family. Finite coefficients of the conormal spatial expansion depend smoothly on the metric parameters through the relative coordinate pullback, parallel transport and transport recursion. Choose sufficiently many Hadamard terms before differentiating, with any finite extra derivative loss absorbed by $n$ (possible logarithms by arbitrarily small loss of order). At each fixed parameter their singular symbol equals that of the free Hadamard projector by the free Hadamard difference theorem \cite{DHP,GS}. Hence the finite coefficients agree as smooth parameter functions. This compares the finite-order projector remainder with the actual covariant equal-time subtraction, not a naive value of a divergent function at zero temporal split. At coincidence the equal-time kernel suffices for $R_0$; restore the local physical spin-frame comparison from the Hilbert one. Smooth finite matched local counterterms are included. Consequently, for test support $L$ and observation compact $K$, each finite $C^r$ seminorm of $Ah$ is bounded by a finite test seminorm of $h$ on $L$. This proves the first mapping property in \eqref{reg} without assuming that differentiating an arbitrary separately-Hadamard family automatically gives a smooth remainder.
+
+For noncompact Cauchy slices the needed causal shadows on the common surface and the intervening finite causal diamonds of compact observations are compact. Extend a larger buffered smooth slice domain to a doubled compact spin slice, with regular ADM data agreeing on the physical causal region. On the common future shadow the physical and auxiliary Hadamard initial covariances have the same singularity, hence smooth difference; extend this difference with cutoffs to match the kernel on both causal arguments. Global positivity on the artificial extension is not needed for the local linear estimates. Finite propagation in both slots gives the original kernel in the observation patch. This localizes the proof, not a claim of global uniform bounded geometry.
+
+\section{Two-sided regularity of the matched adjoint}
+Off the diagonal $(y,x)$ the metric variation changes no local subtraction or local spin-frame contact at $y$. The advanced free variation is the stress--bilinear commutator with the R053 time orientation and factor $1/2$, by free relative Cauchy evolution \cite{Sanders} applied to the split bilinear and the differentiability just shown. In one Wick ordering the contractions are $S^+(x,y)$ and the reversed $S^-(y,x)$, up to matrices and Dirac/stress derivatives. Both have the same time orientation of covectors at each slot (future at $x$, past at $y$, or both reversed in the opposite ordering). Thus no nonzero covector sums can vanish at just one slot. The product criterion holds; off-diagonal wavefront has no one-slot-zero directions, including multiple null geodesics. Splitting by time ordering off diagonal is unambiguous since the commutator vanishes near distinct equal-time spacelike pairs.
+
+Near any diagonal point use small causally convex normal neighborhoods. In local smooth orthonormal frames write $x=\exp_y z$, so $\sigma=\eta_{ab}z^az^b/2$. The Hadamard kernels and their derivatives in a fixed geometry have smooth geometric/state coefficients multiplying universal relative boundary-value distributions in $z$. This is not a flat approximation to the curved propagator. Products and causal splitting away from $z=0$ preserve this representation. Worst scaling degree is seven (two Dirac singularities of degree three, one stress derivative). Taylor/finite-part extension through $z=0$ \cite{BF} of the relative distributions gives a kernel with smooth coefficients in the base variable. Its wavefront at diagonal is conormal; near it the derivatives of the relative normal coordinate with respect to either argument are invertible, so no one-slot-zero direction is introduced. Patch this extension with the exact off-diagonal kernel using smooth cutoffs. The resulting auxiliary advanced kernel $E$ has both maps $E,E^*:C_c^\infty\to C^\infty$ by the pushforward criterion. The auxiliary extension need not itself be covariant or a physical stress normalization. No particular choice of its finite local terms is made part of QGD.
+
+The decisive point is to compare with the \emph{actual} already matched derivative $A$. They agree off diagonal, and $D=A-E$ maps tests to smooth functions. On a compact diagonal patch the distribution support theorem gives a finite expansion
+\begin{equation}
+D(y,x)=\sum_{|\alpha|\le n_D}d_\alpha(y)\,\partial_x^\alpha\delta(x-y),
+\end{equation}
+initially with distributional tangential coefficients. Take cutoff coordinate monomials of degrees $0,1,\ldots,n_D$ as test fields, one tensor component at a time, with cutoff equal to one on the patch. The zeroth monomial recovers $d_0$ as smooth; at degree $j$ the corresponding coefficient is recovered from a smooth output minus smooth lower-order terms (higher derivatives vanish). All $d_\alpha$ are therefore smooth. This proves the actual difference is a smooth-coefficient local differential operator. Its transpose is also a smooth-coefficient differential operator in the same density pairing. Therefore
+\begin{equation}
+\boxed{A^*B=E^*B+D^*B\in C^\infty.}
+\end{equation}
+Continuity in compact-support test seminorms follows directly or by closed graph, since distributional transpose convergence and smooth output convergence are compatible. This avoids a circular assumption that the matched contacts already have good wavefront set. No new physical renormalization is selected: $D$ is fixed by the previously specified $A$; different auxiliary extensions merely change its representation. Retarded support follows by transposing advanced support of the actual metric derivative, obtained by Duhamel on the background causal cones. Smooth past-switched $B$ on a noncompact space is handled by a compact cutoff agreeing on the past of each compact observation region back to the switch time. Cutoff independence follows from retarded support. This completes \eqref{reg} in the stated scope without restricting the smooth matrix channel.
+
+\section{Ward identity and finite-order Cauchy outcome}
+The matched contact stress of Chapter 18, with $L(X)=\tr(X)I-X$, $W(R)=\tr[R L(R)]$, $B_1=-2G_4L(R_0)$, $U_1=G_4W(R_0)$, is
+\begin{equation}
+\Kret[B]=-g\tr(R_0B)+2A^*B,\qquad
+\boxed{\Kret[B_1]-gU_1=G_4 gW(R_0)+2A^*B_1.}
+\end{equation}
+The local free Wick prescription and its metric derivative are jointly matched. For compact diffeomorphism variations, spin-frame compensation and integration by parts as in (18.6.5) give
+\begin{equation}
+\nabla_\mu\Kret[B]^\mu{}_{\nu}=-\tr(R_0D_\nu B)+\nabla_\mu\tr([B,R_0]J^\mu{}_{\nu}).
+\end{equation}
+The torque commutator vanishes on gap, and $\partial_\nu U_1=-\tr(R_0D_\nu B_1)$, so $\nabla\cdot(\Kret[B_1]-gU_1)=0$. The distributional equality from R053 now holds for ordinary smooth tensors. During switching an external coupling Ward term is required. The physical region has constant coupling and compatible constraint initial data after smooth preparation. Extra independent operators, if adopted, require common auxiliary/stress variations. This is the defined matched first-order model, not a general all-order perturbative-agreement theorem for every microscopic matrix action.
+
+Use the triangular coefficient construction of Section 18.5. In natural units $K=8\pi G$. Given leading Einstein--classical matter solution $g_0,m_0$, its free Hadamard covariance $C_0$, the smooth gap, and free retarded covariance insertion $C_1$, set
+\begin{equation}
+\boxed{\begin{aligned}
+\mathcal T_Q={}&T_D^{\rm ren}[g_0,C_0]+\ell\big[G_4g_0W(R_0)+2A^*B_1\big]\\
+&-K^{-1}(b_R\mathcal H_{R^2}+b_C\mathcal H_{C^2})[g_0].
+\end{aligned}}
+\end{equation}
+This source is now smooth and past-causal under the adopted conditions, without an extra arbitrary-background smoothness hypothesis. Independent additional matched operators, when retained, enter consistently as in (18.5.8). In a regular hyperbolic classical Einstein--matter gauge, solve the sourced linearized system with compatible constraints, independently allowed homogeneous data, and finite slabs where the perturbation remains controlled. Bianchi and matter equations propagate the linear gauge and physical constraints. This is the local finite-order coupled evolution statement, not arbitrary unrestricted leading quantum feedback. In particular a physical leading classical solution, Hadamard state, matching coefficients, smooth preparation and compatible constraints are still input; linearization stability can constrain their admissibility (R054 fixed flux negative control).
+
+The compact Chapter 18 effective dynamical law, with its real Hamiltonian-vector tangent projection, remains
+\begin{equation}
+\boxed{\begin{aligned}
+i\kappa\partial_t\PS&=\widehat H_0\delta\PS+\mathcal N_{\rm cl}[\PS;t]
++\mathfrak P_{\Psi,t}\mathcal J[T_{\rm cl}+\epsilon\mathcal T_Q],\\
+i\hbar\partial_t C_0&=[h_D[g_0,0],C_0],\\
+i\hbar\partial_t C_1&=[h_D[g_0,0],C_1]+[h_{B_1}[g_0],C_0],\\
+B_1&=-2G_4L(R_{\rm ren}[g_0,C_0]),\\
+g_{\mu\nu}&=g_{\mu\nu}[\PS;\hbar],\quad \mathscr C=\mathscr D_i=0\quad\text{at retained order}.
+\end{aligned}}
+\end{equation}
+The first line is understood through $O(\epsilon,\epsilon\ell)$ with omitted $O(\epsilon^2,\epsilon\ell^2)$ and joint classical matter equations. The full master metric of (18.1.2--3), fixed coframe, signed natural invariants, inactive historical derivative slot and operative $\hbar$ convolution, both Chapter 14 forms and original QMC remain in force. The geometric phase/momentum map does not become a new off-shell quantum canonical algebra by this proof. The original physical torque and normalized source remain as prior chapters, not a bare unprojected spinor Schr\"odinger equation.
+
+\section{Independent audit evidence and updated research boundary}
+R055 numerical checks supported the finite-order parameter-symbol and adjoint argument. R056 independently tested the actual spatial Weyl product with analytic multivariate Taylor jets, a time- and space-dependent principal Dirac symbol (rank-two clusters), nonzero scalar shift and arbitrary Hermitian lower-order matrix. Test through third symbol order at six sampled phase-space/parameter points; all use finite coefficients, not a proof by numerical extrapolation or a new arbitrary-curvature PDE calculation.
+\begin{center}\small
+\begin{tabular}{p{.65\linewidth}r}\toprule
+Audit & Maximum error\\\midrule
+R055 fourth-order diagonal mode compatibility & $4.10\,10^{-15}$\\
+R055 finite-part transpose pairing & $9.62\,10^{-14}$\\
+R056 rank-two cluster compatibility & $1.36\,10^{-16}$\\
+Full spatial symbol idempotency through order 3 & $1.11\,10^{-16}$\\
+Full spatial symbol transport through order 2 & $2.06\,10^{-16}$\\
+Parameter-differentiated coefficient identities & $6.97\,10^{-13}$\\
+Omit spatial composition (negative control), transport & $3.8004\,10^{-2}$\\\bottomrule
+\end{tabular}
+\end{center}
+The nonzero principal-projector variation is .0094453. The first R056 implementation erroneously included the time derivative of the last coefficient at negative symbolic order by Python indexing; this produced .01865 and was corrected. The omitted-spatial-term negative control remains deliberately nonzero. Earlier R055 numerical differentiation and high-frequency threshold failures are retained in the research records. These checks support the algebra of the proof; smoothness on arbitrary backgrounds follows from the finite-order symbol, Hadamard, support and extension argument above.
+
+\noindent\textbf{Disposition.} The finite-order arbitrary-background smooth-response gap of v1.0 is addressed by the internally audited research theorem, with the above ordinary free Wick normalization, smooth preparation and regular leading-background scope. U1/U2 and U3/U4 have a defined local effective interacting initial-value generator at this order; U6 is the corresponding conditional constrained linearized evolution with admissible data. U5, U7 and U8 retain their physical/global limitations. The next distinct task is self-consistent or leading quantum mean stress rather than more restricted source regularity tests: metric feedback is then at the same order and the triangular reduction no longer suffices. Uniform energy/tame estimates, nonlinear semiclassical feedback, state fluctuations, higher contact orders, independent quantum canonical dynamics and microscopic emergence remain unproved. No exact two-body solution or parameter-free quantum prediction is asserted.
+
+\section*{Source and evidence register}
+R055 and R056 research reports, executable checks and actual output retained. Internal references: Chapters 14--18 v1.0, R033, R034, R041, R049--R054. The preceding chapter pages are historically preserved; this addendum only updates the specified source regularity gate. External standard analytical tools below are not claimed by their authors to establish QGD.
+\begin{thebibliography}{9}
+\bibitem{GS} C. G\'erard and T. Stoskopf, \emph{Hadamard states for quantized Dirac fields on Lorentzian manifolds of bounded geometry}, \href{https://arxiv.org/abs/2108.11630}{arXiv:2108.11630}, Prop. 6.8 and Thm 6.9.
+\bibitem{CM} M. Capoferri and S. Murro, \emph{Global and microlocal aspects of Dirac operators: propagators and Hadamard states}, \href{https://arxiv.org/abs/2201.12104}{arXiv:2201.12104}, Thm 3.12, Remark 3.15 and symbol algorithm.
+\bibitem{DHP} C. Dappiaggi, T.-P. Hack, N. Pinamonti, \emph{The extended algebra of observables for Dirac fields and the trace anomaly of their stress-energy tensor}, \href{https://arxiv.org/abs/0904.0612}{arXiv:0904.0612}.
+\bibitem{Sanders} K. Sanders, \emph{The locally covariant Dirac field}, \href{https://arxiv.org/abs/0911.1304}{arXiv:0911.1304}, Thm 4.18.
+\bibitem{BF} R. Brunetti and K. Fredenhagen, \emph{Microlocal analysis and interacting quantum field theories: Renormalization on physical backgrounds}, \href{https://arxiv.org/abs/math-ph/9903028}{arXiv:math-ph/9903028}; N. V. Dang, \emph{The extension of distributions on manifolds, a microlocal approach}, \href{https://arxiv.org/abs/1412.2808}{arXiv:1412.2808}.
+\end{thebibliography}
+
+\clearpage
+\setcounter{section}{15}\setcounter{page}{21}
+\providecommand{\WF}{\operatorname{WF}}\providecommand{\C}{\mathcal C}\providecommand{\Kret}{\mathcal K_{\rm ret}}\providecommand{\eps}{\epsilon}
+
+\begin{center}
+{\Large\bfseries QUANTUM GRAVITY DYNAMICS}\\[5pt]
+{\LARGE\bfseries Chapter 18 v1.2: Leading Quantum Feedback}\\[4pt]
+{\large Operational completion of the matched effective equation}\\[6pt]
+7 December 2026 \quad R057
+\end{center}
+\noindent\textbf{Adoption.} This append-only revision adopts R057. Occupied quantum matter can drive the leading nonlinear geometry; the remaining reference contribution is included through first contact and first residual-source order. This is a closed finite-order effective model on regular branches, with admissible data, matching and controlled residual reference feedback. It is not an arbitrary-state leading renormalized vacuum theorem, a microscopic derivation of gravity, or full quantum gravity. The previous 20 pages of Chapter 18 and all preceding chapters are preserved. The QMC, the two Chapter 14 equations, the full master metric and the causal regularity theorem remain in force.
+
+\section{A finite occupied quantum state as leading source}
+Use the conventions of Sections 18.5--6 and 18.11--15, including $K=8\pi G$ in natural units, signature $(-+++)$ and separate phase normalization $\kappa$. A physical gauge-invariant quasifree Hadamard covariance admits the selected split
+\begin{equation}
+C=C_r+C_v,\qquad C_v=\sum_{j=1}^{N_v}w_j|u_j\rangle\langle u_j|,\qquad 0\leq w_j\leq1.
+\end{equation}
+The $u_j$ are smooth orthonormal Cauchy modes. For example, on a compact slice with a smooth finite-rank projector $P$ onto their span and any Hadamard covariance $C_H$, choose $C_r=(I-P)C_H(I-P)$. The finite-rank modification is smooth by the free Hadamard Cauchy symbol property, $C_rP=0$, and $0\le C\le I$. With common Dirac evolution $U$, both components are conjugated by $U$; this preserves positivity and Pauli occupation. The reference is a genuine state, not a subtraction chosen to redefine Wick normalization. The same covariant scheme gives $R_{\rm ren}[C]=R_v+R_r$, with $R_v=\sum_j w_j u_j\bar u_j$ in geometric spinor variables. Smooth state-difference stress is calculated directly. General signed or infinite-rank differences and arbitrary states admitting a small-reference split are not covered.
+
+Introduce contact order $\ell$ and residual-reference order $\eps$. Retain $1,\ell,\eps,\eps\ell$, dropping $\ell^2,\eps^2$ and their multiples. These are independent bookkeeping parameters, not a universal power of $\hbar$. At $\eps=1$ before truncation the action through contact order is the R033 matched model, with the same reference-state and finite-coefficient inputs. The truncation is physically controlled only when the omitted contributions, residual force and accumulated feedback are small on the chosen slab in suitable norms. No smallness assumption is made on the leading occupied stress itself. The initial state and all varied histories must have compatible smooth Hadamard preparation.
+
+\section{Common action, gap and reciprocal quantum source}
+Write $L(X)=\tr(X)I-X$, $W(X)=\tr(XL(X))$, $W_v=W(R_v)$, $W_r=W(R_r)$, $V=\tr(R_v L(R_r))$. By self-adjointness of $L$ in the trace pairing,
+\begin{equation}
+W(R_v+R_r)=W_v+2V+W_r.
+\end{equation}
+The residual order is assigned \emph{after} eliminating the auxiliary. The rejected alternative $W(R_v+\eps R_r)$ would omit the entire $W_r$ contribution at order $\eps\ell$. With $\mathcal C_{\rm CTP}$ denoting the closed time path, the adopted effective action is
+\begin{align}
+S_{\rm eff}={}&S_{\rm GR}+S_{\rm cl}+S_{v,\rm free}
+ +\ell G_4\int_{\mathcal C_{\rm CTP}}\dd V_g\, W_v\\
+ &+\eps\left[\Gamma_r[g,0]+\ell G_4\int_{\mathcal C_{\rm CTP}}\dd V_g\,(2V+W_r)
+ + S_{\rm metric,match}\right].
+\end{align}
+The orbitals are independent variational fields and $R_r$ is the free reference Wick matrix on the histories. All contour variations precede physical identification. Set
+\begin{equation}
+\boxed{B_v=-2G_4 L(R_v),\qquad B_r=-2G_4 L(R_r).}
+\end{equation}
+The orbital equation uses $\ell(B_v+\eps B_r)$; the reference correction uses the full $B_v+B_r$. At intermediate bookkeeping $\eps$ this is an interpolation between effective actions, not a rescaled physical CAR state or the common propagation of a single interpolated covariance. At $\eps=1$ both parts have the same potential to retained order. Explicitly,
+\begin{align}
+i\hbar\dot u_j&=\widehat h_D[g,\ell(B_v+\eps B_r)]u_j,\\
+i\hbar\dot C_{r,0}&=[\widehat h_D[g,0],C_{r,0}],\\
+i\hbar\dot C_{r,1}&=[\widehat h_D[g,0],C_{r,1}]
+ +[\widehat h_{B_v+B_r}[g],C_{r,0}],\qquad
+R_r=R_{\rm ren}[g,C_{r,0}].
+\end{align}
+All operators use the same Hilbert-space comparison as Section 18.5. The reference covariance is reconstructed as $C_{r,0}+\ell C_{r,1}$ with metric corrections and compatible initial-leg terms; its stress correction is not added a second time to the matched response.
+
+Let $K_v[g,u]_{\mu\nu}$ be the weighted on-shell Dirac kinetic stress (symmetric tetrad variation, see R032). Define $A_r$ as the advanced metric derivative of the free reference Wick matrix, and $A_r^*$ as its retarded density-pairing adjoint from Section 18.11. The matched tensor is
+\begin{equation}
+\boxed{\begin{aligned}
+T_{\rm tot}&=T_{\rm cl}+T_v+\eps T_{r,\rm eff},\\
+T_v&=K_v-\ell g G_4 W_v,\\
+T_{r,\rm eff}&=T_r^{\rm ren}[g,C_{r,0}]
+ +\ell\left[gG_4 W_r+2A_r^*(B_v+B_r)\right]\\
+ &\quad -K^{-1}(b_R\mathcal H_{R^2}+b_C\mathcal H_{C_W^2})[g].
+\end{aligned}}\label{source}
+\end{equation}
+The local curvature tensors and matched coefficients are those of Section 18.5. Independent additional operators, if selected, must be varied in the same action. The apparent opposite volume signs in $T_v$ and $T_{r,\rm eff}$ are fixed by the common action. On orbital equations the local free Lagrangian is $-2\ell G_4(W_v+\eps V)$; combining the explicit occupied and cross potentials leaves $-\ell G_4W_v$. At $\eps=1$, the reference fixed-frame stress response is $\Kret[B]=-g\tr(R_rB)+2A_r^*B$, and auxiliary subtraction is $-\ell gG_4W(R_v+R_r)$. The identity
+\begin{equation}
+-\tr[R_r(B_v+B_r)]-G_4 W(R_v+R_r)=G_4(W_r-W_v)
+\end{equation}
+independently recovers \eqref{source}. In particular neither the occupied response nor the reference-reference cumulant has been counted twice or removed.
+
+\section{Covariance, conservation and actual Cauchy ordering}
+Retain the spin-frame torque generator $J^{\mu}{}_{\nu}$ of Section 18.6. On the local orbital equations the external matrix force/torque Ward identity gives
+\begin{align}
+\nabla_\mu T_v{}^\mu{}_{\nu}={}&\eps\ell\left[-\tr(R_vD_\nu B_r)
+ +\nabla_\mu\tr([B_r,R_v]J^\mu{}_{\nu})\right],\\
+\nabla_\mu T_{r,\rm eff}{}^\mu{}_{\nu}={}&\ell\left[-2G_4\tr(R_vL(D_\nu R_r))
+ +\nabla_\mu\tr([B_v,R_r]J^\mu{}_{\nu})\right].
+\end{align}
+The second line follows from the reference Ward identity and the derivative of $2V+W_r$. The forces cancel since $B_r=-2G_4L(R_r)$, and the torques cancel since $[B_r,R_v]+[B_v,R_r]=0$. Thus $\nabla\cdot(T_v+\eps T_{r,\rm eff})=0$ through the retained order in the constant-coupling physical region. Switching sources and varying initial-state data require their respective variations; no independent conservation is claimed during external preparation. Separate classical matter obeys its covariant reciprocal equations.
+
+Let $X$ denote metric/velocity, orbitals and, if present, compatible local hyperbolic classical matter. In a fixed regular hyperbolic gauge collect the leading Einstein--Dirac equations in $F(X)=0$ and write the exact retained residual as
+\begin{equation}
+F(X)+\ell V_{\rm sys}(X)+\eps Q_{\rm sys}(X)+\eps\ell Z_{\rm sys}(X)=0.
+\end{equation}
+Here $V_{\rm sys}$ is the local occupied contact residual, $Q_{\rm sys}$ the free reference and matched curvature residual, and $Z_{\rm sys}$ the reference contact stress and reciprocal orbital source of \eqref{source}. Sign convention is all residuals on the left. For a finite number of neutral smooth weighted Dirac modes, the known local Einstein--Dirac hyperbolic reduction provides the leading solution \cite{MN}; no special geometry or Killing symmetry is assumed. The constraint-compatible local tangent system has the usual smooth-data linear hyperbolic existence and uniqueness in gauge. The local contact potential introduces no new principal derivative at the retained order.
+
+Set $X=X_{00}+\ell X_{01}+\eps X_{10}+\eps\ell X_{11}$ and $\mathcal L_0=DF(X_{00})$. Then the actual causal coefficient algorithm is
+\begin{equation}
+\boxed{\begin{aligned}
+F(X_{00})&=0,\\
+\mathcal L_0 X_{01}&=-V_{\rm sys}(X_{00}),\\
+\mathcal L_0 X_{10}&=-Q_{\rm sys}(X_{00}),\\
+\mathcal L_0 X_{11}&=-Z_{\rm sys}(X_{00})-DV_{\rm sys}[X_{10}]\\
+&\quad-DQ_{\rm sys}[X_{01}]-D^2F[X_{01},X_{10}].
+\end{aligned}}\label{order}
+\end{equation}
+All derivatives are evaluated on $X_{00}$. In particular the metric derivative $DQ_{\rm sys}$ uses past-fixed Duhamel evolution, metric/tetrad and point-split subtraction derivatives, and finite local curvature variations. The R056 finite-symbol and finite-loss argument applies with extra finite coincidence derivatives for free stress; deeper finite truncations absorb those losses for fixed smooth variations. For varied initial data use a compatible jointly smooth Hadamard family. $Z_{\rm sys}$ itself is evaluated on the leading solution; no unbounded nonlinear reference response inverse is assumed. Higher derivatives act only on known smooth lower coefficients. Admissible initial constraints are required at each order, not inferred from arbitrary occupancy. Ward identities and the hyperbolic subsidiary system propagate them. This is a local smooth coefficientwise result with finite slabs, not an error bound against an unrestricted interacting quantum theory.
+
+\section{The effective QGD dynamical equation}
+Apply the existing geometric lift and real Hamiltonian-vector projection of Sections 18.2--5 and 18.9--10. The operational equation is
+\begin{equation}
+\boxed{\begin{aligned}
+i\kappa\partial_t\PS={}&\widehat H_0\delta\PS+\mathcal N_{\rm cl}[\PS;t]\\
+ &+\mathfrak P_{\Psi,t}\mathcal J[T_{\rm cl}+T_v+\eps T_{r,\rm eff}],\\
+\mathcal J_s[T]={}&-s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}\Gamma_a\Psi_s,\\
+i\hbar\dot u_j={}&\widehat h_D[g,\ell(B_v+\eps B_r)]u_j,\\
+i\hbar\dot C_{r,0}={}&[\widehat h_D[g,0],C_{r,0}],\\
+i\hbar\dot C_{r,1}={}&[\widehat h_D[g,0],C_{r,1}]
+ +[\widehat h_{B_v+B_r}[g],C_{r,0}],\\
+B_v={}&-2G_4L(R_v),\quad B_r=-2G_4L(R_r),\\
+g_{\mu\nu}={}&g_{\mu\nu}[\PS;\hbar],\qquad \mathscr C=\mathscr D_i=0.
+\end{aligned}}\label{final-system}
+\end{equation}
+The last metric line is shorthand for the full master metric, not a replacement of it:
+\begin{align}
+g_{\mu\nu}&=T^a{}_{\mu}T^b{}_{\nu}
+\left[\eta_{ab}-\sum_s\varepsilon_s(\sigma_a^{(s)}\sigma_b^{(s)})(\hbar)-\lambda\mathcal Q_{ab}\right],\\
+(\sigma_a^{(s)}\sigma_b^{(s)})(\hbar)&=\sum_{n\geq0}\hbar^n\sum_{k=0}^n\sigma_{a,k}^{(s)}\sigma_{b,n-k}^{(s)} .
+\end{align}
+The fixed reference coframe $T$, signed natural invariants and historical derivative slot are retained; the derivative slot is inactive in the supported algebraic model. The operative convolution does not supply new independent Wilson coefficients. Evaluate \eqref{final-system} by \eqref{order}, with the chart's moving-section term and geometric momentum reconstruction, not as an unconstrained bare complex Schr\"odinger law or a resummation of higher-curvature terms. The QMC remains $\boldsymbol{\mathcal P}=\nabla S-\frac{i\hbar}{2}\nabla\ln\rho$. The two Chapter 14 forms remain intact, and the older $F_{\rm micro}$ route remains historical.
+
+Given regular admissible initial/matching data, this is a closed effective gravitational--matter evolution at its retained order. In particular $T_v$ participates in the leading Einstein--Dirac problem, unlike v1.1 where the entire quantum source was perturbative. The physical equivalence class evolves independently of the local spinorial representative by correspondence to the constrained metric system. Global atlas and independent off-shell quantum canonical structure remain outstanding.
+
+\section{Evidence, negative control and research boundary}
+The R057 executable and actual log establish the following independent finite checks. For the inhomogeneous initial-data test, choose flat spatial $T^3$ with real upper-component orbitals of common smooth nonconstant envelope, opposite spins and zero initial momentum density. Let $n$ be their local number density, $\rho=mn-\ell G_4 n^2/2$ and choose $K_{ij}=\operatorname{diag}(k_x(x),k_0,k_0)$, with $k_0\ne0$ constant. The constraints are solved by $k_x=(2K\rho-2k_0^2)/(4k_0)$. No inhomogeneous numerical evolution of the full quantum correction is claimed.
+
+In the separate dynamical benchmark take a flat FLRW torus and equally populated cubic shell of massive modes with spatial momenta $\pm k\mathbf e_i$, both spins. Its three Pauli variables $\mathbf v=(x,y,z)$ satisfy $|\mathbf v|=1$; $q=k/a$, $n=N/a^3$ and $W_v=n^2(3z^2-1)/4$. The actual gravitating local mean-field evolution is
+\begin{align}
+\rho&=n(qx+mz)-\ell G_4 W_v,& P&=nqx/3-\ell G_4W_v,\\
+\dot{\mathbf v}&=2(q,0,m-3\ell G_4nz/2)\times\mathbf v,\\
+\dot a&=aH,& \dot H&=-K(\rho+P)/2,\qquad 3H^2=K\rho.
+\end{align}
+It includes evolving coherence and backreaction, not an inserted scale factor. The test uses $\eps=0$; the analytic matching and causal coefficient construction, not this finite demonstration, address the reference contribution. Comparing the contact coefficient evolution to the nonlinear local Hartree--Fock model gives an error ratio tending to four when $\ell$ is halved; higher contact orders are not thereby established for quantum field theory.
+\begin{center}\small
+\begin{tabular}{p{.67\linewidth}r}\toprule
+Check & Maximum residual\\\midrule
+Inhomogeneous Hamiltonian / momentum constraints & $4.44\,10^{-16}$ / $1.18\,10^{-14}$\\
+Massive shell Friedmann constraint & $1.46\,10^{-13}$\\
+Massive shell Ward conservation & $2.23\,10^{-16}$\\
+Independent full matrix $R_v$ reduction & $1.18\,10^{-16}$\\
+Reciprocal matrix force / torque cancellation & $1.26\,10^{-16}$ / $5.80\,10^{-16}$\\
+Omit interaction stress: shell Ward (negative control) & $2.38\,10^{-2}$\\
+Omit contact energy: inhomogeneous constraint (negative control) & $1.32\,10^{-1}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Why finite order matters.} In the isolated metric sector a permitted unreduced $R^2$ term gives $-\delta R+6b_R\Box\delta R=0$ at flat space. For $b_R<0$, the homogeneous conformal perturbation $h_{\mu\nu}=2\phi\eta_{\mu\nu}$ with $\phi=A(\cosh st-1)$, $s^2=-1/(6b_R)$, has zero initial metric perturbation and velocity but nonzero $\delta R=6\phi''$. It satisfies the linearized metric equation, with $\phi+b_R\delta R=-A$. The tested trace residual is $1.11\,10^{-16}$. Positive $b_R$ likewise introduces an extra massive mode. This is a local metric-EFT negative control, not a coupled Hadamard-state nonuniqueness theorem. Unrestricted leading reference stress also contains nonlocal stress response; $C^\infty$ regularity is not a same-Sobolev norm contraction. General semiclassical initial-value and physical-branch questions are distinct, as the scalar-field analyses \cite{AMM,JA} illustrate.
+
+\noindent\textbf{Research disposition.} U1/U2: explicit matched local generator and causal coefficientwise feedback. U3/U4: explicit orbital, reference and first contact dynamics. U5: regular full master-map branch, no independent higher coefficients/global atlas. U6: admissible local leading Cauchy development and constraint propagation through retained order, not general nonperturbative semiclassical evolution. U7: matched physical parameters and free Wick choice; independent off-shell quantum symplectic/connected-state closure unresolved. U8: local chart and physical equivalence class, global selection unresolved. R057 completes the selected effective dynamical branch; subsequent applications should test consequences, compare with normalized GR/QFT, and report domain of validity rather than claim independent predictions from normalization. Unrestricted leading vacuum feedback, general correlated states, graviton loops and microscopic emergence remain separate research goals.
+
+\begin{thebibliography}{9}
+\bibitem{MN} O. M\"uller and N. Nowaczyk, \emph{A universal spinor bundle and the Einstein--Dirac--Maxwell equation as a variational theory}, \href{https://arxiv.org/abs/1504.01034}{arXiv:1504.01034}, Lemmas 3.20--21 and Thm 3.23 (local neutral Einstein--Dirac reduction). 
+\bibitem{AMM} P. Anderson, C. Molina-Par\'is, E. Mottola, \emph{Linear response, validity of semiclassical gravity, and stability of flat space}, \href{https://arxiv.org/abs/gr-qc/0209075}{arXiv:gr-qc/0209075}.
+\bibitem{JA} B. Ju\'arez-Aubry, B. Kay, T. Miramontes, D. Sudarsky, \emph{On the initial value problem for semiclassical gravity without and with quantum state collapses}, \href{https://arxiv.org/abs/2205.11671}{arXiv:2205.11671}.
+\end{thebibliography}
+Internal evidence: R030, R032--33, R049--57; R057 research report, independent executable checks and results retained with this release. External results are normalization and analysis, not independent QGD validation.
+
+\end{document}

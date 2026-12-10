@@ -1,0 +1,1036 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,lmodern,booktabs,tabularx,array,longtable,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{183B56}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,pdftitle={QGD Chapter 12: The Quantum--Mechanical Bridge and the Propagation-First Charter}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small QGD $\mid$ Chapter 12}\rhead{\small Statistical--mechanical correspondence v1.4}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\renewcommand{\thesection}{12.\arabic{section}}
+\renewcommand{\theequation}{12.\arabic{equation}}
+\newcommand{\dd}{\mathrm d}\newcommand{\D}{\mathcal D}\newcommand{\tr}{\operatorname{tr}}\newcommand{\GN}{G_N}
+\newcommand{\status}[1]{\textbf{[#1]}}
+\begin{document}
+\begin{center}
+{\Large\color{navy}\textbf{Quantum Gravity Dynamics}}\\[8pt]
+{\huge\textbf{Chapter 12}}\\[7pt]
+{\LARGE The Quantum--Mechanical Bridge}\\[3pt]
+{\Large Statistical--Mechanical Correspondence and Collective Gravitation}\\[8pt]
+{\small Version 1.4 $\mid$ December 2026}
+\end{center}
+\hrule\vspace{8pt}
+\begin{quote}\large\itshape
+Matter shapes the collective wave; the collective wave governs motion. Gravity is the mechanical expression of this quantum relationship.
+\end{quote}
+\begin{equation*}
+\boxed{\begin{gathered}
+\text{Gravitational motion}\\[-2pt]
+=\\[-2pt]
+\text{Mechanical manifestation of collective quantum-wave dynamics}
+\end{gathered}}
+\end{equation*}
+\textbf{Purpose.} This chapter supersedes the former Chapter 0.5 and is the standing methodological and physical-correspondence charter of QGD. It preserves the December 2026 propagation-first insight developed in R015 and R016, and the correction of direction following R017--R018. It is a standing research charter: begin with QGD's own quantum--mechanical bridge, spinorial solution-generation machinery, normalization and reciprocal propagation law. Adopt the R021--R023 conditional classical correspondence as the working foundation; develop its quantum extension without requiring a prior microscopic reduction.
+
+\textbf{Physical hypothesis.} Gravity is a distinct collective quantum property associated with physical matter, not an identification of gravitation with an individual de Broglie wave, a particular spinor component, a material ether, or fundamental spacetime curvature. The flat Minkowski reference arena remains the reference structure, with Euclidean spatial sections in its Cartesian frame. Effective geometry describes the common physical propagation of probes. A stationary collective configuration may be deformed by changes in the source; disturbances may continue propagating after the source settles. A physical mechanism must explain that behavior rather than assume it.
+
+\textbf{Scope.} This charter does not replace the established mathematical content of Chapters 1--11. Chapter 10 is the operative quantum master metric; Chapter 11 is the generating dynamics. The historical independent derivative slot is legacy. This chapter introduces a research principle, a disciplined method, the Quantum--Mechanical Correspondence (QMC), the Born--QMC envelope, and the consolidated R019--R024 results, including the completed classical Einstein correspondence within the selected R023 framework. The primary task is its quantum extension and physical applications. R024 adds continuous joint-state mechanics, correlation stress and a pure Gaussian purity identity. Fmicro is a legacy research route superseded in priority by QMC. No microscopic emergence proof or new experimental evidence is claimed.
+
+\textbf{Status convention.} \status{E} established external physics; \status{D} deduction under stated hypotheses; \status{C} conditional correspondence or model; \status{H} QGD physical hypothesis; \status{O} outstanding. A methodological directive is not a physical axiom proved by its adoption.
+\newpage
+\section{Take our own equations seriously}
+The original QGD insight was not a proposal to quantize an already fundamental geometry. It was a question about a bridge between the quantum world of amplitudes, phases and wavelengths and the mechanical world of energy, momentum and forces. If a collective quantum structure can govern this bridge, gravitational motion may be its mechanical expression. This is the point of departure, not an incidental identity to be discarded once a familiar gravitational formalism is available.
+
+\textbf{Adopted terminology and research priority (v1.4).} The \emph{Quantum--Mechanical Correspondence (QMC)} is the broad correspondence from physically specified quantum-wave dynamics to mechanical quantities and interactions. Its original amplitude--momentum bridge is the radial transport equation below. Born's rule retains its usual statistical meaning. The full complex envelope is an extension of QMC, not a replacement for it. R019--R023 have strengthened the original QMC and supplied a conditional classical collective law. Now develop exact quantum collective dynamics using Chapter 10 and the full Born--QMC envelope. Fmicro is a legacy research route, not an active parallel programme. Its results and limitations remain documented. The aim is to give the collective gravitational correspondence a precise physical rule, analogous in methodological role (not mathematical status or empirical validation) to Born's interpretation of wave mechanics.
+
+\textbf{The founding bridge [D/C].} In the local positive-energy radial WKB branch of Chapter 1, use
+\begin{equation}
+\Psi\simeq\frac{A(r)}r e^{-i(Et-W(r))/\hbar}
+\begin{pmatrix}\chi\\ \dfrac{cp(r)}{\Delta(r)}(\bm\tau\cdot\hat{\bm r})\chi\end{pmatrix},\quad
+\Delta=E_{\rm loc}+m_{\rm eff}c^2,\quad p=W',\quad\chi^\dagger\chi=1.
+\end{equation}
+The spinor-block ratio $\bm\zeta=c\bm p/\Delta$ encodes momentum in the internal wave structure. The conserved Dirac current yields the exact stationary spherical flux $r^2j^r=C_J$ and, within the local spinor closure,
+\begin{equation}
+ j^r=\frac{2c^2|A|^2}{r^2}\frac p\Delta,
+ \qquad\boxed{|A|^2\frac p\Delta\simeq C_{\rm spinor}.}
+\end{equation}
+The exact local on-shell identities $j^r=\rho_D pc^2/E_{\rm loc}=s_Dp/m_{\rm eff}$ distinguish $\rho_D=\Psi^\dagger\Psi$ from $s_D=\bar\Psi\Psi$. For constant nonrelativistic mass, nonzero stationary radial flux and a single phase,
+\begin{equation}
+ r^2|\psi|^2p=C,\qquad p=\frac{h}{\lambda_{\rm dB}},\qquad |\psi|^2\propto\frac{\lambda_{\rm dB}}{r^2}.
+\end{equation}
+For a radial ray on the positive momentum branch $\dot r=p/m$, let $B=r|\psi|$ and $K=p^2/(2m)$. Then
+\begin{equation}
+\boxed{F=\frac p m\frac{\dd p}{\dd r}
+=-\frac{h^2}{m\lambda_{\rm dB}^3}\frac{\dd\lambda_{\rm dB}}{\dd r}
+=-4K\frac{\dd\ln B}{\dd r}.}
+\end{equation}
+The wave's mechanically relevant momentum profile can be read through its phase, wavelength and transport. This is the conceptual bridge that a physical gravitational propagation law should exploit.
+
+\textbf{Steelman without overclaiming.} The bridge translates a dynamically determined wave into mechanics; it does not select the wave profile or generate attraction by current conservation alone. It is not an inverse-square proof. A free, constant-mass flat Dirac wave has no leading WKB force, and stationary matter may gravitate without outward matter flux. The old relativistic cubic derived from using $\rho_Dp/m$ as the exact Dirac current is not reinstated. The bridge is more valuable when its true domain is respected: it identifies exactly what a collective interaction must change. No candidate may bypass it by silently inserting the desired gravitational potential.
+\newpage
+\section{Generalize the bridge: propagation before geometry}
+The R015 extension begins with an independently meaningful local wave law, rather than a preassigned gravitational object. For a neutral coherent branch $\psi=a\exp(iS/\hbar)$, use $p_\mu=\partial_\mu S$ and a real on-shell function $\mathcal C(x,p,m)=0$; with gauge fields use kinetic momentum and the appropriate symplectic structure. In natural units and for neutral canonical rays, the characteristics of $\mathcal H=\mathcal C/2$ satisfy
+\begin{equation}
+\frac{\dd x^\mu}{\dd s}=\frac{\partial\mathcal H}{\partial p_\mu},\qquad
+\frac{\dd p_\mu}{\dd s}=-\frac{\partial\mathcal H}{\partial x^\mu}.
+\end{equation}
+These equations apply before an effective metric is identified. The research question is whether physical quantum composition generates such a common propagation law. If all relevant neutral probes share the regular quadratic mass shell
+\begin{equation}
+\boxed{\mathcal C(x,p,m)=G^{\mu\nu}(x)p_\mu p_\nu+m^2c^2=0,\qquad g=G^{-1},}
+\end{equation}
+with Lorentzian signature and fixed mass standards, the mechanical characteristics are metric geodesics at leading WKB order. In particular $\dot p_\mu=-\tfrac12\partial_\mu G^{\alpha\beta}p_\alpha p_\beta$. Geometry is then the representation of the common propagation structure, not an assumed microscopic cause. Nonquadratic, dispersive or state-dependent candidates must be tested rather than projected into a metric by definition.
+
+\textbf{Relativistic discriminator [D].} For a weak stationary metric in isotropic coordinates,
+\begin{equation}
+\dd s^2=-(1+2\Phi/c^2)c^2\dd t^2+(1-2\Psi/c^2)\dd\bm x^2,
+\end{equation}
+fixed energy $E$ gives the unperturbed spatial momentum magnitude $p_0$ via $p_0^2=E^2/c^2-m^2c^2$, $v=p_0c^2/E$ and
+\begin{equation}
+\boxed{\frac{\delta p}{p_0}=-\frac{\Phi}{v^2}-\frac{\Psi}{c^2}+O(\Phi^2,\Phi\Psi,\Psi^2).}
+\end{equation}
+The first-order expansion requires $|\Phi|/v^2\ll1$ and $|\Psi|/c^2\ll1$. The null limit measures $\Phi+\Psi$; slow massive rays primarily measure $\Phi$. A scalar mechanism may reproduce Newtonian attraction and nevertheless fail light propagation. Two distinct speeds allow independent inversion for both potentials. Do not fit them separately for every probe.
+
+\textbf{Reconstruction is a test, not an origin theorem [D/C].} At a point, ten independent massive on-shell momentum outer products determine the ten entries of $G^{\mu\nu}$ linearly. Hold out other masses, energies, directions and null probes; phase data for null probes alone determine only a conformal class. Independently calibrated clocks and masses are essential. Amplitude transport adds further tests: a scalar kinetic measure $W>0$ yields $\partial_\mu(\sqrt{-g}Wa^2p^\mu)=0$, even when its leading mass shell is unchanged. Thus the bridge must ultimately include phase, current, measure and lower-order spin/polarization transport, not only a fitted characteristic cone. R015 verifies these restricted reconstruction and transport identities; it does not prove that nature selects them.
+\newpage
+\section{Reciprocity: the source and the force are one interaction}
+One of the most important R015 results follows from the same common metric dispersion relation. In units $c=1$, choose $p_0=-E$ and vary the metric at fixed canonical spatial momentum. Then
+\begin{align}
+0&=\delta(g^{\mu\nu}p_\mu p_\nu+m^2)
+=-p^\mu p^\nu\delta g_{\mu\nu}-2p^0\delta E,\\
+&\boxed{\delta E=-\frac{p^\mu p^\nu}{2p^0}\delta g_{\mu\nu}.}
+\end{align}
+This first-variation identity is exact on the assumed regular mass shell ($p^0\ne0$). For a kinetic ensemble with fixed canonical phase-space occupations, its integrated matter Hamiltonian variation is
+\begin{equation}
+\boxed{\delta H_m=-\frac12\int\dd^3x\sqrt{-g}\,T^{\mu\nu}\delta g_{\mu\nu}.}
+\end{equation}
+For a common interacting matter action the appropriate full variational statement is instead
+\begin{equation}
+\boxed{\delta S_m=\frac12\int\dd^4x\sqrt{-g}\,T^{\mu\nu}\delta g_{\mu\nu},}
+\end{equation}
+including internal interactions, binding and gauge fields. The kinetic formula alone does not establish this common action for all species. If an actual collective variable $q$ modifies propagation through $g[q]$, the same joint action gives the reciprocal source
+\begin{equation}
+\frac{\delta S_m}{\delta q(y)}=\frac12\int\dd^4x\sqrt{-g(x)}\,
+ T^{\mu\nu}(x)\frac{\delta g_{\mu\nu}(x)}{\delta q(y)}.
+\end{equation}
+The physical force on matter and the material source of the collective response are therefore not independent adjustable interactions once their common action is established. This is the central reduction of the problem. It does not derive the existence or the self-action of $q$.
+
+\textbf{Composition [E/C].} The conserved total stress tensor generates physical translations. In a relativistically normalized stable spin-zero one-particle or bound-state sector, with regular forward limit,
+\begin{equation}
+\widehat P^\nu=\int\dd^3x\,\widehat T^{0\nu},\qquad
+\langle P|\widehat T^{\mu\nu}(0)|P\rangle=2P^\mu P^\nu.
+\end{equation}
+R016 uses this normalization and the integrated-stress identity of closed stationary sources to explain why a universal stress-coupled interaction sees total energy, including binding energy. This is conditional on the actual collective interaction coupling to that stress tensor. It is not a proof of a universal interaction. Do not substitute particle number, mean spin, or net spatial momentum for the total energy-momentum of an unpolarized body.
+
+\textbf{Research implication.} Find the propagation modification and its physical reciprocal action first. Derive the source from them; do not treat the unknown source law as a second unrelated mystery. Retain independent collective dynamics as a required calculation.
+\newpage
+\section{Chapters 10--11: our gravitational machinery}
+\textbf{Canonical quantum master metric.} Chapter 10 (10.2.3) is authoritative for all future calculations. With the reference coframe $T^a{}_{\mu}$ and $\eta=\operatorname{diag}(-1,1,1,1)$,
+\begin{equation}
+\boxed{g_{\mu\nu}(\hbar)=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s
+ \sigma_a^{(s)}(\hbar)\sigma_b^{(s)}(\hbar)\right],}
+\end{equation}
+\begin{equation}
+\sigma_a^{(s)}(\hbar)=\sum_{n\ge0}\hbar^n\sigma^{(s)}_{a,n},\qquad
+ g_{\mu\nu,n}=-T^a{}_{\mu}T^b{}_{\nu}\sum_s\varepsilon_s\sum_{k=0}^n
+ \sigma^{(s)}_{a,k}\sigma^{(s)}_{b,n-k}\quad(n\ge1).
+\end{equation}
+The hierarchy is formal unless convergence is shown. The $-\lambda\mathcal Q_{ab}$ metric slot is historical, not operative. Quantum corrections enter once through the renormalized effective action, with causal variation where required. For fixed coframe, the common action gives the classical field variation $\delta S_m/\delta\sigma_a^{(s)}=-\sqrt{-g}\,\varepsilon_s T^{ab}_{m}\sigma_b^{(s)}$, where $T^{ab}_{m}=T^a{}_{\mu}T^b{}_{\nu}T^{\mu\nu}$ denotes projected matter stress; do not confuse it with the reference coframe.
+
+\textbf{Chapter 11 generating variables [D/C].} The spinorial construction represents regular natural-invariant covectors through auxiliary commuting generating spinors, with the chosen current normalization $\sigma_a^{(s)}=\bar\psi_s\gamma_a\psi_s$. In a constant reference chart take a symmetric deformation $h=g-\eta$ and four independent timelike anchor rows of $C$. The paired section gives
+\begin{equation}
+P=\tfrac14 C^{-T},\quad J=C+Ph,\quad Y_+=J,\quad Y_-=2C-J,\quad
+Y_+^TY_+-Y_-^TY_-=h.
+\end{equation}
+On a regular bounded patch the rows are timelike, the ten metric coordinates are represented and redundant spinor fibres are not new observables. This algebraic representation is not a microscopic selection theorem.
+
+The flat generating operators and the general derivative-spinor system are
+\begin{align}
+\D_\pm&=\partial_t\pm\alpha^i\partial_i, & \D_+\D_-&=\partial_t^2-\Delta,\\
+\Xi_{sa}&=L_*\D_{\sigma,-}[(\bar\psi_s\gamma_a\psi_s)\xi],\\
+&\boxed{\D_{\sigma,+}\boldsymbol\Xi=\mathcal N_G[J,\boldsymbol\Xi]+\mathcal J_G[T^{\rm eff}],}\\
+\mathcal J_G[T^{\rm eff}]&=16\pi\GN L_*P\left(T^{\rm eff}-\tfrac12g\tr_g T^{\rm eff}\right)\xi.
+\end{align}
+Here $\D_{\sigma,\pm}=E_0\pm\alpha^iE_i$ uses the physical inverse frame, not the fixed reference coframe; $\mathcal N_G$ includes the nonlinear, frame and compatibility terms of Chapter 11. The displayed source is in its constant-reference, harmonic-reduction conventions, with complementary constraints and quantum terms included once. It acts on derivative spinors $\Xi$, not directly on elementary matter spinors. Special free flat generators are not universal equations. Kerr twist, nonharmonic charts and radiation FLRW prevent simply replacing the entire system by a free Dirac law.
+\newpage
+\section{The forward--backward discovery method}
+\textbf{Backward route.} Use the successful Chapter 11 solutions to extract actual wave-dynamical structures. Compare static spherical, rotating, non-spherical, time-dependent, radiative, matter-filled and cosmological configurations. For example, use Schwarzschild/Kerr optical seeds, Weyl and Einstein--Rosen reductions, pp waves, and the Kasner and radiation FLRW tests. Separate the common generating rule from special reconstruction choices, auxiliary fibres, normalization and complementary equations. Extract minimal shared operators, interactions or invariants. Do not fit a new arbitrary function for each solution family. Existing nonlinearities and constraints must be carried through or independently bypassed by a provably equivalent method.
+
+\textbf{Forward route.} Start with independently motivated wave equations and a physical composition rule or collective interaction. Calculate their effect on phase, dispersion, amplitude and current. The exact projected resolvent is an available tool, not a mandatory microscopic ontology: for a specified Hamiltonian and sector projector $P_0$ with $Q_0=1-P_0$,
+\begin{equation}
+H_{\rm eff}(E)=P_0HP_0+P_0HQ_0(E-Q_0HQ_0+i0)^{-1}Q_0HP_0.
+\end{equation}
+Derive the common propagation operator, the reciprocal source and the collective self-dynamics within one model. Determine whether the forward and backward operators coincide on a nontrivial domain, then test independent solutions and physical probes. No GR solution supplied as training data counts as an independent prediction.
+
+\textbf{Normalization as a legitimate tool [C].} Chapter 3 provides the spherical effective correspondence $A_G^2=B_G^2=C_g/r$, $C_g=2\GN M/c^2$ and the fixed-reference inverse-strength convention
+\begin{equation}
+|\alpha_G|^2=\frac{\hbar c}{2\GN M m_{\rm ref}},\qquad
+\Phi_{\rm stat}=c^2\left(\sqrt{1-\frac{2\GN M}{c^2r}}-1\right).
+\end{equation}
+The expansion begins $-\GN M/r$. Its higher classical powers do not constitute new quantum predictions. Here $A_G,B_G$ are geometric amplitudes, not the matter-wave envelope of Section 12.1. Empirical determination of one universal coupling is legitimate, as in GR; calibration cannot supply a missing radial law, choose a physical spinor fibre, or manufacture the long-range channel. Do not demand an independent prediction of the numerical value of $G_N$ before exploring physical laws.
+
+\textbf{Predecessors as methodological guides, not prescriptions.} Newton and Maxwell illustrate empirical law and field unification; Schr\"odinger and Dirac illustrate correspondence and mathematical consistency; Einstein illustrates a physically motivated principle tested by its consequences; Feynman illustrates consistency and reciprocal interaction. Statistical mechanics illustrates the further, stronger task of deriving collective laws from microscopic dynamics. We may follow the first set of methods without pretending the latter is already complete. A new QGD law must still earn its status through independent justification and observable consequences.
+\newpage
+\section{Research charter: no forced microscopic ontology}
+\textbf{1. Propagation first.} Begin every foundational investigation with the Chapter 1 bridge, not a prescribed mediator. The working classical law is the R021--R023 construction; the immediate target is its exact quantum extension and observable consequences. Use Chapter 11 as an active generator of candidate laws, not merely a final check on imported frameworks.
+
+\textbf{2. The collective property is distinct.} Do not equate the gravitational generator with an individual matter wave, a coherent sum of fermion wavefunctions or an imposed material medium. It may reside in correlations, effective interactions, constraints, a collective phase or another physical structure. The model must establish its own meaning.
+
+\textbf{3. A graviton is a possible result, not a required starting object.} GR's observed tensor radiation and universal long-range response are physical requirements; a conventional elementary or composite graviton is one implementation. R016's massless-pole selector applies under its Lorentz-invariant positive exchange assumptions. A theory outside those assumptions must still reproduce equivalent observable propagation, constraints and stability. No exclusion theorem may be evaded by merely renaming a field. If a Lorentz-invariant unitary quantum theory implies an infrared helicity-two pole, derive and accept that consequence. Do not prescribe the pole as the microscopic ontology. The Weinberg--Witten obstruction is conditional on its hypotheses, not a universal ban on emergence.
+
+\textbf{4. Preserve correspondence without circularity.} GR is an empirically successful effective description. Use it for targets and control experiments, not as the purported independent derivation of a new physical law. State explicitly when Einstein--Hilbert dynamics are supplied, when a law is a reparametrization and when a physical prediction is independently derived.
+
+\textbf{5. Prefer one reciprocal interaction.} Do not invent separate source and force laws when a shared action determines both. Use the Chapter 10 metric and quantum hierarchy; no legacy metric derivative slot and no duplicate quantum backreaction. Keep flat reference geometry distinct from a physical preferred medium.
+
+\textbf{6. Take mathematical failures seriously.} R017's matched Einstein numerator does not remove its negative kinetic mode. R018's tuned fermionic pole does not establish a regular clock gauge or physical quantum phase. Preserve their positive controls and restricted obstructions; do not restart the same candidate by changing notation. Conversely, failure of a graviton candidate is not failure of the propagation-first programme.
+
+\textbf{7. Conserve research focus.} External results are tools, not instructions about what QGD must become. Begin with our own equations and physical requirements, and identify precisely which new calculation an imported method can accomplish. Before changing research direction, state the physical reason and the assumptions being changed. Do not permit familiar terminology or conventional quantum-gravity practice to replace the chosen objective. Scientific independence means freedom to propose, test and reject ideas, not exemption from empirical or mathematical constraints.
+
+\textbf{8. Separate levels of success.} An effective correspondence, an independent physical law and a complete microscopic derivation are distinct milestones. Treat classical correspondence as completed within R023 assumptions. Prioritize the quantum collective law and its independent predictions; retain Fmicro as legacy research, not an active objective or a gate for that development. Do not promote conditional equivalence to a physical origin theorem.
+\newpage
+\section{Research gates and the next decisive calculation}
+\textbf{Research decision (v1.4).} R023 closes the classical dynamical correspondence task within the stated framework. Sections 12.19--12.24 preserve the derivations and qualifications. R024 (Section 12.25) resumes the full Born--QMC quantum regime and establishes correlation stress and Gaussian purity identities. Exact quantum extension and distinguishing predictions are the primary objective; Fmicro is legacy.
+
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.29\textwidth}X@{}}
+\toprule
+\textbf{Milestone} & \textbf{Status and proof obligation}\\\midrule
+Quantum wave to mechanics & Established WKB/current correspondence in stated domains. Extend to time-dependent, interacting and mixed quantum states with proper observables.\\
+Quantum interaction to propagation & Conditional classical reciprocal law obtained in R021--R023. Determine its exact quantum joint evolution.\\
+Common propagation to geometry & Conditional quadratic-shell and dynamical reconstruction established. Quantum phase, current, clocks and polarization remain tests.\\
+Reciprocal matter source & Conditional common-action identity. Include binding, gauge and field energy; no independent fit per species.\\
+Chapter 10--11 response & Classical propagation-first correspondence obtained. Use the canonical quantum hierarchy and generating equations for the next extension.\\
+Independent physical law & Classical conditional law available. Independent justification of assumptions and quantum predictive completion remain open.\\
+Microscopic origin (Fmicro) & Legacy route; complete microscopic reduction remains unproved, but is not an active research objective or a prerequisite for testing quantum extensions.\\\bottomrule
+\end{tabularx}
+
+\textbf{The immediate problem.} Extend the R023 classical collective law to exact quantum dynamics and connect the resulting physical response to Chapter 10 and the Born--QMC envelope. For historical provenance the legacy microscopic target was
+\begin{equation}
+\boxed{\mathfrak D_{\rm collective}=\mathcal F[\widehat\varrho_{\rm matter},H_{\rm micro}] .}
+\end{equation}
+A successful calculation must specify the physical variables, why the interaction modifies propagation, how the material source is determined, how the exterior response persists and radiates, and which degrees of freedom are physical. Test stationary and time-dependent sources, neutral massive probes, light, clocks, stability, the Newtonian limit, independent GR solution families, and any distinctive predictions. If exact equivalence holds with the same matter action and state, report equivalence rather than inventing novelty.
+
+\textbf{Mandatory record for every research cycle.} State the Chapter 12 objective being advanced; classify the new law versus assumptions and supplied correspondence; use an independent holdout or falsification test; conclude with a pass, a precise restricted failure, or a demonstrable unresolved calculation. Append assumptions, obstruction, surviving results and the decision to \texttt{lessons.md}. Move to genuinely different approaches when warranted. Do not substitute repeated progress reports for the decisive calculation.
+
+\textbf{Permanent orientation.} Our guiding question is not ``How do we manufacture a graviton?'' It is ``How does quantum composition govern common physical wave propagation so that its mechanical manifestation is gravity?'' The answer must be earned through the equations and evidence, wherever they lead.
+\newpage
+\section{Provenance and standing reading order}
+This chapter consolidates the research interpretation agreed upon on 2 December 2026. It is intended to be read before new QMC research and physical applications. It does not retrospectively change any derivation in the canonical chapters.
+
+\begin{tabularx}{\textwidth}{@{}p{.24\textwidth}X@{}}\toprule
+\textbf{Source} & \textbf{Role in this charter}\\\midrule
+Chapter 1, Foundations & Four-component spinor, corrected radial bridge (87)--(88), WKB mechanics and natural-invariant motivation.\\
+Chapters 2--4 & Effective geometry, Chapter 3 reference normalization and the action-defined correspondence sector.\\
+Chapter 6 & Calculated quantum-action kernels and historical Fmicro selection tests, including conditional and failed mechanisms.\\
+Chapter 10 v1.3 & Operative quantum master metric (10.2.3), renormalized action and formal response hierarchy.\\
+Chapter 11 v1.0 & Regular current lift, first-order spinorial generating systems, restricted seeds and full constrained evolution.\\
+R015 & Propagation-first phase reconstruction, nonmetric holdouts, relativistic phase bridge, amplitude/measure test, reciprocity.\\
+R016 & Interaction-induced dispersion, total stress normalization, conditional exchange and soft universality selectors; limitations of ordinary composite exchange.\\
+R017 & Induced tensor kinetic models, exact mixed exchange correspondence with unhealthy mode, quantum constraints and measure diagnostics.\\
+R018 & Published tuned fermionic pole benchmark, detuning, clock-gauge and composite-frame limitations.\\
+Cumulative lessons & Failure ledger through R020 and the v1.1 terminology decision, preserved as an operational constraint on future research.\\\bottomrule
+\end{tabularx}
+
+\textbf{Source record.} \textit{QGD Complete Chapters 01--11, Consolidated 2026-12-02}; \textit{Chapter 11: Spinorial Dynamics}, v1.0; QGD-R R015--R018 research packages, including their README derivations and verification records. Numerical checks in those packages verify specified algebraic and model calculations, not empirical measurements or a complete nonperturbative microscopic theory. The first eight sections preserve the original charter. The subsequent sections record R019--R023 mathematical and numerical model checks; no new experiment is claimed.
+
+\textbf{Status at adoption.} The propagation-first principle is a hypothesis and methodological commitment. The established identities, effective equivalences and conditional benchmarks retain their respective domains. The conditional classical collective law is now available; exact quantum extension and independent predictions are the immediate tasks. Microscopic justification remains a distinct research programme. The charter should remain stable across research sessions; substantive revisions must be explicit and documented, not silently inferred from the failure of any particular candidate.
+
+\vfill
+\begin{center}\color{navy}\large\itshape
+Matter shapes the collective wave; the collective wave governs motion.\\ Gravity is the mechanical expression of this quantum relationship.
+\end{center}
+\newpage
+\section{Born's rule and the mechanical correspondence}
+\textbf{Historical lesson [E].} Born's 1926 scattering interpretation supplied a rule for extracting observable probabilities from quantum amplitudes, rather than a new wave equation or a microscopic mechanism for producing a particular wavefunction. His later Nobel lecture recounts that development \cite{born}. QGD should distinguish a physical correspondence from the deeper derivation of the dynamics to which it applies. The proposed gravitational correspondence neither replaces Born's rule nor restricts Born probabilities to microscopic settings.
+
+For a scalar pure state on a connected node-free patch, write $\psi=\sqrt\rho\exp(iS/\hbar)$. The two established readings of the state are $\rho=|\psi|^2$ and $\bm p=\nabla S$. The latter gives the local phase momentum, not a simultaneous sharp value of every quantum momentum measurement. The corresponding momentum current is $\rho\bm p/m$ for the constant-mass Schr\"odinger scalar Hamiltonian. A time-dependent wavefunction and specified Hamiltonian class can encode the external potential up to physically irrelevant additive functions of time; an instantaneous wavefunction does not determine an arbitrary Hamiltonian.
+
+Define the complex action (the constant $\psi_*$ supplies units inside the logarithm) and complex momentum:
+\begin{align}
+\mathcal S&=-i\hbar\ln(\psi/\psi_*)=S-\frac{i\hbar}{2}\ln(\rho/\rho_*),\\
+\boxed{\bm{\mathcal P}=-i\hbar\nabla\ln\psi
+=\underbrace{\nabla S}_{\text{phase momentum}}-\underbrace{\frac{i\hbar}{2}\nabla\ln\rho}_{\text{amplitude information}}.}
+\end{align}
+This established complex local momentum also occurs in position-postselected weak values \cite{complex}. Its imaginary part is not a separately measured momentum eigenvalue. Both parts determine the state locally up to normalization and a common phase; global nodal, circulation and phase-branch data are additional requirements. In the presence of a gauge potential, use the corresponding gauge-covariant derivative for kinetic momentum.
+
+\textbf{The original bridge, made central [D].} For stationary, nonzero, single-phase radial flux, $r^2\rho p=C$. Taking the logarithmic derivative on a patch with fixed sign of $p$,
+\begin{align}
+\frac{p'}p &= -\frac2r-\partial_r\ln\rho
+=\frac{2}{\hbar}\operatorname{Im}\mathcal P_r-\frac2r,\\
+\boxed{F_{\rm flow}=\frac{2p^2}{m\hbar}\left(\operatorname{Im}\mathcal P_r-\frac\hbar r\right).}
+\end{align}
+The amplitude-gradient and phase-momentum sectors are coupled by the actual transport law, not by an analogy alone. For $R\propto r^{-n}$, $p\propto r^{2n-2}$ and $F_{\rm flow}\propto (2n-2)r^{4n-5}$. The inverse-square flow case $n=3/4$ is the zero-energy radial Newtonian WKB profile with $p^2=2\GN M m^2/r$. It is not the exact external Newtonian force at finite $\hbar$: for this envelope the quantum potential is $Q=3\hbar^2/(32mr^2)$, so $F_{\rm ext}=F_{\rm flow}+Q'$. A free $1/r$ envelope gives zero radial flow force. No source selection follows from flux alone.
+
+\textbf{Interpretive principle [H].} Given the joint wave dynamics, extract statistical outcomes and mechanical responses from the same state. Investigate whether the physical composition of matter produces an additional \emph{common propagation} correspondence, of which gravitation is the mechanical manifestation. We must establish it with a joint reciprocal law, not just reinterpret an amplitude as mass density.
+
+\section{One statistical--mechanical dynamical envelope}
+For a real scalar potential $U$ and a constant mass, substitute $\psi\propto e^{i\mathcal S/\hbar}$ into Schr\"odinger evolution. The result is exact locally:
+\begin{align}
+\partial_t\mathcal S+\frac{(\nabla\mathcal S)^2}{2m}+U
+-\frac{i\hbar}{2m}\nabla^2\mathcal S&=0,\\
+\boxed{\partial_t\bm{\mathcal P}+\frac1m(\bm{\mathcal P}\cdot\nabla)\bm{\mathcal P}
+=-\nabla U+\frac{i\hbar}{2m}\nabla^2\bm{\mathcal P}.}
+\end{align}
+The squared gradient is bilinear, not a modulus squared; the convective form uses curl-free $\bm{\mathcal P}$ on the patch. This complex equation is not a dissipative equation. Its real and imaginary components are equivalent to the standard Hamilton--Jacobi and continuity equations with the quantum potential $Q=-\hbar^2\Delta\sqrt\rho/(2m\sqrt\rho)$. The two parts cannot be freely specified independently. In the Newtonian external-field benchmark $U=m\Phi$ both gravity and quantum dynamics occur in the same equation. This is quantum motion in supplied gravity, not an origin theorem.
+
+A common action makes the coupling transparent:
+\begin{equation}
+\mathcal A[\rho,S]=-\int\dd t\,\dd^3x\left[\rho\partial_t S+\frac{\rho|\nabla S|^2}{2m}+\rho U+\frac{\hbar^2}{8m}\frac{|\nabla\rho|^2}{\rho}\right].
+\end{equation}
+Variation in $S$ gives $\partial_t\rho+\nabla\cdot(\rho\bm p/m)=0$; variation in $\rho$ gives $\partial_t S+|\bm p|^2/(2m)+U+Q=0$. In particular the flow equation is $D_t\bm p=-\nabla(U+Q)$, and the external force is reconstructed by
+\begin{equation}
+\bm F_{\rm ext}=\nabla\left[\partial_t S+\frac{|\nabla S|^2}{2m}+Q\right].
+\end{equation}
+With boundary decay or appropriate self-adjoint boundary conditions, the kinetic energy has the exact decomposition
+\begin{equation}
+\boxed{\langle K\rangle=\int\dd^3x\,\rho\frac{|\bm p|^2}{2m}+\frac{\hbar^2}{8m}\int\dd^3x\,\frac{|\nabla\rho|^2}{\rho}.}
+\end{equation}
+The second term is proportional to Fisher information; its connection to quantum dynamics is established \cite{hall}. In an oscillator ground state the phase-gradient kinetic energy vanishes while $\langle K\rangle=\hbar\omega/4$. The classical limit requires control of $\nabla Q$ and of multi-stream interference, not just a formal replacement $\hbar=0$. Born probabilities remain meaningful for semiclassical quantum states. A classical phase-space ensemble can require multiple momentum streams rather than one phase.
+
+\textbf{Quantum gravitational window [C].} For a mass $m$ localized on scale $L$, comparing $\hbar^2/(mL^2)$ to $\GN m^2/L$ gives the dimensional ratio $\GN m^3L/\hbar^2$. It identifies where gravitational and quantum kinetic effects may compete, not a sufficient criterion for field quantization or experimental feasibility. Weak-field, nonrelativistic gravity can have coherent quantum effects long before Planck curvature. A one-particle self-potential is not automatically implied by ordinary pairwise quantum interactions; Schr\"odinger--Newton mean-field and finite-particle quantum dynamics are different hypotheses \cite{giulini}.
+
+\section{R019: extend the envelope to Dirac spinors and mixed states}
+This is the first investigation following the new chapter's interpretive programme. The logarithm of a vector spinor is not a canonical object. Start instead with the physically meaningful projection of the momentum operator. In a fixed flat reference frame let $\rho_D=\Psi^\dagger\Psi>0$, $u=\Psi/\sqrt{\rho_D}$ and
+\begin{equation}
+\boxed{\mathcal P_i^{D}=\frac{\Psi^\dagger(-i\hbar\partial_i)\Psi}{\rho_D}
+=-i\hbar u^\dagger\partial_i u-\frac{i\hbar}{2}\partial_i\ln\rho_D.}
+\end{equation}
+The first term is real because $u^\dagger u=1$. If $u=e^{iS/\hbar}\xi$ with $\xi^\dagger\xi=1$, it is $\partial_iS-i\hbar\xi^\dagger\partial_i\xi$; changing the phase convention of $\xi$ does not change the sum. With electromagnetic minimal coupling replace $-i\hbar\partial_i$ by $-i\hbar\partial_i-qA_i$ in SI momentum conventions. A general curved coframe would also require the appropriate connection, measure and local frame prescription. The above formula is a local fixed-frame construction, not a claim that the projected momentum is a covector under arbitrary changes of spin frame without a connection.
+
+\textbf{Exact orientation remainder [D].} Orthogonal projection gives
+\begin{equation}
+\boxed{\frac{\hbar^2\|\partial_i\Psi\|^2}{\rho_D}
+=|\mathcal P_i^{D}|^2+\hbar^2\|(I-uu^\dagger)\partial_i u\|^2.}
+\end{equation}
+The last term is nonnegative and invariant under a local phase convention for the normalized spinor direction. The scalar polar envelope misses this orientation contribution. The identity concerns a gradient norm; it is not the relativistic Dirac Hamiltonian density. Dirac dynamics are first order, and the physical current remains $j^i=c\Psi^\dagger\alpha^i\Psi$. For the Chapter 1 radial on-shell branch it is $j^r=2c|A|^2\zeta/r^2$. In a general state $j^i$ cannot be obtained by dividing the projected momentum by mass. Keep the vector, scalar and stress bilinears and the spin transport. For a free positive-energy plane wave, the phase momentum is $\bm p$ and $\bm j/\rho_D=c^2\bm p/E$; this provides a direct check on the Chapter 1 limit.
+
+\textbf{Mixed-state envelope [D].} Let $\widehat\varrho$ be a positive one-particle density operator, with matrix-valued kernel $\varrho(x,y)$ for spin. Define $n=\operatorname{tr}_{s}\varrho(x,x)$ and
+\begin{equation}
+\mathcal P_i[\varrho](x)=\frac{-i\hbar\operatorname{tr}_{s}\partial_{x_i}\varrho(x,y)|_{y=x}}{n(x)}.
+\end{equation}
+Hermiticity implies $\operatorname{Im}\mathcal P_i=-\hbar\partial_i\ln n/2$ and $n\operatorname{Re}\mathcal P_i$ is the canonical momentum density. In a decomposition $\widehat\varrho=\sum_\ell w_\ell|\Psi_\ell\rangle\langle\Psi_\ell|$ with conditional weights $q_\ell=w_\ell\rho_\ell/n$, the total gradient norm satisfies
+\begin{align}
+\frac{\hbar^2\sum_\ell w_\ell\|\partial_i\Psi_\ell\|^2}{n}
+={}&|\mathcal P_i[\varrho]|^2
++\sum_\ell q_\ell|\mathcal P_{i,\ell}-\mathcal P_i[\varrho]|^2\\
+&+\hbar^2\sum_\ell q_\ell\|(I-u_\ell u_\ell^\dagger)\partial_i u_\ell\|^2.
+\end{align}
+The sum of the two remainder terms is decomposition independent, although the individual terms can depend on the decomposition. Thus even the complex projected momentum is not a complete mixed-state description. A state with zero mean current can have finite kinetic energy and stress. R019 verifies these identities with 180 random five-state ensembles of four-component spinors.
+
+For a scalar density operator, the Wigner transform $W(x,p)$ supplies a more complete local moment hierarchy. With the usual normalization,
+\begin{equation}
+n=\int W\dd^3p,\quad m j_i=\int p_i W\dd^3p,\quad \Pi_{ij}=\int p_i p_j W\dd^3p/m.
+\end{equation}
+For a smooth scalar potential the first two exact moment equations are $\partial_t n+\partial_i j_i=0$ and $\partial_t(mj_i)+\partial_j\Pi_{ij}=-n\partial_i U$. For a pure scalar state, $m\Pi_{ij}=\rho p_i p_j-(\hbar^2\rho/4)\partial_i\partial_j\ln\rho$. The Wigner transform need not be positive, and the moment hierarchy needs closure. The relativistic many-body extension must include the full interacting stress tensor and joint correlations, not only these one-body moments. This is the direction in which the envelope meets R015 reciprocity.
+
+\newpage
+\section{R019: the joint quantum--gravitational bridge}
+
+\subsection{Born and QMC in the same envelope (R020)}
+The QMC and Born's rule are complementary readings of a quantum state. In the stationary scalar, constant-mass, nonzero radial flux regime, insert $\rho=|\psi|^2$ and $r^2\rho p=C$ directly into the complex momentum. With signed flux normalization and fixed sign of $p$,
+\begin{align}
+\mathcal P_r&=\frac{C}{r^2\rho}-\frac{i\hbar}{2}\partial_r\ln\rho\\
+&=p+i\hbar\left(\frac1r+\frac{p'}{2p}\right),\\
+&\boxed{\mathcal P_r=p+i\hbar\left(\frac1r+\frac{mF_{\rm flow}}{2p^2}\right),\qquad F_{\rm flow}=\frac{pp'}m.}
+\end{align}
+The $1/r$ term is geometric dilution, not gravitational attraction. The remaining imaginary term encodes momentum change along the flow, not necessarily the external classical force. In particular the full quantum inverse retains the quantum potential $Q$; $F_{\rm ext}=F_{\rm flow}+Q'$ for the scalar Hamiltonian. The formula does not apply to zero-flux stationary states by division by $p$; the joint and exact Hamilton--Jacobi formulations below retain those regimes.
+
+For the Chapter 1 positive-energy, radial Dirac WKB branch, $\zeta=cp/(E_{\rm loc}+mc^2)$, $|A|^2\zeta$ is constant and $\rho_D=|A|^2(1+\zeta^2)/r^2$. For fixed mass and no extra radial orientation phase, $v=pc^2/E_{\rm loc}$ and $r^2\rho_D v=C_J$. Therefore the projected complex momentum of the preceding section obeys
+\begin{equation}
+\boxed{\mathcal P_r^D=p+i\hbar\left[\frac1r+\frac{1}{2}\left(1-\frac{v^2}{c^2}\right)\frac{p'}p\right].}
+\end{equation}
+Equivalently $p'/p=F_{\rm flow}/(pv)$ and $F_{\rm flow}=-2p^2(\ln|A|)'/m$ for this local on-shell branch. The upper-component envelope $A$ is not the full Born amplitude. These identities do not substitute for the full Dirac equation, spin transport or a curved-space external force law. R020 verifies 240 spinorial configurations.
+
+\subsection{Joint quantum state and mechanical interaction}
+
+The scalar envelope becomes more informative when defined on the complete configuration space rather than on the individual spatial wavefunctions. For $N$ nonrelativistic distinguishable particles (or a labelled coordinate representation of a properly symmetrized state), let $X=(\bm x_1,\ldots,\bm x_N)$, and assume a real multiplicative potential $U(X,t)$ and ordinary quadratic kinetic terms. Define
+\begin{equation}
+\mathcal P_A(X,t)=-i\hbar\nabla_A\ln\Psi(X,t),\qquad \mathcal S(X,t)=-i\hbar\ln(\Psi/\Psi_*).
+\end{equation}
+The exact complex Hamilton--Jacobi equation and its gradient are
+\begin{align}
+\partial_t\mathcal S+\sum_B\left[\frac{\mathcal P_B\cdot\mathcal P_B}{2m_B}-\frac{i\hbar}{2m_B}\nabla_B\cdot\mathcal P_B\right]+U&=0,\\
+\boxed{\partial_t\mathcal P_A+\sum_B\frac{(\mathcal P_B\cdot\nabla_B)\mathcal P_A}{m_B}
+=-\nabla_A U+\sum_B\frac{i\hbar}{2m_B}\Delta_B\mathcal P_A.}&\label{jointforce}
+\end{align}
+Every particle now has a statistical--mechanical momentum envelope which can depend on all the other particle coordinates. The coupling of these envelopes is not determined by their individual Born densities. On a smooth node-free product patch, define the mixed tensor
+\begin{equation}
+\boxed{\mathcal B_{Ai,Bj}=\partial_{Bj}\mathcal P_{Ai}=-i\hbar\,\partial_{Bj}\partial_{Ai}\ln\Psi\quad(A\ne B).}\label{mixedbridge}
+\end{equation}
+For a pure bipartite state on a connected product patch, $\mathcal B_{A,B}=0$ identically is equivalent to local factorization into a function of $A$ and a function of $B$, up to an overall constant. Indeed, $\nabla_A\ln\Psi$ then depends only on $A$, and subtraction of its integral leaves a function of $B$. Global zeros, disconnected supports and mixed states prevent turning this local statement into a universal entanglement witness. The real and imaginary parts of $\mathcal B$ encode phase and log-density cross-gradients; either may carry correlations. Inserting the joint Born density $\rho=|\Psi|^2$ explicitly gives
+\begin{equation}
+\boxed{\mathcal B_{Ai,Bj}=\partial_{Ai}\partial_{Bj}S-\frac{i\hbar}{2}\partial_{Ai}\partial_{Bj}\ln\rho.}
+\end{equation}
+
+\textbf{The reciprocal-force inverse [D].} Equation~\eqref{jointforce} determines $-\nabla_A U$ from the evolving complete wave, in this Hamiltonian class. Differentiating again in the other body's coordinates determines the mixed Hessian $-\nabla_B\nabla_A U$. It removes any arbitrary additive one-body potential. This is a configuration-space generalization of the original bridge. Given the entire dynamics it is exact; it is not a prescription for constructing $U$ from an instantaneous state. As a research test, infer the mixed force from a candidate independent propagation law, then compare with the known Newtonian tidal tensor rather than fit the potential to it.
+
+\textbf{Newtonian pair benchmark [C].} Take $U=-\kappa/r$, $\kappa=\GN m_A m_B$, $\bm r=\bm x_A-\bm x_B$, $r=|\bm r|$. At an initially factorized state, all mixed terms in the free kinetic evolution vanish at that instant. Hence
+\begin{equation}
+\boxed{\left.\partial_t\mathcal B_{Ai,Bj}\right|_{0}
+=-\partial_{Bj}\partial_{Ai}U
+=\frac{\kappa}{r^3}(\delta_{ij}-3\hat r_i\hat r_j).}\label{tidal}
+\end{equation}
+The right-hand side has eigenvalues $(-2,1,1)\kappa/r^3$, is trace-free outside contact, and has dimensions momentum per length per time. Thus the interaction writes its tidal structure into the cross-gradients of the quantum wave. It starts in the real phase sector, even for an initially real wavefunction. The imaginary sector then participates through the coupled joint evolution. This benchmark uses the Newtonian pair Hamiltonian, not an independent QGD derivation of $\GN$ or $U$. In particular electrostatic interactions can also produce mixed gradients; the tensor is a diagnostic of interaction, not a uniquely gravitational signature without the physical source and scaling law. R019 checks the tensor by differentiating the reciprocal forces independently at 180 configurations.
+
+\section{R019: an exact bound state where neither sector can be removed}
+Separate center-of-mass and relative coordinates for two massive quantum bodies with a Newtonian pair potential. For the reduced mass $\mu=m_A m_B/(m_A+m_B)$ the relative Hamiltonian is
+\begin{equation}
+H_r=-\frac{\hbar^2}{2\mu}\Delta_r-\frac{\kappa}{r}.
+\end{equation}
+Its normalized Coulomb ground state, valid as a weak-field nonrelativistic point-particle model when $\kappa/(\hbar c)\ll1$ and physical sizes are negligible, is
+\begin{align}
+a&=\frac{\hbar^2}{\mu\kappa},\qquad E=-\frac{\hbar^2}{2\mu a^2},\\
+\psi_r&=\frac{e^{-r/a-iEt/\hbar}}{\sqrt{\pi a^3}},\qquad
+\boxed{\bm{\mathcal P}_r=i\frac{\hbar}{a}\hat{\bm r}.}
+\end{align}
+The relative phase momentum and probability current vanish, but the statistical gradient is nonzero. The quantum potential is
+\begin{equation}
+Q=-\frac{\hbar^2}{2\mu a^2}+\frac{\hbar^2}{\mu ar}=E+\frac{\kappa}{r}.
+\end{equation}
+Consequently
+\begin{equation}
+\boxed{-\nabla U-\nabla Q=-\frac{\kappa}{r^2}\hat{\bm r}+\frac{\kappa}{r^2}\hat{\bm r}=0.}
+\end{equation}
+The exact zero flow acceleration does not mean gravity is absent. In this state the statistical sector contains the information needed to counterbalance the mechanical gravitational interaction in the flow equation. The kinetic energy is entirely the probability-gradient term, $\langle K\rangle=\hbar^2/(2\mu a^2)$, and $\langle U\rangle=-2\langle K\rangle$. This is ordinary quantum mechanics with supplied gravitational interaction, not a new binding mechanism. The model is not Schr\"odinger--Newton self-binding of a single particle. R019 checks normalization, energy, pointwise force cancellation and the virial relation at 120 parameter samples.
+
+\textbf{Implication for the charter.} A gravitational interpretation based on real phase momentum alone would misread the stationary bound state. The imaginary part of the envelope is not an expendable perturbation when gravity and quantum dynamics are comparable. Conversely it is not a standalone source of gravity: an identical state can be bound by a different interaction with the same $1/r$ potential. Identify the physical interaction through the complete source--probe law.
+
+\section{R019: a quantum gravitational phase test beyond mean density}
+Consider two labelled massive bodies, each prepared in two narrow, nonoverlapping, externally held spatial paths $a,b\in\{0,1\}$. Neglect tunnelling, packet deformation, radiation and other forces during a hold time $t$. Let $d_{ab}$ be their four separations. Supply the leading weak-field Newtonian pair Hamiltonian as a control, $U_{ab}=-\kappa/d_{ab}$. Initial equal superpositions evolve into
+\begin{equation}
+|\Psi(t)\rangle=\frac12\sum_{a,b=0}^1 e^{i\phi_{ab}}|ab\rangle,
+\qquad\phi_{ab}=-U_{ab}t/\hbar.
+\end{equation}
+The joint position probabilities remain $1/4$, and both one-body position marginals remain $1/2$. Yet the phase matrix can acquire a physically nonseparable part. The discrete version of~\eqref{mixedbridge} is the phase plaquette,
+\begin{equation}
+\boxed{\Delta\phi=\phi_{00}+\phi_{11}-\phi_{01}-\phi_{10}
+=\frac{\GN m_A m_B t}{\hbar}\left(\frac1{d_{00}}+\frac1{d_{11}}-\frac1{d_{01}}-\frac1{d_{10}}\right).}
+\end{equation}
+It cancels all additive local phases and determines the two-path interaction modulo $2\pi$. On a continuous product patch it is the rectangular integral of the mixed phase Hessian, or equivalently the real mixed momentum gradient divided by $\hbar$. It is not necessary to postulate a particle mediator to compute this weak-field quantum interaction from a supplied pair Hamiltonian.
+
+For the equal-amplitude pure state, concurrence is twice the absolute determinant of its two-by-two amplitude matrix:
+\begin{align}
+\boxed{\mathcal C_{E}=|\sin(\Delta\phi/2)|},\qquad
+\operatorname{tr}\varrho_B^2&=1-\mathcal C_{E}^2/2,\\
+\mathcal V_B=2|(\varrho_B)_{01}|&=|\cos(\Delta\phi/2)|.
+\end{align}
+At $\Delta\phi=\pi$ the joint state is maximally entangled. At $\Delta\phi=0\pmod{2\pi}$ it factorizes again. The reduced single-body visibility decreases even though the diagonal Born distributions remain unchanged. The basic gravitational path-entanglement mechanism is established in the proposals of Bose et al. and Marletto and Vedral \cite{bose,marletto}; the research use here is its expression as a cross-gradient of the Chapter 12 envelope. These proposed tests do not by themselves establish QGD or a unique microscopic ontology.
+
+\textbf{Quantitative control.} Two equal masses $m=10^{-14}\,\mathrm{kg}$, path separation $a=100\,\mu\mathrm m$, center separation $d=200\,\mu\mathrm m$ along a line, give $d_{00}=d_{11}=d$, $d_{01}=d+a$, $d_{10}=d-a$. Using SI constants gives $|\Delta\phi|/t=0.210963979\,\mathrm{rad/s}$ and the first ideal maximally entangled hold time $t\simeq14.8916\,\mathrm s$. This is a numerical illustration of the frozen-path model, not a feasible apparatus specification or prediction of a distinctive QGD correction. Holding traps, unwanted interactions, decoherence and readout would need to be modelled.
+
+\begin{tabularx}{\textwidth}{@{}p{.28\textwidth}XX@{}}\toprule
+\textbf{Control} & \textbf{Joint state} & \textbf{Observable distinction}\\\midrule
+Pair Hamiltonian, coherent input & Pure correlated phase state & $\mathcal C_{E}=|\sin(\Delta\phi/2)|$; visibility as above.\\
+Deterministic product mean field & Product phases, no mixed phase & $\mathcal C_{E}=0$; ideal local visibility $1$.\\
+Pair Hamiltonian, incoherent source mixture & Classical mixture of conditional probe phases & No entanglement for this input; same reduced probe state as coherent input.\\\bottomrule
+\end{tabularx}
+
+The third row is essential: for a frozen diagonal source interaction, tracing out the source erases its initial off-diagonal elements. A probe alone cannot distinguish an initially coherent source from its corresponding incoherent mixture in this limit, even though the joint states differ. A joint entanglement witness or suitable source recombination is required. Thus visibility loss is not a sufficient witness of quantum gravitational mediation. The deterministic product mean-field control cannot entangle by construction; this does not exclude every possible classical--quantum hybrid theory. R019 checks the exact unitary pair model, product phases, mixture comparison, joint diagonals, purity and visibility over 300 randomized geometries and times.
+
+\section{The physical content of correlations and reciprocity}
+The preceding calculation motivates a stronger source question than a one-body density. In a finite-particle Newtonian control, define $\hat\rho_m(\bm x)=\sum_A m_A\delta^3(\bm x-\hat{\bm x}_A)$. Removing the same-particle term, the gravitational interaction energy operator is
+\begin{equation}
+\widehat U_G=-\frac{\GN}{2}\int\dd^3x\dd^3y\,\frac{: \hat\rho_m(\bm x)\hat\rho_m(\bm y):_{\rm pair}}{|\bm x-\bm y|}.
+\end{equation}
+The notation $:\cdot:_{\rm pair}$ means explicitly summing over distinct particles, not a prescription for renormalizing a relativistic quantum field. The expectation includes the connected distinct-pair density in addition to the product of marginal densities. Variation of $\langle\Psi|\widehat U_G|\Psi\rangle$ at fixed operator gives the linear pair Hamiltonian acting on the state, not a nonlinear state-dependent one-particle self-potential. A Hartree factorization is an extra approximation, not a general quantum source principle. The reciprocal pair forces follow from the same potential by variation of both coordinates, so their sum vanishes.
+
+\textbf{Equal-density counterexample [D/C].} With the equal-split geometry above, compare diagonal pair distributions supported equally on $(00,11)$ or $(01,10)$. Both bodies have identical marginal densities in the two preparations, yet
+\begin{align}
+E_{\rm corr}&=-\frac{\kappa}{d},&E_{\rm anti}&=-\frac{\kappa}{2}\left(\frac1{d+a}+\frac1{d-a}\right),\\
+\boxed{E_{\rm corr}-E_{\rm anti}=\frac{\kappa a^2}{d(d^2-a^2)}.}
+\end{align}
+The product of the same marginals gives the arithmetic average of these energies. Hence a source law based solely on marginal Born densities does not retain all gravitational interaction information in this pairwise quantum model. This comparison isolates the interaction contribution; the complete energies of real trapped preparations also include supports and kinetic energy. Correlation dependence is already present in ordinary quantum mechanics with an interacting Hamiltonian; it is not evidence for a new QGD force. The next step is to calculate whether QGD predicts a different connected response, not to append an arbitrary correlation correction.
+
+\textbf{Relation to Chapters 10--11.} R015 reciprocity already fixes the first variation of a common physical matter action with respect to a specified metric. Chapter 10 describes a regular metric response via signed natural invariants; Chapter 11 gives its generating variables and constrained evolution. The Newtonian pair control above does not establish whether these variables are operator-valued, conditional on a quantum history, classical stochastic quantities, or deterministic expectation fields. Those choices predict different joint dynamics. In particular $g[\langle\sigma\rangle]$ need not equal $\langle g[\sigma]\rangle$ for a quadratic metric map, and operator products require a common ordering and renormalization if operators are proposed. The actual physical rule must specify which quantum objects enter the action and which are observable, while retaining Chapter 10's master metric on its appropriate domain. Do not identify the configuration-space complex momentum tensor with a physical spacetime metric: they have different domains and transformation laws.
+
+\section{A quantum-consistency gate for candidate collective laws}
+Because the envelope $\mathcal P[\Psi]$ is nonlinear in a wavefunction, a tempting but unjustified step is to let each pure state independently source a nonlinear physical Hamiltonian. Different pure-state decompositions can represent exactly the same mixed density operator. A physical rule must specify its action on mixtures, entanglement and interventions consistently, not on an arbitrarily selected ensemble.
+
+A finite two-level counterexample illustrates the issue. Let $H[|\psi\rangle]=J\langle Z\rangle Z$, where $Z$ is a Pauli matrix and $J$ is a real energy. Evolve each pure state deterministically, then average. The equal mixture of $Z$ eigenstates remains $I/2$. The same $I/2$ can be represented as an equal mixture of opposite Bloch vectors $(\sin\theta,0,\cos\theta)$ and its negative. Their respective rotations around the $Z$ axis have opposite angular velocities. The averaged final $Y$ expectation is
+\begin{equation}
+\boxed{\langle Y\rangle_{\rm tilted}=\sin\theta\sin(2Jt\cos\theta/\hbar),\qquad \langle Y\rangle_{Z\text{-ensemble}}=0.}
+\end{equation}
+This model is ensemble-dependent. It is not a general no-go theorem for nonlinear quantum theories; a density-operator evolution, stochastic law or modification of measurement assumptions can change the problem. But naive branchwise deterministic nonlinear evolution cannot be presumed to define a preparation-independent quantum law. With standard remote preparation and collapse assumptions, ensemble-dependent evolution can also threaten no-signalling. This is a gate for all candidate QGD quantum laws, not a reason to discard the complex momentum representation of linear quantum mechanics. R019 verifies the example for 100 initial angles, couplings and times.
+
+\section{The source-law gate and quantum extension: precise requirements}
+
+\subsection{R020: strengthen QMC before pursuing the envelope}
+The original QMC is an inverse diagnostic of the physical propagation law. A stationary scalar $s$-wave with real multiplicative potential, constant mass and $\rho>0$ satisfies, with $b=r\sqrt\rho$,
+\begin{align}
+p&=\frac{C}{r^2\rho},\qquad Q=-\frac{\hbar^2}{2m}\frac{b''}{b},\qquad E=\frac{p^2}{2m}+U+Q,\\
+&\boxed{F_{\rm ext}[\rho,C]=\frac{C^2}{2m}\partial_r\left(\frac1{r^4\rho^2}\right)-\frac{\hbar^2}{2m}\partial_r\left(\frac{b''}{b}\right).}
+\end{align}
+This reconstructs the external force exactly in the stated Hamiltonian class, not merely its classical flow part. For an attractive Newtonian exterior the mass diagnostic is
+\begin{equation}
+\boxed{(\GN M)_{\rm inv}=r^2\left[v^2\left(\frac2r+\partial_r\ln\rho\right)-\frac{Q'}m\right],\quad v=p/m.}
+\end{equation}
+Known flux is necessary; the diagonal density alone is not sufficient. The exact zero-energy exterior Coulomb control is $r\psi=\sqrt r H_1^{(1)}(2\sqrt{\alpha r})$, $\alpha=2\GN M m^2/\hbar^2$; the Wronskian yields $C=\hbar/\pi$ for this normalization. It is an exterior scattering solution, not a normalizable global bound state. The 320 R020 samples recover supplied $\GN M$ with maximum scaled error $1.49\times10^{-14}$. At $\alpha r=0.15$ the flow-only estimate is only $29.34\%$ of the mass; at $\alpha r=300$ it is $99.88\%$. The full inverse recovers the mass in both regimes. For classical nonnegative energy $E$, the family $|\psi|\propto r^{-1}(E+\GN Mm/r)^{-1/4}$ describes inverse-square flow. The familiar $r^{-3/4}$ is only its zero-energy branch; at finite $\hbar$ its quantum potential must not be called a universal QGD correction.
+
+\subsection{R020: reconstruct common propagation without assuming geometry}
+Set $c=1$ and work in a common stationary radial coordinate and time, with independently calibrated masses and energies. To test, rather than impose, the common quadratic dispersion class, write
+\begin{equation}
+ E^2=A(r)m^2+B(r)p_r^2,\qquad A,B>0.
+\end{equation}
+Here $A,B$ are propagation coefficients, not the upper spinor amplitude. Hamilton's equation yields $v_r=Bp_r/E$; stationary probability conservation gives $J=n(r)v_r$, where $n$ is probability per unit radial coordinate with its consistent measure. Thus
+\begin{equation}
+\boxed{\left(\frac{J}{n}\right)^2=B-AB\frac{m^2}{E^2}.}
+\end{equation}
+For two propagating probes with distinct $x_i=m_i^2/E_i^2$ and $y_i=(J_i/n_i)^2$,
+\begin{equation}
+\boxed{B=\frac{x_2y_1-x_1y_2}{x_2-x_1},\qquad A=\frac{y_1-y_2}{B(x_2-x_1)}.}
+\end{equation}
+The additional phase prediction $p_r=Ev_r/B$ and velocity predictions for other masses, energies and light are independent holdouts. Two observations alone do not establish universality. Null probes alone fix only $B$. A genuinely common quadratic radial law has the conditional metric representation $g_{tt}=-A$, $g_{rr}=A/B$; the angular sector is not inferred by radial transport. In a metric realization $n$ includes the integrated coordinate current $\sqrt{-g}j^t$, not just the local orthonormal density. R015 supplies the complementary directional reconstruction and amplitude-measure tests. R020 tested 240 synthetic configurations, including flat, Schwarzschild, Reissner--Nordstr\"om, static de Sitter and arbitrary non-Einstein profiles, with independent phase and velocity holdouts. All 120 tested quartic nonmetric controls fit the two training points but fail additional velocity holdouts. These are identification tests using supplied Hamiltonians, not source selection or measured gravity.
+
+\subsection{The original source-to-propagation gate (v1.1, retained)}
+\textbf{Level II target.} The following is the original R020 gate; Sections 12.19--12.24 report its subsequent conditional advancement, including which GR data were used for matching. Find one independently motivated reciprocal physical law for quantum matter and the distinct collective property. The law must determine the change in probe propagation when the source is present, relative to an independently specified source-off state. In a stationary spherical sector its first decisive output is
+\begin{equation}
+\boxed{(\widehat\varrho_{\rm source},H_{\rm micro};\text{physical state and boundary data})\overset{?}{\longrightarrow}(A(r),B(r)).}
+\end{equation}
+Level II may introduce a justified collective law with explicit assumptions and testable predictions; Level III must derive that law from microscopic quantum composition. Do not conflate the two. In particular, do not assume a gravitational metric or Newtonian pair potential as the physical interaction in an origin test. Calculate the actual probe states and compare the independent $n,J,E,p_r$ for several probe masses and energies. A stationary source need not have radial probability flux. A common propagation law must survive the phase, amplitude, null and massive holdout tests rather than being fitted independently to each probe.
+
+For a stationary, isolated, weak spherical source with complete energy $M$ in units $c=1$, use common asymptotically normalized coordinates and independently specified areal radius. The exterior GR correspondence target is
+\begin{equation}
+ A=1-2\GN M/r+O((\GN M/r)^2),\qquad B=1-4\GN M/r+O((\GN M/r)^2).
+\end{equation}
+The exact Schwarzschild radial target is $A=1-2\GN M/r$, $B=A^2$. In a fully independent origin test these must be holdouts; in the conditional R021--R022 construction below, the weak optical response and one second-order radial coefficient are explicitly used for matching. With no source and no independent free disturbance the flat target is $A=B=1$. The same one-time empirical normalization from Chapter 3 must work for different sources and probes; neither the radial form nor the relative spatial response can be supplied by normalization. At small momentum, $E\simeq m\sqrt A$ gives $F_r\simeq-m A'/2$ in weak field, recovering the inverse-square target. The relativistic and null probes test $B$ independently. For a shared dispersion law its reciprocal energy variation is
+\begin{equation}
+\boxed{\delta E=\frac{m^2\delta A+p_r^2\delta B}{2E}.}
+\end{equation}
+Thus a proposed collective action must couple back to the complete matter source through this same physical variation (R015), including binding and interaction energy. It must also specify its own collective dynamics and boundary conditions: propagation tomography cannot determine the field equation or select a microscopic state. A complete law must extend to nonspherical and time-dependent configurations, common propagation including spin and light, healthy causal exterior dynamics and Chapter 11 holdouts. Chapter 10 remains the canonical representation; the complex envelope and R019 tidal/phase controls then test its genuinely quantum joint-state predictions. This was the original classical gate: one source-generated $A,B$ with independent probe holdouts and reciprocal sourcing. R021--R023 provide its conditional classical completion; retain the gate for quantum extensions and independently derived microscopic candidates.
+
+\subsection{Retained three-level charter and quantum extension}
+
+\textbf{Level I: retain.} Our wave-to-force bridge is generalized to evolving scalar pure states, spinorial projected momentum, density-operator moments and the many-body interaction inverse. The exact complex momentum rewrites known quantum dynamics; Chapter 10 and Chapter 11 retain their conditional gravitational correspondence.
+
+\textbf{Level II: advance to the quantum law.} Use the R021--R023 conditional classical source--probe law as the working correspondence sector. Extend the same law to the full statistical--mechanical envelope and joint quantum dynamics, without waiting for Level III. In a general model the target is an actual joint evolution of the form
+\begin{equation}
+\partial_t\widehat\varrho_{AB}=\mathcal L_{\rm QGD}[\widehat\varrho_{AB},\text{collective state and data}].
+\end{equation}
+It must determine the common propagation of matter and light, not merely the force inferred from a supplied evolution. Recover the Newtonian pair response and the classical Chapter 11 solution families as holdout tests with Chapter 3 normalization, then compute the joint quantum phase and correlation response without fitting a separate coefficient to each experiment. For this purpose, use the mixed gradient $\mathcal B$ and its discrete plaquette as force and correlation diagnostics. A genuinely different result requires an independently justified interaction or a distinct quantitative correction compared with ordinary quantum theory in the same gravitational regime. No new quantum gravity effect follows solely from rewriting a wavefunction in complex variables.
+
+\textbf{Level III: legacy Fmicro route.} Preserve the earlier microscopic composition tests and their limitations. No complete microscopic origin theorem is claimed, and this is no longer an active programme. The physical requirements of universal coupling, constraints, causal exterior propagation, radiative polarizations and stability remain tests of any proposed quantum extension. A connected correlator is not by itself a propagation operator.
+
+\textbf{Additional standing rules.} Before introducing another microscopic entity, exhaust the physical interpretation and joint-state consequences of our own equations. Preserve Born's rule unless a separately justified and tested replacement is explicitly proposed. Distinguish force reconstructed from given evolution from an independent dynamical law generating it. Never substitute a real phase momentum or the diagonal of the density operator for the complete physical stress and correlations. Every quantum extension must state its joint evolution and mixture prescription, and its classical, relativistic and causal limits. Keep R019 as a benchmark and falsification suite, not a new assumed source model.
+
+\section{R019--R020 verification and historical decision record}
+The companion \texttt{check.py} uses seeded random samples and independent numerical evaluations. Its 3,960 assertions (some overlapping) cover 120 relative bound-state parameter samples, 180 spinor ensembles, 180 tidal-tensor configurations, 300 two-path calculations, 100 correlated-energy calculations and 100 ensemble-dependence examples. The maximum scaled discrepancy is $1.72\times10^{-9}$ in the finite-difference tidal test; all assertions passed. No experimental measurements or nonperturbative microscopic phase simulations are claimed. The six CSV files and \texttt{verification.txt} preserve the sampled results. The complete Chapter 0.5 charter is retained in Sections 12.1--12.8 with numbering and status updated; Sections 12.9 onward add the statistical--mechanical envelope and R019. Chapters 1--11 are unchanged.
+
+\textbf{Decision (v1.1, retained).} Adopt Chapter 12 as the canonical successor of Chapter 0.5. The complex momentum is an established quantum-mechanical object and a valuable unifying variable, not itself a novel gravitational field. R019 supplies a successful mathematical extension and quantum-gravitational control calculations using an assumed Newtonian interaction; it does not close Level II or Fmicro. At v1.1 the next objective was a common propagation/interaction law and the original QMC transport gate. R021--R023 subsequently supplied the conditional classical law; v1.3 advances to the quantum-state response. R020 records 3,700 grouped numerical comparisons (some redundant), maximum scaled discrepancy $4.69\times10^{-14}$, all passing; its separate code and five CSV tables are supplied in the research package. These are analytic and synthetic controls, not a new physical interaction or an origin proof. Version 1.1 adopts QMC terminology, retains the R019 results and records R020 without modifying Chapters 1--11.
+
+\section{R021: physical composition selects a restricted propagation law}
+\label{sec:qmc-r021}
+\textbf{Purpose and hypotheses [C].} The outstanding gate in Section 12.17 is now approached by a forward calculation. We specify a common static isotropic dispersion and a reciprocal collective energy, then constrain the unknown coupling functions by requiring the asymptotic gravitational charge to equal the complete stationary energy. We do not identify the collective response with a microscopic particle. The common dispersion, gradient energy and energy-matching requirement are physical modelling assumptions, not consequences of the free Dirac equation. Throughout Sections 12.19--12.22 set $c=1$ and use $G=G_N$ with the Chapter 3 empirical normalization; $R$ is the isotropic reference radius, $r$ the areal radius. The symbol $N$ denotes the lapse-like propagation factor, not a sector count.
+
+\subsection{Reciprocity and total-energy correspondence}
+Introduce a dimensionless real collective variable $q$, with $q\to0$ at infinity, and write
+\begin{equation}
+ E=N(q)\sqrt{m^2+\bm p^2/C(q)^2},\qquad N(0)=C(0)=1.
+\end{equation}
+Here $C$ is a spatial scale, not the radial flux constant of Chapter 1. The isotropic propagation coefficients are $A=N^2$, $B_{\rm iso}=N^2/C^2$. With $a=(\ln N)'$, $b=-(\ln C)'$, $a(0)=1$ and $\bm v=\partial_{\bm p}E$, the same energy that determines the QMC yields
+\begin{equation}
+ \boxed{\partial_q E=aE+b\bm p\cdot\bm v.}
+\end{equation}
+For a kinetic ensemble let $\epsilon$ be the coordinate energy density and $s$ its spatial momentum-flux trace. The supplied joint static energy and its stationary field equation are
+\begin{align}
+ \mathcal F&=\frac1{8\pi G}\int|\nabla q|^2\dd^3x,\qquad H=H_m[q]+\mathcal F,\\
+ \Delta q&=4\pi G(a\epsilon+bs).
+\end{align}
+The covariant stress vertex follows from the same metric variation when a common covariant matter action is assumed. General interacting matter requires the full stress, including interactions and any supports, not merely the sum of constituent rest masses.
+
+The asymptotic charge $M_{\rm act}=\int(a\epsilon+bs)\dd^3x$ is defined by $q\sim-GM_{\rm act}/R$. Requiring $M_{\rm act}=H$ is a physical selection condition. A stationary spatial dilation $q(\bm x)\mapsto q(\bm x/\lambda)$, with positions scaled by $\lambda$ and canonical momenta inversely scaled at fixed angular momentum, gives $\mathcal F=\int s\,\dd^3x$. For constant $a=1,b$, $M_{\rm act}-H=(b-1)\mathcal F$. A nonzero stationary field therefore requires $b=1$. This illustrates how the response of light can be tied to complete energy, rather than fitted as a separate coupling.
+
+\subsection{Exact multi-shell selection theorem [D/C]}
+For ordered, counter-orbiting collisionless spherical shells, define total rest mass $m_i$, angular-momentum magnitude $L_i$, radius $R_i$, and $K_i=E_i v_{\rm loc,i}^2$, where
+\begin{equation}
+ E_i=N_i\sqrt{m_i^2+L_i^2/(C_i^2R_i^2)},\qquad Q_i=a_iE_i+b_iK_i.
+\end{equation}
+Here $Q_i$ is the shell's active charge, unrelated to the historical derivative metric slot. Solving Poisson and requiring radial stationarity at fixed $m_i,L_i$ gives
+\begin{align}
+ q_i&=-G\sum_j\frac{Q_j}{\max(R_i,R_j)},\\
+ K_i&=\frac{GQ_i}{R_i}\left(\sum_{j<i}Q_j+\frac{Q_i}{2}\right),\qquad
+ \mathcal F=\sum_i K_i=-\frac12\sum_iq_iQ_i .
+\end{align}
+One can obtain the same equations by varying the reduced energy
+\begin{equation}
+ \mathcal F=\frac1{2G}\left[q_n^2R_n+\sum_{i<n}\frac{(q_{i+1}-q_i)^2}{R_i^{-1}-R_{i+1}^{-1}}\right].
+\end{equation}
+Conversely, weak positive charges and ordered radii determine $E_i=(Q_i-b_iK_i)/a_i$ and, for $0<K_i/E_i<1$, admissible masses and angular momenta. This constructs stationary shells, not their general perturbative or dynamical stability.
+
+For one shell, $K=-qQ/2$ and $Q=E+K$ imply $2(a-1)+q(a-b)=0$. On a common regular weak negative interval define $\omega(q)=(a-1)/(aq)$ (not the separate variable $w$ in R022). Then the exact multi-shell mismatch is
+\begin{align}
+ M_{\rm act}-H&=\sum_i\omega(q_i)(q_iQ_i+2K_i)\\
+ &=G\sum_{i<j}\frac{Q_iQ_j}{R_j}[\omega(q_j)-\omega(q_i)].
+\end{align}
+All sufficiently weak negative pairs $q_1<q_2$ can be realized by positive two-shell charges and radii with admissible speeds. Hence equality across the whole tested class requires $\omega=k$, a constant. Smoothness, positive $a$ and regular $N,C$ are assumed. Integrating gives the necessary and sufficient local family
+\begin{equation}
+ \boxed{a=\frac1{1-kq},\quad b=\frac{1+2k}{1-kq},\quad
+ N=(1-kq)^{-1/k},\quad C=(1-kq)^{(1+2k)/k}.}
+\end{equation}
+The weak-field spatial PPN response is $\gamma_{\rm PPN}=1+2k$. Matching the leading GR light response selects $k=0$, with the continuous limit
+\begin{equation}
+ \boxed{N=e^q,\quad C=e^{-q},\quad E^2=e^{2q}m^2+e^{4q}\bm p^2.}
+\end{equation}
+The one-parameter family is selected by complete-energy composition, but its final parameter is fixed by a GR correspondence requirement. In particular it is not a derivation of that requirement from microscopic quantum theory. A regular positive field-dependent scalar stiffness alone can be removed by local scalar reparametrization; this does not evade the restricted selection result.
+
+\subsection{Exterior solution and the obstruction to exact GR}
+The selected harmonic exterior has $q=-GM/R$, $M=H$. The slow-probe limit is Newtonian, and at first order $\delta E=q(2E_0-m^2/E_0)$ with $E_0=\sqrt{m^2+\bm p^2}$. For stationary matter $\delta E\simeq mq$; for light $\delta E=2Eq$. The resulting effective line element is the known exponential metric \cite{exponential}, $\dd s^2=-e^{-2GM/R}\dd t^2+e^{2GM/R}\dd\bm x^2$. The QGD contribution is the restricted composition-selection route, not the geometry itself.
+
+For $x=GM/R$ and $u=GM/r=xe^{-x}$ on the monotone outer branch $R>GM$, the canonical transformation of radial momentum gives
+\begin{align}
+ A&=e^{-2x}=1-2u-\tfrac13u^3+O(u^4),\\
+ B&=e^{-2x}(1-x)^2=1-4u+3u^2+O(u^3).
+\end{align}
+Schwarzschild instead has $B=(1-2u)^2$. The vacuum Ricci scalar of the candidate is $-2e^{-2x}(GM)^2/R^4$, not zero. At fixed asymptotic impact parameter $d$, its optical index $C/N=1+2x+2x^2+O(x^3)$ gives
+\begin{equation}
+ \theta_{\rm exp}=4GM/d+4\pi(GM/d)^2+O((GM/d)^3),
+\end{equation}
+versus the Schwarzschild second coefficient $15\pi/4$. These are classical differences of the supplied model, not QGD quantum corrections. If one instead inserts $N=(1+q/2)/(1-q/2)$ and $C=(1-q/2)^2$, the single-shell requirement holds but $\omega=q/4$. Therefore
+\begin{equation}
+ M_{\rm act}-H=\frac G4\sum_{i<j}\frac{Q_iQ_j(q_j-q_i)}{R_j}>0
+\end{equation}
+for ordered distinct positive-charge shells. The source-dependent mismatch cannot be removed by one gravitational normalization. R021 closes this single-scalar positive-gradient class as a complete GR correspondence; it retains the source-selection method, not the exponential metric as fundamental.
+
+\subsection{Finite-wavelength transport: an exact correction to the diagnostic}
+The radial transport formula of R020 is a ray-limit diagnostic. R021 supplements the selected propagation law with a minimally coupled scalar Klein--Gordon operator (an additional model choice). In units $\hbar=1$ for this calculation, take $\psi=e^{-iEt}u_\psi(R)/R$, $f=|u_\psi|$ and $\mu=GM$. Then
+\begin{equation}
+ u_\psi''+[E^2e^{4\mu/R}-m^2e^{2\mu/R}]u_\psi=0.
+\end{equation}
+The conserved radial KG charge and charge density (common angular normalization omitted) are $J=\operatorname{Im}(u_\psi^*u_\psi')$, $n=Ee^{4\mu/R}|u_\psi|^2$. These are not a general relativistic Born position probability. With $p=\operatorname{Im}(u_\psi'/u_\psi)$ the real wave equation gives $p^2=E^2/B_{\rm iso}-Am^2/B_{\rm iso}+f''/f$. Therefore
+\begin{equation}
+ \boxed{(J/n)^2=B_{\rm iso}(1-Am^2/E^2)+\frac{B_{\rm iso}^2}{E^2}\frac{f''}{f}.}
+\end{equation}
+Restoring $\hbar$ in the last term multiplies it by $\hbar^2$. This ordinary wave-amplitude correction must be removed before diagnosing nonmetric propagation. Twenty DOP853 radial solutions with $\mu=1$, $E=1,3,10,30$, five mass/energy ratios and outgoing WKB data at $R=20\mu$ were integrated to $4\mu$. Two probes reconstruct apparent $A,B$, three are held out. Maximum raw holdout residuals decrease from $7.54\times10^{-4}$ to $9.12\times10^{-7}$; the maximum high-frequency classical $y$ discrepancy is $4.79\times10^{-6}$. Flux and the exact phase relation pass. This is a local scalar wave benchmark, not a globally normalized scattering solution, a full Dirac source calculation or a proof for photon polarizations.
+
+\section{R022: independent spatial and temporal collective responses}
+\label{sec:qmc-r022}
+\subsection{Two-response energy and exact source charges}
+To remove the one-scalar restriction, introduce a second dimensionless response $w$ with $N=e^q$, $C=e^{-q-w}$, so
+\begin{equation}
+ \boxed{E^2=e^{2q}m^2+e^{4q+2w}\bm p^2.}
+\end{equation}
+Reciprocity gives $\partial_q E=E+\bm p\cdot\bm v$ and $\partial_w E=\bm p\cdot\bm v$. Thus the respective coordinate kinetic sources are $\epsilon+s$ and $s$. R022 supplies a minimal local parity-even two-derivative class based on active spatial scaling and shifts of the two responses:
+\begin{equation}
+ \mathcal F[q,w]=\frac1{8\pi G}\int e^{-w}\bigl(|\nabla q|^2+Z|\nabla w|^2\bigr)\dd^3x .
+\end{equation}
+The scaling and shift assumptions are not implied by QMC. With $w\to0$ at infinity and appropriate boundary conditions, stationarity of $H=H_m+\mathcal F$ yields
+\begin{align}
+ \nabla\cdot(e^{-w}\nabla q)&=4\pi G(\epsilon+s),\\
+ Z\nabla\cdot(e^{-w}\nabla w)&=4\pi Gs-\tfrac12 e^{-w}(|\nabla q|^2+Z|\nabla w|^2).
+\end{align}
+The dilation identity $\int s=\mathcal F$ now implies the two flux charges
+\begin{equation}
+ \boxed{M_q=\int\epsilon+\mathcal F=H,\qquad M_w=\int s-\mathcal F=0.}
+\end{equation}
+The independent spatial response can affect near-source propagation without an independent monopole. This charge cancellation is distinct from choosing $Z$ to reproduce GR.
+
+\subsection{Exact spherical exterior and composite-source construction}
+For an isolated stationary source define $t_R=1/R$ (not physical time), $f=e^{-w}$, and the vacuum-layer flux variables
+\begin{equation}
+ P_q=-f q_{t_R}/G,\qquad P_w=-Z f w_{t_R}/G,\qquad I=f(q_{t_R}^2+Zw_{t_R}^2).
+\end{equation}
+In each vacuum layer $P_q,I$ are constant, $P_{w,t_R}=I/(2G)$. At infinity $q=w=0$, $P_q=M=H$, $P_w=0$. Integrating the exterior gives
+\begin{equation}
+ f=1+\frac{x^2}{4Z},\quad q_x=-1/f,\quad x=GM/R,
+\end{equation}
+with $Z\ne0$, $f>0$. The two branches are
+\begin{equation}
+ q=\begin{cases}-2\sqrt Z\arctan[x/(2\sqrt Z)],&Z>0,\\
+ -2\sqrt{-Z}\operatorname{arctanh}[x/(2\sqrt{-Z})],&Z<0.
+ \end{cases}
+\end{equation}
+In areal coordinates $r=RC$, $C=fe^{-q}$, $u=GM/r=x/C$. On the monotone branch
+\begin{align}
+ A&=e^{2q}=1-2u-\tfrac13(1+1/Z)u^3+O(u^4),\\
+ B&=A\frac{(1-x-x^2/(4Z))^2}{f^2}=1-4u+(3-1/Z)u^2+O(u^3).
+\end{align}
+The optical deflection coefficient at second order is $\pi(4+1/(4Z))$. One GR correspondence datum, the second-order radial coefficient $4$, fixes $Z=-1$; this is not an independent microscopic prediction. All remaining exact radial coefficients follow from the integrated model:
+\begin{align}
+ N&=\frac{1-x/2}{1+x/2},\quad C=(1+x/2)^2,\quad R>GM/2,\\
+ &\boxed{A=1-2GM/r,\qquad B=(1-2GM/r)^2.}
+\end{align}
+The positive $Z$ family cannot reach the required coefficient; $Z\to+\infty$ returns the restricted exponential law. Schwarzschild is the selected spherical member, while the remaining radial and optical identities test that selection rather than independently determine it.
+
+For counter-orbiting shells the jumps of $P_q,P_w$ are $Q_i=E_i+K_i,K_i$ respectively. Reciprocal shell stationarity imposes $K_i=t_{R,i}(I_{\rm out}-I_{\rm in})/(2G)$. Thus $P_w-t_R I/(2G)=0$ in all layers. Writing $f=F_0+It_R^2/(4Z)$ gives $I=G^2P_q^2/F_0$; the continuous regular inward branch is fixed by the shell jumps and $f,q$ continuity. In particular $F_{0,\rm in}=(f_i+\sqrt{f_i^2-G^2P_{q,\rm in}^2t_{R,i}^2/Z})/2$. The integrated field energy is $\sum_{\rm layers}I\Delta t_R/(2G)=\sum_iK_i$. Hence the total stationary energy is the exterior charge, and central regularity requires vanishing central flux. Six $Z$ choices, 600 configurations and 1,778 shells were checked; maximum scaled monopole discrepancy $2.22\times10^{-16}$. These are explicit stationary constructions, not a general matter evolution or a stability proof.
+
+\subsection{Indefinite direction and the failure of isotropic truncation}
+At $Z=-1$ the two-response functional is indefinite. An unconstrained real $w$ field has arbitrarily negative gradient energy at high spatial frequency. The naive Lorentzian scalar-pair completion has a ghost, but this does not prove a ghost in a constrained theory. The structural reason is visible by introducing the physical spatial propagation matrix $\gamma=e^{-2q}h$, initially $h_{ij}=e^{-2w}\delta_{ij}$, and the effective static line element $-e^{2q}\dd t^2+\gamma_{ij}\dd x^i\dd x^j$. The curvature identity
+\begin{equation}
+ N\sqrt\gamma R(\gamma)=\sqrt h\,[R(h)+4\Delta_hq-2|\nabla q|_h^2]
+\end{equation}
+shows, after the required boundary integration, that the negative static Einstein bulk action is
+\begin{equation}
+ \mathcal F_{\rm static}=\frac1{8\pi G}\int\sqrt h\left(|\nabla q|_h^2-\frac12R(h)\right)\dd^3x.
+\end{equation}
+Its conformally flat specialization is the $Z=-1$ functional. This is a known static Einstein reduction, not a full dynamical Hamiltonian or proof of microscopic emergence.
+
+For any harmonic $x(\bm R)$, the two reduced vacuum equations are satisfied by $q=-2\operatorname{arctanh}(x/2)$, $w=-\ln(1-x^2/4)$. The independent physical Ricci equations have residual
+\begin{equation}
+ R^{(4)}_{ij}=\frac{x\partial_i\partial_jx-3\partial_ix\partial_jx+\delta_{ij}|\nabla x|^2}{2(1-x^2/4)}.
+\end{equation}
+Its trace is zero for harmonic $x$; it vanishes for a single spherical center but not a generic sum of displaced harmonic centers. The 100 spherical cases pass; all 300 generic multicenter diagnostic cases fail. They are not static force-balanced multi-body matter solutions. The obstruction isolates the missing anisotropic equations, rather than invalidating the QMC.
+
+\subsection{Full spatial matrix: complete static Einstein correspondence [C]}
+Generalize the common propagation symbol to $E^2=e^{2q}m^2+e^{4q}h^{ij}p_ip_j$. Assuming physical spatial relabeling invariance, no independent reference tensors in the bulk functional, $q$ shift invariance, parity and a local two-spatial-derivative class, the minimal candidate is
+\begin{equation}
+ \mathcal F[q,h]=\frac1{8\pi G}\int\sqrt h\bigl(|\nabla q|_h^2-\kappa R(h)\bigr)\dd^3x .
+\end{equation}
+Mere coordinate covariance in the presence of fixed reference tensors would not justify this ansatz. The conformally flat reduction gives $Z=-2\kappa$; hence $\kappa=1/2$ is fixed by the same spherical correspondence condition, not by a second fit. Vacuum variation yields
+\begin{equation}
+ \boxed{\Delta_hq=0,\qquad R_{ij}(h)=2\partial_iq\partial_jq.}
+\end{equation}
+With $S^{ij}=-2\delta H_m/\delta h_{ij}$ a coordinate stress density and $s=h_{ij}S^{ij}$, the sourced equations before setting $\kappa=1/2$ are
+\begin{align}
+ \Delta_hq&=4\pi G(\epsilon+s)/\sqrt h,\\
+ \kappa G^{ij}(h)&=q^i q^j-\tfrac12h^{ij}|\nabla q|_h^2+4\pi G S^{ij}/\sqrt h.
+\end{align}
+With common covariant matter these are the static Einstein variational sector \cite{staticvac}. Under suitable asymptotic falloff and dilation boundary conditions the stationary $q$ flux remains the complete energy. The full Hamiltonian boundary treatment is separate.
+
+For the Weyl form $h=e^{2k_W}(\dd\varrho^2+\dd z^2)+\varrho^2\dd\phi^2$, vacuum gives
+\begin{align}
+ q_{\varrho\varrho}+q_{zz}+q_{\varrho}/\varrho&=0,\\
+ (k_W)_{\varrho}&=\varrho(q_{\varrho}^2-q_z^2),\qquad
+ (k_W)_z=2\varrho q_{\varrho}q_z .
+\end{align}
+Integrability follows from the harmonic equation. A point harmonic center gives the nonspherical Curzon solution, with $k_W=-\mu^2\varrho^2/[2(\varrho^2+(z-z_0)^2)^2]$; a rod generates Schwarzschild. Numerical radial quadratures for multicenter Weyl configurations and independent curvature checks establish local off-axis vacuum correspondence in 200 points, 850 grouped assertions, analytical residual $2.22\times10^{-16}$. Conical defects and global regularity are not excluded. Close the unconstrained negative scalar pair and positive $Z$ family as complete GR; retain the static matrix response and its energy charge selector.
+
+\section{R023: dynamical QMC and the physical constraint structure}
+\label{sec:qmc-r023}
+\subsection{Operational common propagation and dynamical reciprocity}
+R022 determines a conditional static matrix law; R023 asks what physical consistency can determine about its kinetic evolution. Let $\gamma_{ij}=e^{-2q}h_{ij}$, $N=e^q$ and introduce drift $\beta^i$, with convention
+\begin{equation}
+ \dd s^2=-N^2\dd t^2+\gamma_{ij}(\dd x^i-\beta^i\dd t)(\dd x^j-\beta^j\dd t).
+\end{equation}
+Thus $\beta^i=-N^i$ for the conventional ADM shift. For a positive eikonal branch, $p_i=\partial_iS$, $E=-\partial_tS$ and
+\begin{align}
+ \epsilon_p&=\sqrt{m^2+\gamma^{ij}p_ip_j},\\
+ \boxed{H=N\epsilon_p+\beta^ip_i},\qquad v^i&=\beta^i+N\gamma^{ij}p_j/\epsilon_p,\\
+ \boxed{\delta H=\epsilon_p\delta N+p_i\delta\beta^i+\frac{Np_ip_j}{2\epsilon_p}\delta\gamma^{ij}}& .
+\end{align}
+The last identity holds at fixed canonical momentum. The instantaneous energy need not be conserved in nonstationary configurations. The same propagation law supplies energy, momentum and directional stress vertices; a complete common covariant matter action is needed to extend this single-particle variation to interacting quantum fields.
+
+At a calibrated massive probe with $p_i=0$, $N=E_0/m_0$ and $\beta^i=v_0^i$. Three linearly independent phase momenta then give the columns of the linear relation
+\begin{equation}
+ \gamma^{ij}p_j=\frac{(E-\beta^kp_k)(v^i-\beta^i)}{N^2}.
+\end{equation}
+Inverting their momentum matrix reconstructs $\gamma^{ij}$; independent masses and momenta including null probes test the reconstruction. This is the dynamical version of the R015/R020 tomography. Zero canonical momentum does not necessarily mean zero coordinate velocity. The 160 synthetic reconstructions and holdouts verify the identity, not a source law. The wave-measure, finite-wavelength and spin transport tests remain necessary.
+
+\subsection{Local evolution composition}
+For two arbitrary smooth real normal-rate smearings $n(x),m_s(x)$ define $H[n]=n\epsilon_p$ and $H[m_s]=m_s\epsilon_p$ at fixed instantaneous $\gamma$. The canonical particle bracket, with $\{f,g\}=\partial_xf\partial_pg-\partial_pf\partial_xg$, gives exactly
+\begin{equation}
+ \boxed{\{H[n],H[m_s]\}=(m_s\partial_i n-n\partial_i m_s)\gamma^{ij}p_j.}
+\end{equation}
+Probe mass and derivatives of the spatial response cancel. The two ordered local evolutions differ by tangential propagation governed by the same spatial coefficients. In field-generator conventions $D[V]=\int V^i\pi_\phi\partial_i\phi\,\dd^3x$, the corresponding classical deformation bracket has $V^i=\gamma^{ij}(n\partial_jm_s-m_s\partial_jn)$; the sign difference is that of field labels versus particle displacements.
+
+This motivates a physical principle: alternative sequences of local normal evolution should be compatible, with their discrepancy a common tangential transport. But arbitrary physical time-slicing equivalence is a stronger additional hypothesis. Parametrized matter on flat space may have a kinematic deformation algebra without dynamical gravity. R002 already treated the classical field bracket and restricted ADM selection, including a nonlinear DBI counterexample to inferring a common cone from algebra alone. R023's new link is the operational QMC Hamiltonian and its mass-independent bracket, not a new general uniqueness theorem.
+
+\subsection{Conditional classical completion: kinetic coefficient selection}
+Assume a canonical collective spatial phase space $(\gamma_{ij},\pi^{ij})$, independent lapse and shift multipliers, the full off-shell local hypersurface-deformation algebra, spatial relabeling invariance, a reversible parity-even two-derivative metric-only ansatz and common covariant matter. Within this restricted class consider
+\begin{align}
+ \mathcal C_G&=\frac a{\sqrt\gamma}(\pi_{ij}\pi^{ij}-\lambda_H\pi^2)-b\sqrt\gamma R^{(3)},\\
+ \mathcal D_{G,i}&=-2\gamma_{ij}D_k\pi^{kj},\qquad \pi=\gamma_{ij}\pi^{ij}.
+\end{align}
+The R022 static functional fixes $b=1/(16\pi G)$ and the source-off Minkowski condition fixes the cosmological term to zero in this classical benchmark. This does not select the renormalized cosmological coefficient in Chapter 10's quantum action. The gravitational Hamiltonian bracket is
+\begin{align}
+ \{\mathcal C_G[n],\mathcal C_G[m_s]\}&=ab\mathcal D_G[V]\\
+ &\quad-2ab(2\lambda_H-1)\int\sqrt\gamma V^i\partial_i(\pi/\sqrt\gamma)\dd^3x .\notag
+\end{align}
+The coefficient of the independent trace-gradient anomaly must vanish for arbitrary off-shell data and the transport term must have unit coefficient. Consequently
+\begin{equation}
+ \boxed{\lambda_H=\tfrac12,\quad ab=1,\quad a=16\pi G.}
+\end{equation}
+This is the restricted, established Hojman--Kucha\v r--Teitelboim-type reconstruction \cite{hkt,adm}, with R022 supplying the static coefficient and QMC motivating the operational deformation law. The standard minimally coupled canonical scalar matter generator closes with its own spatial generator, and ultralocal mixed metric variations cancel. General matter is assumed to possess the corresponding covariant action and constraints; quantum closure is not established.
+
+The canonical action (up to the required boundary and matter symplectic terms) is
+\begin{equation}
+ S=\int\dd t\dd^3x\,[\pi^{ij}\dot\gamma_{ij}-N(\mathcal C_G+\mathcal C_m)-N^i(\mathcal D_{G,i}+\mathcal D_{m,i})]+S_{m,\rm sympl} .
+\end{equation}
+With $K_{ij}=(\dot\gamma_{ij}-\mathcal L_{\bm N}\gamma_{ij})/(2N)$,
+$\pi^{ij}=\sqrt\gamma(K^{ij}-\gamma^{ij}K)/(16\pi G)$, the Legendre transform gives
+\begin{equation}
+ \boxed{S_G=\frac1{16\pi G}\int N\sqrt\gamma\,[K_{ij}K^{ij}-K^2+R^{(3)}]\dd t\dd^3x.}
+\end{equation}
+The boundary-completed action is the Einstein--Hilbert action. With common covariant matter the complete classical equations follow:
+\begin{equation}
+ \boxed{G_{\mu\nu}=8\pi G T_{\mu\nu}.}
+\end{equation}
+For static zero shift $K_{ij}=0$, the negative static bulk Lagrangian reduces to R022. The result is full classical Einstein correspondence under the declared assumptions, not a new derivation of arbitrary-refoliation symmetry or canonical phase space from quantum composition. The effective geometry describes the common propagation symbol; this correspondence alone cannot settle its ontology.
+
+\subsection{In the constrained completion, the negative direction is not a propagating ghost}
+Varying lapse and shift imposes, in the stated matter momentum convention,
+\begin{align}
+ R^{(3)}+K^2-K_{ij}K^{ij}&=16\pi G\rho,\\
+ D_j(K^j{}_i-\delta^j_i K)&=8\pi G j_i .
+\end{align}
+Four first-class constraints remove eight phase-space dimensions from the twelve $(\gamma,\pi)$ dimensions, leaving two local physical vacuum configuration degrees of freedom. The lapse and shift are multipliers. The off-shell indefinite trace kinetic direction does not give an independent negative-energy radiative oscillator. Linear transverse-traceless vacuum perturbations obey $(\partial_t^2-\Delta)h^{\rm TT}_{ij}=0$, with positive quadratic Hamiltonian
+\begin{equation}
+ H_{\rm TT}=\frac1{64\pi G}\int[(\dot h^{\rm TT}_{ij})^2+(\nabla h^{\rm TT}_{ij})^2]\dd^3x.
+\end{equation}
+This establishes linear radiative positivity in the constrained classical completion, not general nonlinear stability, microscopic Hilbert-space positivity or a full quantum constraint realization.
+
+The weak static version makes the distinction explicit. For $q=\phi$, $\gamma_{ij}\simeq(1-2\psi)\delta_{ij}$ and $w=\psi-\phi$, the functional including nonrelativistic matter is
+\begin{equation}
+ F_{\rm weak}=\frac1{8\pi G}\int(2\nabla\phi\cdot\nabla\psi-|\nabla\psi|^2)\dd^3x+\int\rho\phi\dd^3x .
+\end{equation}
+The lapse variation imposes $\Delta\psi=4\pi G\rho$, and the second variation gives $\Delta(\phi-\psi)=0$. With decaying or periodic zero-mean data $\phi=\psi$; the on-shell binding-energy shift is $\tfrac12\int\rho\phi=-\int|\nabla\phi|^2/(8\pi G)$. Negative binding energy is not a negative-energy physical wave. Sixty periodic zero-mean source controls test this identity; they are mathematical diagnostics, not isolated all-positive matter profiles. The conserved asymptotically flat total energy in the complete theory is the ADM boundary charge, not a naive extension of the static bulk functional.
+
+\textbf{Important alternative.} Requiring arbitrary off-shell refoliation is substantive. If it is relaxed, $\lambda_H\ne1/2$ with $ab=1$ and nonprojectable local lapse need not imply inconsistent classical dynamics. In the same metric ansatz and with ultralocal mixed matter brackets, preservation of the constraints yields $D_i(N^2D^i\tau)=0$ for $\tau=\pi/\sqrt\gamma$. For positive lapse and asymptotic flatness with vanishing boundary integral, multiplication by $\tau$ and integration yield $D\tau=0$, then $\tau=0$. The Hamiltonian difference from GR is quadratic in $\tau$ and its first variation vanishes there. A constrained maximal-slicing branch may therefore share GR evolution, subject to existence of the lapse solution and slicing. Compact domains may allow nonzero spatially constant $\tau$. This is the known $\lambda$--$R$ qualification \cite{loll}, not a general equivalence theorem. QMC and static correspondence alone do not distinguish this possibility from exact refoliation invariance.
+
+\subsection{Independent dynamical holdouts: nonlinear waves and cosmology}
+The polarized Gowdy $T^3$ vacuum provides a nonlinear constraint-backreaction test, distinct from spherical symmetry. In the standard chart with $t>0$,
+\begin{align}
+ \dd s^2&=F(-\dd t^2+\dd z^2)+t(e^P\dd x^2+e^{-P}\dd y^2),\quad F=t^{-1/2}e^{L/2},\\
+ P_{tt}+P_t/t-P_{zz}&=0,\quad L_t=t(P_t^2+P_z^2),\quad L_z=2tP_tP_z .
+\end{align}
+The integrability condition follows from the $P$ equation and periodic momentum compatibility; $L$ is fixed up to a constant. The reduced instantaneous wave Hamiltonian is proportional to $\int t(P_t^2+P_z^2)/2$, positive but not conserved in the explicit time-dependent reduced description. Thus $L_t$ tracks twice the reduced energy density. For integer mode $n$ and amplitude $a_P$,
+\begin{align}
+ P&=a_P J_0(nt)\cos(nz),\\
+ L&=a_P^2\left[\tfrac12(nt)^2(J_0(nt)^2+J_1(nt)^2)-ntJ_0(nt)J_1(nt)\cos^2(nz)\right].
+\end{align}
+This known GR solution \cite{gowdy} satisfies the independently computed full Ricci, Hamiltonian and momentum constraints in 160 tests. Retaining $P$ but setting $L=0$ gives nonzero Ricci residuals in every sampled case: solving the wave equation alone is insufficient. One polarization is retained by symmetry, not an independent derivation of generic two-polarization waves.
+
+Further exact controls test 100 Kasner vacuum configurations, 100 flat FLRW perfect-fluid configurations with $a(t)=t^{2/[3(1+w_f)]}$, $\rho=3H^2/(8\pi G)$ and $P_f=w_f\rho$, and 80 Painlev\'e--Gullstrand Schwarzschild configurations with $N=1$, $\gamma_{ij}=\delta_{ij}$ and $\beta^i=-\sqrt{2GM/r}\,\hat r^i$. The latter show that a flat spatial slice does not imply flat common propagation when drift varies. These are known solutions and a supplied perfect fluid, not new cosmological or rotating-source predictions, nor a general numerical initial-value evolution. The Ricci calculator constructs Christoffel symbols and curvature independently from metric jets. The dynamical completion is tested beyond a static ansatz, without claiming additional physics compared with GR.
+
+\section{R023: exact quantum evolution obstruction and the next physical test}
+\label{sec:qmc-quantum}
+The classical deformation bracket does not automatically become an exact quantum operator identity. On a flat one-dimensional continuum, take $\widehat\epsilon=\sqrt{m^2+\widehat p^2}$ on the positive-energy one-particle sector, and the symmetric local generator $\widehat H_n=\tfrac12(n\widehat\epsilon+\widehat\epsilon n)$. For Fourier components $n=e^{ikx}$, $m_s=e^{ilx}$ (real smearings are obtained by combinations), define
+\begin{equation}
+ E_0=\epsilon(p),\ E_k=\epsilon(p+\hbar k),\ E_l=\epsilon(p+\hbar l),\ E_f=\epsilon(p+\hbar(k+l)).
+\end{equation}
+Between the plane-wave momentum states $p$ and $p+\hbar(k+l)$, the exact commutator coefficient and its symmetric classical-shift counterpart are
+\begin{align}
+ C_{\rm comm}&=\tfrac14[(E_f+E_l)(E_l+E_0)-(E_f+E_k)(E_k+E_0)],\\
+ C_{\rm shift}&=\hbar(l-k)[p+\tfrac12\hbar(k+l)].
+\end{align}
+Since $E_l^2-E_k^2=2C_{\rm shift}$, the defect is exactly
+\begin{equation}
+ \boxed{\Delta_Q=C_{\rm comm}-C_{\rm shift}=\tfrac14(E_l-E_k)(E_f+E_0-E_l-E_k).}
+\end{equation}
+For smooth $\epsilon(p)$ and fixed wave numbers the leading term is
+\begin{equation}
+ \Delta_Q=\frac{\hbar^3}{4}(l-k)kl\,\epsilon'(p)\epsilon''(p)+O(\hbar^4).
+\end{equation}
+It is generically nonzero for massive probes. On a massless branch with no sign crossings, $\epsilon$ is linear and the defect vanishes. In 100 configurations at four $\hbar$ values the exact expression passes all 400 grouped checks. The median absolute defects are
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+$\hbar$ (dimensionless model units)&Median $|\Delta_Q|$\\\midrule
+$0.1$&$2.57158\times10^{-5}$\\
+$0.05$&$3.20099\times10^{-6}$\\
+$0.025$&$3.99281\times10^{-7}$\\
+$0.0125$&$4.98575\times10^{-8}$\\\bottomrule
+\end{tabular}
+\end{center}
+The approximate factor of eight per halving verifies the cubic order in this benchmark. This is an ordering/projection diagnostic in a particular positive-energy one-particle realization, not a general obstruction to the full field algebra. It cannot be identified with a Chapter 10 coefficient $\sigma_{a,n}^{(s)}$ without an independent derivation. In particular it is not evidence for a measured or predicted QGD quantum correction to gravitation.
+
+\textbf{Next decisive problem [O]: quantum extension of the classical law.} Adopt the constrained R023 dynamics as the working classical sector. Determine the exact full-field quantum evolution and reciprocal response, and whether the R023 projection defect survives, cancels or is replaced in a consistent quantum realization. Specify stress algebra, regulator, state, interaction, contact terms and measure. Use Chapter 10 to determine quantum natural-invariant contributions rather than assigning the defect to them by inspection. The historical Fmicro source-to-propagation target was
+\begin{equation}
+ \boxed{(\widehat\varrho_{\rm matter},H_{\rm micro};\text{state and boundary data})\overset{?}{\longrightarrow}\mathfrak D_{\rm collective}\longrightarrow(N,\beta^i,\gamma^{ij}).}
+\end{equation}
+A candidate must recover the ray limit and common phase/current/measure for independent massive and massless probes, energy-momentum reciprocity, source-off flat propagation, causal exterior disturbances and physical stability. The quantum extension must realize consistent physical constraints, with the R023 classical algebra recovered in the appropriate limit. A deeper origin derivation is not required for the active quantum research route. Use the Born--QMC envelope now to extract joint phase, amplitude and mechanical consequences of specified quantum dynamics; it is not a substitute for a dynamical law. Retain the Chapter 1 Dirac starting point and Chapter 11 generating machinery. Do not turn this into a graviton-first programme.
+
+\section{Consolidated Chapter 12 result and handoff to Chapters 1--11}
+\label{sec:qmc-synthesis}
+\textbf{What has changed.} Chapter 12 v1.1 defined a precise source-to-propagation gate and documented R019--R020. R021--R023 now supply a forward conditional construction through physical composition, independent response, and local evolution consistency. The route is
+\begin{equation*}
+ \boxed{\begin{gathered}
+ \text{Common quantum propagation and QMC}\\
+ \downarrow\ \text{reciprocal energy variation}\\
+ \text{Complete-energy composition and stationary response}\\
+ \downarrow\ \text{scaling, spatial-matrix and GR matching hypotheses}\\
+ \text{Static Einstein correspondence}\\
+ \downarrow\ \text{canonical local evolution and constraints}\\
+ \text{Full classical Einstein correspondence.}
+ \end{gathered}}
+\end{equation*}
+The implications in the diagram are conditional; common propagation is an input ansatz, and exact light and radial GR coefficients are matching conditions. This is not a derivation from the free quantum wavefunction alone. It reverses the research direction from representing a supplied Einstein geometry toward discovering the physical laws of common wave propagation. It does not imply that Einstein dynamics have been derived without any GR calibration.
+
+\subsection{Relationship to the complete canonical programme}
+The following reading map locates the new results without changing any of the preceding eleven chapters. References to historical results preserve their status in the December consolidated edition.
+{\small
+\begin{longtable}{@{}p{.13\linewidth}p{.82\linewidth}@{}}\toprule
+Chapter&Role in the consolidated QMC programme\\\midrule\endfirsthead
+\toprule Chapter&Role in the consolidated QMC programme (continued)\\\midrule\endhead
+1&Founding four-mode Dirac structure, exact currents, corrected WKB/radial amplitude--momentum bridge, macroscopic state reduction and source observables. QMC uses these observables; it does not identify a generic mixed state with a single spinor or prove promotion of natural invariants.\\
+2&Signed-sector master metric, rank and variational completeness. The operationally reconstructed common propagation determines an effective metric on a regular branch, not a unique sector representative.\\
+3&One empirical Newtonian normalization, exact spherical correspondence and finite-source/quantum-force controls. Use $G_N$ once; light and higher-order radial response are separate matching tests.\\
+4&Action-defined projected natural-invariant equations, the $S=G+T+Q$ balance and its completeness restrictions. Pull back the common metric dynamics rather than add a separate force.\\
+5&Conditional Newtonian collective stiffness and mass-density vertex; exact static energy correspondence. R021 extends the physical selection question to relativistic propagation and composite energy, not a proof of the underlying collective mode.\\
+6&Renormalized effective action, microscopic closure and historical response tests. R023's classical constraint algebra and quantum diagnostic add requirements, not a substitute for the full microscopic response or quantum action.\\
+7&Vacuum, energy and black-hole consistency tests. Distinguish the conditional classical energy/constraint interpretation from vacuum-state-dependent quantum corrections and horizon physics.\\
+8&Cosmological natural-invariant dynamics. R023 FLRW is a supplied perfect-fluid Einstein control, not new inflation, dark-energy or vacuum-density evidence.\\
+9&Time, action, calibrated clocks and inverse propagation. Dynamical $N,\beta,\gamma$ tomography generalizes the operational clock and metricity tests; it does not identify time with energy.\\
+10&Operative signed quantum natural-invariant series, renormalized action, formal hierarchy and causal quantum corrections. No legacy independent derivative metric slot is restored.\\
+11&Regular signed-current spinorial lift and constrained first-order generating evolution. Its solutions are correspondence benchmarks and its representation is not a microscopic selection rule.\\\bottomrule
+\end{longtable}}
+
+\subsection{Canonical equations and separation of levels}
+For the classical propagation variables, the effective metric described in Section 12.21 must be represented, on a regular patch, by the classical coefficient of the Chapter 10 quantum master metric
+\begin{equation}
+ g_{\mu\nu}(\hbar)=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sigma_a^{(s)}(\hbar)\sigma_b^{(s)}(\hbar)\right].
+\end{equation}
+The formal expansion and Chapter 11 current/derivative-spinor lift remain as in Section 12.4. The map has redundant fibres: propagation reconstruction and Einstein constraints do not independently determine a physical microscopic sector. The renormalized action must still be varied with its causal/state-dependent corrections counted once. Nothing in R021--R023 supplies an extra derivative metric term or fixes an additional quantum coefficient. If the same metric, matter action, state and boundary data give the same predictions as the corresponding metric effective theory, report equivalence.
+
+The distinct correspondences are now:
+\begin{align*}
+ \text{Born:}\quad &\psi\longrightarrow\text{statistical outcomes},\\
+ \text{QMC:}\quad &(\psi,\text{physical wave dynamics})\longrightarrow(p,F,\text{transport}),\\
+ \text{Proposed QGD origin:}\quad &(\widehat\varrho,H_{\rm micro})\overset{?}{\longrightarrow}\mathfrak D_{\rm collective}\longrightarrow\text{gravitation}.
+\end{align*}
+The first is established quantum mechanics; the second includes established phase/current and exact inverse identities in their specified domains; the third is the deeper microscopic origin target, not the definition of completion of the classical correspondence sector. In R019 the Newtonian joint interaction was supplied; in R021--R023 common propagation and successively stronger collective hypotheses were supplied. The resulting conditional classical equations close the classical correspondence milestone and provide a working foundation for quantum predictions. The origin problem has a specific target but does not block this next stage.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}X@{}}\toprule
+Research level&Final status through R024\\\midrule
+I: mathematical and effective correspondence&Strengthened: original radial QMC, Born--QMC complex envelope, exact force inversion, dynamical common propagation reconstruction and conditional full classical Einstein equations.\\
+II: physical collective law&Classical correspondence completed within the selected framework. Independent justification of common coupling, scaling, derivative class, refoliation and canonical assumptions remains open; quantum predictive completion is the primary task.\\
+III: microscopic origin (Fmicro)&Legacy research route superseded by QMC. Complete microscopic reduction remains unproved; not an active programme or prerequisite.\\
+Quantum predictions&Primary objective: R024 gives exact reduced correlation stress and pure Gaussian entanglement within a supplied Newtonian pair law; distinct physical predictions remain to be calculated. R023's defect is a diagnostic, not a predicted gravitational correction.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Final decisions.} Retain the R019 joint-state and mixture gates, R020 exact force inverse, R021 complete-energy selection and finite-wavelength diagnostic, R022 spatial matrix and charge cancellation, and R023 operational composition and physical constraints. Close the tested single-scalar and positive two-scalar families as complete GR; close the unconstrained indefinite pair as a healthy theory. Do not interpret those restricted failures as universal no-go results. Do not elevate the R023 defect into an extra correction. R024 (Section 12.25) returns to continuous joint-state Born--QMC dynamics on the R023 weak-field baseline. Full quantum field composition and reciprocal backreaction remain open calculations, not prerequisites for studying specified quantum models. Fmicro is legacy. Do not reopen completed classical reconstruction absent a specific inconsistency. No new foundational axiom or changes to Chapters 1--11 are required.
+
+\subsection{Post-R023 decision: develop the quantum correspondence}
+\textbf{Adopted working foundation [C].} Classical dynamical correspondence is completed within R023's assumptions. This means the common propagation coefficients and collective action reproduce the Einstein equations with the common covariant matter action. It does not mean the physical origin of common propagation or exact quantum constraint algebra has been derived. A correspondence theory may be developed and tested at its own level before a deeper reduction is available. Born's statistical correspondence provides the methodological analogy, not a proof of QGD.
+
+\textbf{Primary research programme: R024 and subsequent quantum predictions.} Use the exact QMC and Chapter 10 quantum natural invariants together. In the regular classical branch write the schematic expansion
+\begin{equation*}
+ \sigma_a^{(s)}(\hbar)=\sigma_a^{(s,0)}+\hbar\sigma_a^{(s,1)}+\hbar^2\sigma_a^{(s,2)}+\cdots .
+\end{equation*}
+The order notation is a formal expansion, not a claim that the series converges or that any specific coefficient is nonzero. The classical coefficient is constrained by R021--R023; higher coefficients must follow from the specified quantum dynamics, state and renormalized action. No independent legacy metric derivative term is added.
+\begin{enumerate}
+\item Retain the R023 classical collective sector, Chapter 3 normalization, common matter coupling and the Chapter 11 regular generating machinery as controls.
+\item Compute full quantum-field composition and reciprocal response, using the R023 exact defect to test ordering, projection and regulator effects. Check physical constraints, positivity and the classical limit; retain a consistent quantum law even if the one-particle defect cancels.
+\item Derive the relation of the actual quantum response to the Chapter 10 natural-invariant hierarchy, without duplicating the existing quantum backreaction. Identify which coefficients are determined, which require state data, and which remain undetermined.
+\item Apply the full Born--QMC envelope to phase, current, correlations and mechanical observables. Separate ordinary quantum propagation in the same effective geometry from genuinely different QGD predictions; use independent massive/null probes and joint-state controls. If predictions coincide, report equivalence rather than invent a correction.
+\end{enumerate}
+\textbf{Success criterion.} A specified and internally consistent quantum collective law recovering R023 in its classical regime, yielding an independently calculable quantum response and a quantitative comparison with the appropriate GR-plus-quantum-matter or gravitational effective-field-theory benchmark. A distinctive effect must survive gauge, ordering, state, normalization and ordinary finite-wavelength controls. The legacy Fmicro question is not an active research route. R024 develops the joint-state envelope in Section 12.25; it does not settle the full-field composition problem.
+
+\section{Consolidated verification, provenance and reproducibility}
+\label{sec:qmc-verification}
+All R019--R024 original research records are retained in the companion package, with separate derivations, executable seeded checks, CSV datasets, original verification reports and the cumulative lessons. For the v1.2 consolidation all five primary scripts and the separate R022 Weyl script were rerun in working copies with NumPy/SciPy (and SymPy where required), preserving the original archived results. All assertions passed. Counts include overlapping/grouped checks; their sum is not a count of independent experiments. Finite-parameter asymptotic errors are not floating-point residuals.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l r X@{}}\toprule
+Record&Grouped checks&Principal reproduced result\\\midrule
+R019&3,960&Joint quantum envelope and conditional interaction controls; tidal finite-difference error $1.72\times10^{-9}$.\\
+R020&3,700&Force inverse, Dirac radial bridge, common propagation tomography and nonmetric holdout rejection; max scaled error $4.69\times10^{-14}$.\\
+R021&4,993&849 shell configurations; 20 radial KG waves; composition selection and verified GR mismatch. Shell stationarity $2.62\times10^{-11}$, KG flux $2.37\times10^{-10}$.\\
+R022&14,964&14,114 main checks plus 850 Weyl checks. 600 configurations/1,778 shells; matrix completion. Weyl analytic residual $2.22\times10^{-16}$ and finite difference $3.83\times10^{-10}$.\\
+R023&2,780&160 propagation controls, nonlinear Gowdy, Kasner, FLRW, drift, constrained energy and 400 quantum defect checks. Exact max scaled error $3.78\times10^{-15}$, finite difference $3.57\times10^{-10}$.\\\midrule
+R024&1,607&Gaussian envelope, correlation stress, purity and symplectic evolution; five additional nonlinear holdouts. Maximum absolute analytic error $1.37\times10^{-13}$.\\\midrule
+Total&32,004&All grouped comparisons pass, including explicit restricted failure tests.\\\bottomrule
+\end{tabularx}
+\end{center}
+R021's weak-lensing and R022's finite-compactness PN/lensing comparisons test asymptotic convergence rather than machine precision (maximum recorded scaled differences $0.00191$ and $0.01814$ in the respective lensing comparisons). R022's original record notes a corrected multiplication-precedence issue in the first Ricci implementation; the archived corrected code and the present rerun pass. No new experiment, general nonlinear stability proof, microscopic simulation or quantum anomaly-free gravity theory is claimed.
+
+\textbf{Reproduction.} From each record directory run \texttt{OPENBLAS\_NUM\_THREADS=1 python check.py}; in R022 also run \texttt{python weyl\_check.py}. Compare to the archived \texttt{verification.txt} and \texttt{weyl\_verification.txt}. The updated cumulative \texttt{lessons.md} records this consolidation and the next research gate. Internal primary sources are the complete December Chapters 1--12 v1.1 and the R019, R020, R021, R022 R023 and R024 archives dated 2 December 2026; external established-physics references are listed below as documented in those records. Version 1.4 retains the v1.3 mathematical results, classifies Fmicro as legacy and integrates R024. R024 was rerun separately for this consolidation. Only Chapter 12 is replaced in the complete volume.
+
+\section{R024: Joint Born--QMC mechanics and gravitational entanglement}
+\label{sec:qmc-r024}
+\textbf{Purpose and scope [D/C].} The conditional classical correspondence is complete within R023's selected framework. Return to the quantum--gravitational window of R019: quantum coherence, statistics and mechanical interactions are simultaneously important even in a weak gravitational field. R024 uses ordinary linear joint Schr\"odinger evolution with the Newtonian pair interaction as a controlled weak-field baseline. Neither a new gravitational interaction nor a quantum-field constraint closure is assumed or claimed. Fmicro is a legacy route, preserved for provenance rather than pursued in parallel.
+
+\subsection{Exact marginal momentum balance and correlation stress}
+For two labelled scalar quantum bodies on a node-free patch, write $\Psi(x,y,t)=\sqrt{\rho}\exp(iS/\hbar)$ and $p_A=\partial_xS$. Let $n_A(x)=\int\rho(x,y)\dd y>0$, $f(y|x)=\rho/n_A$, and $\bar p_A=\langle p_A\rangle_f$. Angle brackets denote the conditional average over $y$. The full envelope is
+\begin{equation}
+\mathcal P_A=p_A-\frac{i\hbar}{2}\partial_x\ln n_A-\frac{i\hbar}{2}\partial_x\ln f .
+\end{equation}
+For $H=p_x^2/(2m_A)+p_y^2/(2m_B)+U(x,y,t)$, integrate the exact joint momentum balance over $y$, assuming decay or vanishing boundary momentum flux. Its $x$-momentum flux before integration is $\rho p_A^2/m_A+\hbar^2[(\partial_x\rho)^2/\rho-\partial_x^2\rho]/(4m_A)$. The conditional score has zero mean, $\langle\partial_x\ln f\rangle_f=0$, so the result is
+\begin{equation}
+\boxed{\partial_t(n_A\bar p_A)+\partial_x\left[\frac{n_A\bar p_A^2}{m_A}+\Pi_{\rm marg}+\Pi_{\rm corr}\right]=-n_A\langle\partial_xU\rangle_f,}
+\end{equation}
+where
+\begin{align}
+\Pi_{\rm marg}&=\frac{\hbar^2}{4m_A}\left[\frac{(n_A')^2}{n_A}-n_A''\right],\\
+\Pi_{\rm corr}&=\frac{n_A}{m_A}\left[\operatorname{Var}_f(p_A)+\frac{\hbar^2}{4}\left\langle(\partial_x\ln f)^2\right\rangle_f\right].
+\end{align}
+Using the modulus-square complex variance, the two contributions combine in the exact identity
+\begin{equation}
+\boxed{\Pi_{\rm corr}=\frac{n_A}{m_A}\left\langle|\mathcal P_A-\langle\mathcal P_A\rangle_f|^2\right\rangle_f\geq0.}\label{eq:r024stress}
+\end{equation}
+It vanishes for a factorized pure state. The first contribution is conditional momentum variance; the second is conditional Fisher information. Neither is an extra independent gravitational source. In multiple Cartesian dimensions the corresponding tensor is the real symmetric conditional covariance of complex momentum multiplied by $n_A/m_A$; the Hessian of the marginal density belongs to $\Pi_{\rm marg}$. A mixed quantum state must use the density-operator stress moments, not an ensemble-dependent nonlinear assignment of pure-state quantities. The identity is a reduced mechanical balance, not a universal entanglement witness for arbitrary states.
+
+\subsection{Pure Gaussian entanglement--stress correspondence}
+For a normalized two-mode pure Gaussian (displacements can be removed), let
+\begin{equation}
+\Psi=\mathcal N\exp[-(ax^2+2bxy+dy^2)/2],\qquad Z=A+iB,\quad Z=\begin{pmatrix}a&b\\b&d\end{pmatrix},\quad A>0.
+\end{equation}
+Define $D=\det A>0$. The R019 mixed QMC gradient is $\mathcal B_{AB}=i\hbar b$. The position covariance is $Q=A^{-1}/2$, the position--momentum covariance is $-\hbar QB$, and momentum covariance is $\hbar^2(A+BA^{-1}B)/2$. If $V_A$ is the $(x,p_x)$ reduced covariance, Gaussian purity is $\mu_A=\hbar/(2\sqrt{\det V_A})$ (see the established Gaussian formalism \cite{gaussian}). Evaluation gives
+\begin{equation}
+\boxed{\mu_A=\sqrt{\frac{D}{A_{xx}A_{yy}+B_{xy}^2}},\qquad \mu_A^{-2}-1=\frac{|\mathcal B_{AB}|^2}{\hbar^2D}.}
+\end{equation}
+The conditional variance of $y$ at fixed $x$ is $1/(2A_{yy})$, hence $\Pi_{\rm corr}/n_A=\hbar^2|b|^2/(2m_A A_{yy})$. With $\operatorname{Var}(x)=A_{yy}/(2D)$,
+\begin{equation}
+\boxed{\mu_A^{-2}-1=\frac{4m_A\operatorname{Var}(x)}{\hbar^2}\frac{\Pi_{\rm corr}}{n_A}.}\label{eq:r024purity}
+\end{equation}
+This links phase and amplitude cross-gradients, mechanical stress and reduced purity exactly on the pure Gaussian domain. Both phase and statistical parts of $\mathcal B$ can encode entanglement. The novelty of the research record is their use in the QMC programme, not a claim of priority for Gaussian purity or conditional stress identities.
+
+\subsection{Continuous gravitational tidal evolution}
+Two equal masses $m$ in ideal harmonic traps of angular frequency $\omega$ are separated by $d$ along the line of centres. External forces compensate initial linear attraction. The supplied potential $-G_Nm^2/(d+y-x)$, through quadratic order and after subtraction of constant and linear terms, gives
+\begin{equation}
+H=\frac{p_x^2+p_y^2}{2m}+\frac{m\omega^2}{2}(x^2+y^2)-\frac{G_Nm^2}{d^3}(y-x)^2.
+\end{equation}
+Define $\ell=\sqrt{\hbar/(m\omega)}$, $\eta=\ell/d$, $\tau=\omega t$, $\lambda_G=4G_Nm/(\omega^2d^3)$ and $w=\sqrt{1-\lambda_G}$. For $0\leq\lambda_G<1$, the normal modes have frequencies $\omega$ and $w\omega$. In dimensionless positions $X=x/\ell,Y=y/\ell$, start with the product of the uncoupled ground states. The complex widths in normal coordinates are
+\begin{equation}
+z_+=1,\qquad z_-=\frac{\cos(w\tau)+iw\sin(w\tau)}{\cos(w\tau)+i\sin(w\tau)/w},\qquad b=\frac{1-z_-}{2\ell^2}.
+\end{equation}
+The exact purity is
+\begin{equation}
+\boxed{\mu_A(t)=\left[1+\frac{\lambda_G^2}{4(1-\lambda_G)}\sin^2(w\omega t)\right]^{-1/2}.}
+\end{equation}
+The fraction of $\mu_A^{-2}-1$ carried by the statistical gradient (the real part of $b$, equivalently the imaginary part of $\mathcal B$), whenever the total is nonzero, is
+\begin{equation}
+f_{\rm stat}=\frac{\sin^2(w\tau)}{\sin^2(w\tau)+w^2\cos^2(w\tau)},\qquad f_{\rm mech}=1-f_{\rm stat}.
+\end{equation}
+At early time the mixed phase dominates. At $t_*=\pi/(2w\omega)$ the mixed phase gradient vanishes but the probability cross-gradient and entanglement persist. At half the relative-mode period the state factorizes in this quadratic model. The split into phase and statistical contributions refers to the specified position representation, not an invariant division of entanglement under arbitrary local canonical transformations.
+\begin{center}\small
+\begin{tabular}{rrr}\toprule
+$\lambda_G$&$\mu_A(t_*)$&$1-\mu_A(t_*)$\\\midrule
+0.10&0.998614&0.001386\\
+0.50&0.942809&0.057191\\
+0.75&0.800000&0.200000\\
+0.90&0.574960&0.425040\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Physical scale.} Compactness $G_Nm/(c^2d)$ is independent of the relative importance of quantum kinetic and Newtonian interaction energy, characterized for comparable masses on scale $L$ by $G_Nm^3 L/\hbar^2$. For the ideal illustration $m=10^{-14}\,\mathrm{kg}$, $d=10\,\mu\mathrm m$, $\lambda_G=0.5$, the required $\omega=7.30715\times10^{-5}\,\mathrm{s}^{-1}$, $\ell=12.0134\,\mathrm{nm}$, $\eta=0.00120134$, $t_*=30400.94\,\mathrm s$ (8.44 hours), and compactness is $7.42616\times10^{-37}$. This is a scale demonstration, not an experimental feasibility assessment; finite body sizes, trap preparation, environment and coherence must be controlled.
+
+\subsection{Nonquadratic holdout and numerical verification}
+In dimensionless relative position $q_-=(Y-X)/\sqrt2$, after subtracting constant and linear terms the full Newtonian potential on the localized patch is
+\begin{equation}
+V(q_-)=\frac{q_-^2}{2}-\frac{\lambda_G q_-^2}{2(1+\sqrt2\eta q_-)}.
+\end{equation}
+The split-operator evolution uses a denominator floor of $1/2$ outside the localized patch (not a global point-collision model), domain $[-18,18)$, two relative grids of 1024 and 2048 points, maximum time steps 0.004 and 0.002, and direct reduced density-matrix quadrature on a $321\times321$ position grid. For $\lambda_G=0.5$ and $\tau=\pi/(2\sqrt{1-\lambda_G})$:
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+$\eta$&Fine purity&Difference from tidal&Refinement difference\\\midrule
+0&0.94280896&$-7.86\times10^{-8}$&$2.36\times10^{-7}$\\
+0.001&0.94280674&$-2.30\times10^{-6}$&$2.36\times10^{-7}$\\
+0.003&0.94278898&$-2.01\times10^{-5}$&$2.36\times10^{-7}$\\
+0.010&0.94258615&$-2.23\times10^{-4}$&$2.36\times10^{-7}$\\
+0.020&0.94190716&$-9.02\times10^{-4}$&$2.35\times10^{-7}$\\\bottomrule
+\end{tabular}
+\end{center}
+The largest final probability in the capped region was $2.63\times10^{-30}$ and the largest edge probability $1.08\times10^{-28}$. These are final-time diagnostics, not rigorous bounds on cap dependence or all-time probability. The $\eta=0$ difference is numerical; finite-$\eta$ differences are ordinary nonquadratic Newtonian dynamics, not a new QGD effect. All 300 random Gaussian comparisons, 300 stress decompositions, 300 purity--stress comparisons and 707 symplectic evolution comparisons passed (maximum absolute analytical discrepancy $1.37\times10^{-13}$). All five nonlinear two-resolution checks passed. The v1.4 rerun reproduced the archived log and CSVs exactly; no new independent experiment is claimed. See the R024 README, script, CSVs and verification report.
+
+\subsection{Decision and next physical test}
+R024 establishes an exact conditional complex-momentum variance contribution to reduced mechanical stress and a quantitative relation to pure Gaussian entanglement. It completes the return to continuous joint Born--QMC evolution in a specified Newtonian model. It does not calculate the backreaction of quantum correlations on the common propagation field, establish a distinct QGD prediction, or resolve the R023 full-field quantum composition diagnostic. In particular, adding Eq.~\eqref{eq:r024stress} as a separate stress on top of the full quantum matter stress would double count it. The next physical target is to compute the complete reciprocal response of joint states, using Chapter 10's causal response and noise kernels and the regular Chapter 11 lift; compare equal mean-source states with different stress correlations against both mean-source and matched joint quantum gravitational effective dynamics. Use physical observables, preserve mixture independence and conservation, and report equivalence if the comparator agrees. The R023 classical correspondence remains the working foundation. Do not reopen Fmicro.
+
+\begingroup\small
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{gaussian} Gaussian-state background reference retained in R024, \url{https://arxiv.org/abs/quant-ph/0502057}. 
+\bibitem{born} M. Born, \emph{The Statistical Interpretation of Quantum Mechanics}, Nobel Lecture, 11 December 1954. \url{https://www.nobelprize.org/uploads/2018/06/born-lecture.pdf}.
+\bibitem{complex} \emph{Uncertainty Relations in the Madelung Picture}, Entropy (2022). \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8775096/}. See the discussion of complex momentum, probability density and phase.
+\bibitem{hall} M. J. W. Hall and M. Reginatto, \emph{Schr\"odinger equation from an exact uncertainty principle}, J. Phys. A 35 (2002). \url{https://doi.org/10.1088/0305-4470/35/14/310}.
+\bibitem{giulini} D. Giulini and A. Gro\ss ardt, \emph{The Schr\"odinger--Newton equation and its foundations}, New J. Phys. 16, 115007 (2014). \url{https://doi.org/10.1088/1367-2630/16/11/115007}.
+\bibitem{bose} S. Bose et al., \emph{Spin Entanglement Witness for Quantum Gravity}, Phys. Rev. Lett. 119, 240401 (2017). \url{https://doi.org/10.1103/PhysRevLett.119.240401}.
+\bibitem{marletto} C. Marletto and V. Vedral, \emph{Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity}, Phys. Rev. Lett. 119, 240402 (2017). \url{https://doi.org/10.1103/PhysRevLett.119.240402}.
+
+\bibitem{exponential} P. Boonserm et al., \emph{Exponential metric}, Phys. Rev. D 98, 084048 (2018). \url{https://doi.org/10.1103/PhysRevD.98.084048}.
+\bibitem{staticvac} K. Tenenblat and P. Winternitz, \emph{Reduction of the n-dimensional static vacuum Einstein equation and generalized Schwarzschild solutions}. \url{https://doi.org/10.1016/j.jmaa.2018.09.042}.
+\bibitem{hkt} S. A. Hojman, K. Kucha\v r and C. Teitelboim, \emph{Geometrodynamics Regained}, Annals of Physics 96 (1976). \url{https://inspirehep.net/literature/113155}.
+\bibitem{adm} \emph{Introduction to the ADM formalism}, arXiv:2210.10103. \url{https://arxiv.org/abs/2210.10103}.
+\bibitem{loll} R. Loll and L. Pires, \emph{Role of the extra coupling in the kinetic term in Ho\v rava--Lifshitz gravity}, Phys. Rev. D 90, 124050 (2014). \url{https://doi.org/10.1103/PhysRevD.90.124050}.
+\bibitem{gowdy} H. Ringstr\"om, \emph{Cosmic Censorship for Gowdy Spacetimes}, Living Reviews in Relativity (2010). \url{https://doi.org/10.12942/lrr-2010-2}.
+\end{thebibliography}
+\endgroup
+\begin{center}\color{navy}\large\itshape
+Read the wave statistically, read its dynamics mechanically, and investigate the collective propagation law physically.\\[5pt]
+Matter shapes the collective wave; the collective wave governs motion. Gravity is the mechanical expression of this quantum relationship.
+\end{center}
+
+\end{document}

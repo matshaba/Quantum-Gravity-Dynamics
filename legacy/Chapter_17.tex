@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+rsfs.map}\fi
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,array,mathrsfs,microtype,fancyhdr,graphicx}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{QGD | Chapter 17}\rhead{Classical spinorial dynamics v1.0}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\renewcommand{\thesection}{17.\arabic{section}}\numberwithin{equation}{section}
+\newcommand{\vv}{\operatorname{vec}}\newcommand{\sy}{\operatorname{sym}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\PS}{\boldsymbol\Psi_G}\newcommand{\Jd}{\mathsf J}\renewcommand{\AA}{\mathsf A}\newcommand{\ZZ}{\mathsf Z}
+\begin{document}
+\begin{center}
+{\Large\bfseries QUANTUM GRAVITY DYNAMICS}\\[6pt]
+{\LARGE\bfseries Chapter 17: Classical Spinorial Dynamics}\\[5pt]
+{\large From a nonlinear Cauchy equation to reciprocal two-body evolution}\\[8pt]
+Version 1.0 \quad 7 December 2026
+\end{center}
+\noindent\textbf{Adoption and scope.} This chapter consolidates R042--R047 and records the R048 extension to a local, genuine spinor-coordinate evolution. Chapters 1--16 are not revised. Both Chapter 14 gravitational equations, Chapter 12 QMC, Chapter 15 canonical structure and Chapter 16 interacting effective system remain in force. The present result is the \emph{classical GR-normalized} regular branch: an explicit initial-value law, tested vacuum, scalar and smooth dust evolutions, a horizon-crossing strong-field test, linear gravitational radiation, and a comparable-mass head-on evolution. The new spinorial formulation encodes physical momentum and harmonic gauge velocities in different phase directions of the actual fixed-ray Dirac spinors. This is not a quantum Hamiltonian, a microscopic derivation of gravity, a general-purpose numerical relativity implementation, or an exact closed-form two-body solution. The finite causal quantum response of R041 is retained as a restricted research supplement; arbitrary curved quantum closure remains open.
+
+\section{Founding field variables and the classical limit}
+The original Chapter 1 construction and the QMC of Chapter 12 are retained:
+\begin{equation}
+\Psi_G=\frac{\alpha_G}{r}\begin{pmatrix}I&-R_f\\R_f&I\end{pmatrix}
+\begin{pmatrix}\psi_0e^{-iS_+/\hbar}\\\psi_1e^{-iS_+/\hbar}\\\psi_2e^{iS_-/\hbar}\\\psi_3e^{iS_-/\hbar}\end{pmatrix},\qquad
+\boldsymbol{\mathcal P}=\nabla S-\frac{i\hbar}{2}\nabla\ln\rho .
+\end{equation}
+The full founding master metric, with fixed reference coframe and historical derivative slot, is
+\begin{equation}
+\boxed{g_{\mu\nu}=T^a{}_{\mu}T^b{}_{\nu}\left[\eta_{ab}-\sum_s\varepsilon_s\sigma_a^{(s)}\sigma_b^{(s)}-\lambda\mathcal Q_{ab}\right]},\qquad
+\sigma_a^{(s)}=\bar\Psi_s\gamma_a\Psi_s .
+\end{equation}
+The operative quantum convolution of Chapter 10 replaces the dyad product by
+\begin{equation}
+\sigma_a^{(s)}\sigma_b^{(s)}(\hbar)=\sum_{n\ge0}\hbar^n\sum_{k=0}^n\sigma_{a,k}^{(s)}\sigma_{b,n-k}^{(s)} .
+\end{equation}
+Neither the historical slot nor the operative series is deleted. In the tested classical branch, $\lambda\mathcal Q$ and quantum corrections are inactive, $T^a{}_{\mu}=\delta^a{}_{\mu}$, signature $(-+++)$, units $G=c=1$ unless displayed explicitly. The reference coframe is not the physical matter tetrad. The geometry is effective. $F_{\rm micro}$ is legacy, not an additional operative source law. The two gravitational forms of Chapter 14 remain
+\begin{align}
+\left(G^{ab}[g(\PS)]+\Lambda g^{ab}+\sum_{n\ge1}\hbar^n\mathcal H_{(n)}^{ab}\right)\sigma_b^{(s)}\gamma_a\Psi_s
+&=\frac{8\pi G}{c^4}T^{ab}_{\rm cl}\sigma_b^{(s)}\gamma_a\Psi_s,\\
+\boxed{i\kappa\partial_t\Psi_s=\widehat H_{0,s}\Psi_s+\mathcal N_s[\PS]-s_s\sqrt{-g}\,T^{ab}\sigma_b^{(s)}\Gamma_a\Psi_s.}
+\end{align}
+The first has GR correspondence on regular generating sectors; the second is the guiding spinorial architecture. Below we construct a closed \emph{classical realization} in a chosen gauge and chart, not independent bare operators for the general quantum equation.
+
+\section{A regular signed spinor chart}
+Choose ten actual normalized four-component spinors $u_l$ whose current covectors are $w_l=(-1,v_l)$, with $v_l=0,\pm e_i/3,(e_i+e_j)/3$ ($i<j$). A convenient realization uses a fixed two-spinor $\chi=(1,0)^T$, $b_l=\sqrt{1-|v_l|^2}$, and Pauli matrices $\bm\sigma$:
+\begin{equation}
+u_l=\begin{pmatrix}\sqrt{(1+b_l)/2}\,\chi\\ (\bm\sigma\cdot v_l)\chi/\sqrt{2(1+b_l)}\end{pmatrix}.
+\end{equation}
+The ten columns $D_{Il}=\vv(w_lw_l^T)_I$ form an invertible real matrix (upper triangle coordinates). Introduce a positive- and negative-sign ray for each column, $\Psi_{l\pm}=\sqrt{n_{l\pm}}e^{i\theta_{l\pm}}u_l$, and set
+\begin{equation}
+\boxed{n_{l,+}n_{l,-}=a_l/2,\quad r_l=\ln(n_{l,+}/n_{l,-}),\quad
+n_{l\pm}=\sqrt{a_l/2}\,e^{\pm r_l/2}.}
+\end{equation}
+Thus $\vv(g-\eta)=D(a\odot\sinh r)$, with $\Jd=D\operatorname{diag}(a\odot\cosh r)$ and inverse $r=\operatorname{arsinh}(D^{-1}\vv(g-\eta)/a)$. The positive anchor $a$ is a representation choice, not a gravitational coupling. Restrict to regular Lorentzian metrics with positive spatial metric and lapse. This is an algebraic generating section, not microscopic selection of wavefunctions or a global spin structure.
+
+The lower-case coordinate $r_l$ here is a density ratio, not a separation or radius. Define normal velocity $P_l=-n^a\partial_a r_l$ and spatial derivatives $W_{il}=\partial_i r_l$. They are not the six physical ADM momenta. The metric variables $U=(g,\Pi,\Phi_i)$ and exact local chart map $\mathcal P$ are
+\begin{equation}
+U=\mathcal P(r,P,W_i)=(g,\sy(\Jd P),\sy(\Jd W_i)),\qquad M=D\mathcal P .
+\end{equation}
+The full $M$ is block lower triangular: diagonal blocks $\Jd$, lower-left blocks $D\operatorname{diag}(a\sinh r\odot P)$ or $D\operatorname{diag}(a\sinh r\odot W_i)$. The nonlinear lower-left blocks cannot be dropped. On a smooth regular bounded chart, positivity of a metric symmetrizer transfers by $M^THM$ from a symmetric-hyperbolic formulation. This supplies a local physical Cauchy construction subject to constraints, gauge and compatible hyperbolic matter. It is not a global existence or finite-grid stability theorem.
+
+\section{Exact classical nonlinear evolution}
+Use the generalized harmonic (GH) first-order metric equations of Lindblom et al. \cite{GH}, here with $H_a=0$. The total stress is determined by the chosen classical matter action, conserved on its solutions. Define $g$-dependent lapse $N$, shift $\beta$, inverse spatial metric $\gamma^{ij}$, normal $n^a=(1,-\beta^i)/N$, $C_a=g^{bc}\Gamma_{abc}$, $C_{iab}=\partial_i g_{ab}-\Phi_{iab}$ and $\tau_{ab}=T_{ab}-g_{ab}T/2$ (with $T=g^{ab}T_{ab}$). In geometric units and with $\Lambda=0$ the actual R046 bulk law is
+\begin{align}
+\dot g_{ab}&=(1+\gamma_1)\beta^i\partial_i g_{ab}-N\Pi_{ab}-\gamma_1\beta^i\Phi_{iab},\\
+\dot\Pi_{ab}&=\beta^i\partial_i\Pi_{ab}-N\gamma^{ij}\partial_i\Phi_{jab}+\gamma_1\gamma_2\beta^i C_{iab}\notag\\
+&\quad+2Ng^{cd}(\gamma^{ij}\Phi_{ica}\Phi_{jdb}-\Pi_{ca}\Pi_{db}-g^{ef}\Gamma_{ace}\Gamma_{bdf})\notag\\
+&\quad-\tfrac N2 n^cn^d\Pi_{cd}\Pi_{ab}-Nn^c\Pi_{ci}\gamma^{ij}\Phi_{jab}\notag\\
+&\quad+N\gamma_0(n_a C_b+n_b C_a-g_{ab}n^cC_c)-16\pi N\tau_{ab},\\
+\dot\Phi_{iab}&=\beta^j\partial_j\Phi_{iab}-N\partial_i\Pi_{ab}+N\gamma_2 C_{iab}\notag\\
+&\quad+\tfrac N2 n^cn^d\Phi_{icd}\Pi_{ab}+N\gamma^{jk}n^c\Phi_{ijc}\Phi_{kab} .
+\end{align}
+The damping parameters are numerical/gauge choices, not new gravitational constants; $\Gamma_{abc}$ formed from declared first jets. A cosmological source adds its normalized trace-reversed contribution; derivatives of a nonzero prescribed harmonic source must be included in the GH generator. The physical constraints in positive extrinsic-curvature convention are
+\begin{align}
+\mathscr C&=R^{(3)}+K^2-K_{ij}K^{ij}-16\pi\rho-2\Lambda=0,\\
+\mathscr D_i&=D_j(K^j{}_i-\delta_i^j K)+8\pi j_i=0,
+\end{align}
+where $\rho=T_{nn}$ and $j_i=-T_{in}$. On the Einstein--matter solutions the harmonic subsidiary equation and definition/curl conditions ensure equivalence. With matter source $\mathcal S=(0,-16\pi N\tau,0)$ write $\dot U=F_{\rm GH}(U)-A_{\rm GH}^i(U)\partial_i U+\mathcal S$. The exact R046--047 chart evolution is
+\begin{equation}
+\dot Y=M^{-1}\left[F_{\rm GH}(U)-A_{\rm GH}^i(U)M\partial_iY+\mathcal S\right],\quad Y=(r,P,W_i).
+\end{equation}
+This is a classical implementation formula, not our preferred final notation. The next section removes its auxiliary state from the physical Cauchy equation using the Chapter 15 dyadic canonical relation.
+
+\section{An explicit spinorial Cauchy state (R048)}
+\subsection{Six physical momenta and four gauge velocities in the phases}
+Define $\pi^{ij}=\sqrt{\gamma}(K^{ij}-\gamma^{ij}K)/(16\pi)$ in the conventions above. Let $p_I$ be its six dual spatial symmetric coordinates, with off-diagonal entries doubled so that $p^T\dd q=\pi^{ij}\dd\gamma_{ij}$. With $q=\vv(\gamma)$ (spatial components), the geometric differential is
+\begin{equation}
+\AA_{Is}=2s_s n_s D^{\rm sp}_{Is},\qquad s_s=-\varepsilon_s,\qquad \operatorname{rank}\AA=6.
+\end{equation}
+Here $s_s=+1$ and $-1$ for the two members of each pair. $\AA$ is the spatial dyad differential, distinct from $\Jd$ and $M$. Chapter 15 established $\vartheta=\kappa\theta=\AA^Tp$ as a canonical phase section. R048 extends it without perturbing the physical canonical one-form.
+
+For any four distinct pairs, define four normalized vectors $z_\alpha$ with nonzero entries only on their respective paired slots $l\pm$:
+\begin{equation}
+(z_{\alpha,l+},z_{\alpha,l-})=\frac{(n_{l,-},n_{l,+})}{\sqrt{n_{l,+}^2+n_{l,-}^2}},\qquad \ZZ=(z_0,z_1,z_2,z_3).
+\end{equation}
+Their spatial and full metric density differentials annihilate them; $\AA\ZZ=0$, $\ZZ^T\ZZ=I_4$. Moreover, on the fixed-anchor section $z_\alpha^T\dd n=0$ because $\dd n_{l\pm}=\pm n_{l\pm}\dd r_l/2$. Encode four auxiliary gauge normal velocities $\zeta_\alpha=\ell_\theta\Pi_{0\alpha}$ with an arbitrary nonzero conversion scale $\ell_\theta$ supplying the dimensions of $\vartheta$. The extended phase choice is
+\begin{equation}
+\boxed{\vartheta=\AA^Tp+\ZZ\zeta,\qquad
+p=(\AA\AA^T)^{-1}\AA\vartheta,\qquad \zeta=\ZZ^T\vartheta .}
+\end{equation}
+This separates physical ADM data from coordinate velocities. These four phase directions do not supply four physical gravitational modes. The physical canonical potential is still
+\begin{equation}
+-\kappa n^T\dd\theta=\vartheta^T\dd n-\dd(n^T\vartheta)=p^T\dd q-\dd(n^T\vartheta).
+\end{equation}
+Thus the added gauge information is invisible to the constrained symplectic two-form. No independent Berry curvature or quantum bracket is postulated. Phases must be locally unwrapped; using principal angles is valid only as long as the solution remains in a chosen interval. $\ell_\theta$ and $\kappa$ are convention scales here.
+
+\subsection{Reconstruct the whole Cauchy state from the spinors}
+The actual spinors $\Psi_{l\pm}=\sqrt{n_{l\pm}}e^{i\theta_{l\pm}}u_l$ determine $g$ from their signed dyads and $p,\zeta$ from their unwrapped phases. No additional independent $r$ is necessary. On the derivative-constraint surface use $\Phi_i=\partial_i g[\PS]$. Define
+\begin{equation}
+L_{ij}=\gamma_{jk}\partial_i\beta^k=\Phi_{i,0j}-\Phi_{i,jk}\beta^k,
+\qquad K_{ij}=\frac{16\pi}{\sqrt\gamma}\left(\gamma_{ik}\pi^{kl}\gamma_{lj}-\tfrac12\gamma_{ij}\gamma_{kl}\pi^{kl}\right).
+\end{equation}
+Then
+\begin{equation}
+\boxed{\Pi_{0\alpha}=\zeta_\alpha/\ell_\theta,\qquad
+\Pi_{ij}=-2K_{ij}-\frac{L_{ij}+L_{ji}}{N}.}
+\end{equation}
+This follows directly from $K=(\dot\gamma-\mathcal L_\beta\gamma)/(2N)$ and $\dot g=-N\Pi+\beta^i\Phi_i$. Thus $U=\mathcal U[\PS]$ is an explicit local reconstruction that uses at most first spatial derivatives. All ten metric amplitudes and ten time-derivative components are represented by the actual complex spinors, with algebraic phase and amplitude constraints, not ten extra physical gauge modes. At prescribed fixed ray orientations the map is invertible on its image, up to the chosen phase chart. Off the derivative-constraint surface the independent forty derivative auxiliaries of the GH system cannot be discarded.
+
+\subsection{The preferred spinorial equation}
+Differentiate this exact phase section. Write $V_l=\dot r_l$, obtained from $\dot g$ through $\Jd^{-1}$, and define the phase variation for any metric jet tangent $\delta U$ by
+\begin{equation}
+\mathcal B[\delta U]= (\delta\AA)^Tp+\AA^T\delta p+(\delta\ZZ)\zeta+\ZZ\delta\zeta .
+\end{equation}
+All differentials are explicit algebraic differentiations: $\delta n_{l\pm}=\pm n_{l\pm}(\Jd^{-1}\vv\delta g)_l/2$, $\delta\AA_{Is}=2s_sD^{\rm sp}_{Is}\delta n_s$, $\delta\zeta_\alpha=\ell_\theta\delta\Pi_{0\alpha}$, $\delta p$ by differentiating the ADM definition above. The normalized pair vectors supply $\delta z=(I-zz^T)\delta(n_-,n_+)/\sqrt{n_-^2+n_+^2}$. No unknown canonical coefficient has been introduced. Split the metric evolution $\mathcal V=\mathcal V_G+\mathcal V_m$ into the explicit GH vacuum operator and the trace-reversed stress source; on the constraint surface $\dot\Phi_i=\partial_i\dot g$. Then differentiation of $\Psi_s=\sqrt{n_s}e^{i\vartheta_s/\kappa}u_s$ gives
+\begin{equation}
+\boxed{\begin{aligned}
+i\kappa\partial_t\Psi_s&=\widehat{\mathcal H}_{G,s}[\PS]\Psi_s+\widehat{\mathcal I}_{G,s}[\PS,T]\Psi_s,\\
+\widehat{\mathcal H}_{G,l\pm}&=\pm\frac{i\kappa}{4}(\Jd^{-1}\vv\mathcal V_{G,g})_l-\mathcal B_{l\pm}[\mathcal V_G],\\
+\widehat{\mathcal I}_{G,s}&=-\mathcal B_s[\mathcal V_m].
+\end{aligned}}
+\label{eq:preferred}
+\end{equation}
+The operators are nonlinear spatial differential functionals of the original spinors, not independent linear quantum Hamiltonians. They are evaluated by the explicit reconstruction $\mathcal U[\PS]$ and equations of section 17.3. Their multiplication by $\Psi_s$ is legitimate on the fixed-ray chart; the equation is first order in time and involves spatial derivatives through GH evolution. Unlike a mere relabeling of $Y$, the left hand side here is the actual spinor. The spinors alone with their spatial dependence and unwrapped phase, gauge and constraint conditions encode classical Cauchy data. No independent second-time initial condition for $\Psi_s$ is needed. The matter state has its own evolution and remains required.
+
+\subsection{Explicit reciprocal stress term}
+At fixed $g,\Phi$, $\mathcal V_m=(0,S_\Pi,0)$, $S_{\Pi ab}=-16\pi N\tau_{ab}$. Consequently no spinorial amplitude is directly sourced at that instant; matter drives the phase/velocity. Define
+\begin{equation}
+\delta\pi_m^{ij}=\frac{N\sqrt\gamma}{2}\big(\gamma^{ik}\tau_{kl}\gamma^{lj}-\gamma^{ij}\gamma^{kl}\tau_{kl}\big),\qquad
+\delta p_m=\vv_{\rm dual}(\delta\pi_m),\quad \delta\zeta_m=\ell_\theta S_{\Pi,0\alpha}.
+\end{equation}
+The exact source in (\ref{eq:preferred}) is
+\begin{equation}
+\boxed{\widehat{\mathcal I}_{G,s}[\PS,T]\Psi_s=-\big(\AA^T\delta p_m+\ZZ\delta\zeta_m\big)_s\Psi_s.}
+\end{equation}
+It is real multiplication in this fixed phase chart, and includes the physical stress and gauge-source contributions. This is the source split of the specified trace-reversed GH reduction; it should not be identified term by term with the off-constraint ADM matter variation or the original Chapter 14 unprojected Dirac-matrix source. Their physical dynamics agree on the regular constrained GR branch. The $i\kappa$ form reflects the complex phase/amplitude representation and inherited canonical one-form, not a claim of unitarity in an unconstrained spinor Hilbert space. A different chart can use the unrestricted orientation cotangent lift of Chapter 15; arbitrary polarization modes still cannot be declared gauge under a bare Berry form.
+
+\section{Classical tests: R042--R046}
+The preceding derivations have been executed on the following distinct branches. All numbers refer to actual archived checks, not error bounds on a generic solution.
+\begin{center}\small
+\begin{tabular}{p{.20\linewidth}p{.43\linewidth}p{.26\linewidth}}\toprule
+Record & Test & Selected measured result\\\midrule
+R042 & Nonlinear constrained density/phase Gowdy evolution; regular symbol transformation & $H=9.73\times10^{-8}$ at $N=64$; symbol speed error $3.22\times10^{-15}$\\
+R043 & Full 3+1 scalar-coupled harmonic metric/ratio evolution on compact slice & independent Ricci-source $1.17\times10^{-9}$; stress Ward $4.54\times10^{-11}$\\
+R044 & Moving Schwarzschild fully harmonic horizon-crossing evolution with analytic boundary data & final metric error $3.68\times10^{-5}$; outward light rate negative inside horizon\\
+R045 & Physical linear odd-parity radiation through Schwarzschild horizon, radial excision & extracted $M\omega=.37282747-.08889333i$; definition constraint $3.99\times10^{-15}$\\
+R046 & Independent axial tensor evolution, nonlinear full GH chart pullback & observer difference $1.30\times10^{-8}$; gauge-wave jet error $1.62\times10^{-9}$\\\bottomrule
+\end{tabular}\end{center}
+R045 uses the covariant Regge--Wheeler sector \cite{MP}; its inner characteristic speeds point out of the radial domain. Its finite-radius outgoing asymptotic condition reduced reflected observer error by $92.97$ in the tested case. R046 evolves the axial metric components and curl rather than reusing the scalar master RHS, with discrete Gauss constraint $1.84\times10^{-13}$. These are genuine linear radiative tests, not arbitrary nonlinear 3+1 black-hole evolution. The R046 full linear GH slab constraint correction improved harmonic residual by about $758$ relative to freezing all incoming fields, but its auxiliary definition residual did not sufficiently converge. Two q-only alternatives preserve the discrete definition constraint yet retain larger harmonic/momentum error. Thus the continuum characteristic transformation is explicit, but a general nonlinear constraint-preserving finite-domain boundary implementation remains outstanding. No small metric-lift error alone proves physical evolution accuracy.
+
+\section{Reciprocal comparable-mass evolution (R047)}
+Take two smooth pressureless matter labels with conformal Gaussian density $\tilde\rho_A=m e^{-r_A^2/s^2}/(\pi^{3/2}s^3)$, $m=.08$, $s=.8$, separation $d=5$. Exact regular time-symmetric continuum initial data are
+\begin{equation}
+\psi=1+\sum_{A=1}^2\frac{m\operatorname{erf}(r_A/s)}{2r_A},\quad \gamma_{ij}=\psi^4\delta_{ij},\quad K_{ij}=0,\quad \rho_A=\psi^{-5}\tilde\rho_A .
+\end{equation}
+Since $\Delta\psi=-2\pi\sum\tilde\rho_A$, the Hamiltonian constraint is exact, and momentum constraint is zero. Initially $N=2/\psi-1$, $\beta=0$, $\dot g_{0i}=-N^2(\partial_i\ln N+2\partial_i\ln\psi)$ enforce harmonic coordinates. The initial data are not later supplied to the interior evolution.
+
+Let $p_i^{\rm m}$ denote dust momentum per unit rest mass, not the geometric six-vector $p$. For $W=\sqrt{1+\gamma^{ij}p_i^{\rm m}p_j^{\rm m}}$, $v^i=N\gamma^{ij}p_j^{\rm m}/W-\beta^i$, and $B_A=\sqrt\gamma W\rho_A$, the coupled equations are
+\begin{equation}
+\boxed{\begin{aligned}
+\partial_t B_A&=-\partial_i(B_Av^i),\\
+(\partial_t+v^j\partial_j)p_i^{\rm m}&=\frac{u^au^b}{2u^0}\partial_i g_{ab}[\PS],\\
+T_{ab}&=\frac{\sum_A B_A}{\sqrt\gamma W}u_a u_b,\qquad u^0=W/N,\quad u^i=u^0v^i .
+\end{aligned}}
+\end{equation}
+The force is the Chapter 14 exact tensorial canonical mechanical force; in the slow, static weak-field limit $F_i=mc^2\partial_i f/2$, QMC recovers the original scalar expression $imc^2 f(\mathcal P_{2i}-\mathcal P_{0i})/\hbar$ on its selected component chart. The evolving stress reciprocally enters gravitational phase/metric evolution. Both bodies and the field evolve, unlike a fitted central-force model. Axisymmetric Cartesian symmetry derivatives \cite{Cartoon}, fourth-order centred spatial differences and RK4 were used, with frozen far exterior and diagnostics prior to causal boundary contact. The matter model has two weakly overlapping diffuse density labels and one smooth dust velocity. It is applicable only before shell crossing and is not a stable compact binary or orbit.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$h$ & $\max|\mathscr C|$ & $\max|\mathscr D|$ & $\max|C|$ & $\max|C_i|$ & $\Delta d(t=1.4)$\\\midrule
+.5 & .1457 & .01039 & .06107 & .02212 & $-.00451951$\\
+.4 & .07411 & .006366 & .02599 & .01711 & $-.00450901$\\
+.25 & .01539 & .002029 & .004244 & .003544 & $-.00450245$\\
+1/6 & .003333 & .0005160 & .0008393 & .0007675 & $-.00450229$\\
+.125 & .001087 & .0001856 & .0002607 & .0002627 & $-.00450266$\\\bottomrule
+\end{tabular}\end{center}
+Finest direct metric GH comparison $\Delta d=-.004502471873$ versus QGD $-.004502663496$, difference $1.916\times10^{-7}$, $0.00426\%$ of the displacement; maximum metric/jet mismatch $2.823\times10^{-4}$. Both codes use the same physical equation, separate variable evolutions. The independent Ricci-source residual at $h=1/6$ is .01134 (source scale .4043), decreasing from .03808 at $h=.25$; centroid accuracy is not a pointwise field accuracy bound. Finest baryon drift $2.381\times10^{-5}$; signed spinor metric and phase-momentum encoding errors $5.51\times10^{-14}$ and $1.29\times10^{-19}$. Coarse grids exhibit small negative density tails, so the scheme is not positivity-preserving. Direct metric runtime 66.89s and ratio runtime 75.88s at finest matched resolution; no performance advantage.
+
+\begin{figure}[ht]\centering\includegraphics[width=.94\linewidth]{QGD_R047_Binary_Comparison.png}\caption{Actual R047 coordinate centroid approach and gravitational constraint convergence. Five resolution levels, plus independent Newtonian Euler--Poisson reference. Not an invariant relativistic observable or compact-body inspiral.}\end{figure}
+Exact Newtonian initial acceleration of two Gaussian masses is $a_N=m d^{-2}[\operatorname{erf}(z)-2ze^{-z^2}/\sqrt\pi]$, $z=d/(\sqrt{2}s)$. The chosen harmonic coordinate initial relativistic acceleration is $a_x=2N^2\psi^{-4}\partial_x\ln\psi$. Weighted acceleration ratios at $m=.08,.02,.005,.001$ are $.68847,.90989,.97665,.99535$. Independently evolved matched-baryon Euler--Poisson separation change at $m=.08$ is $-.00659703$. At $m=.005$ full coupled displacement ratio QGD/Newton is $.96790$. These are coordinate and mass-convention comparisons, not new physical measurements. The weak-field correspondence is recovered as expected.
+
+\section{Spinor-only evolution checks (R048)}
+The extended phase section has been evaluated on 150 random regular Lorentzian metric/jet samples. Actual normalized four-component rays were used. The reconstruction of $g,\Pi,\Phi$ from phases and supplied spatial jets has max error $3.33\times10^{-14}$, metric from spinor bilinears $3.96\times10^{-14}$, analytic tangent vs centered finite difference $2.86\times10^{-11}$. The null identities $\AA\ZZ=0$, $\ZZ^T\dd n=0$ have residuals $1.11\times10^{-16}$, $5.55\times10^{-17}$, and canonical one-form difference $1.86\times10^{-18}$. The explicit phase source agrees with the analytic GH-to-spinor tangent for arbitrary sampled symmetric stress to $8.53\times10^{-14}$. Direct amplitude source is zero to roundoff.
+
+R048 then evolves only the complex coefficients of the twenty actual fixed-ray spinors, with dust variables; the real ratio and metric momentum arrays are reconstructed each RHS, not evolved. The first spatial jets are calculated by differentiating the reconstructed metric; there are no independent GH derivative fields in this test. Project finite-step numerical drift back onto the fixed-anchor/phase-image constraints after each RK4 step. This is a new discretization of the same constrained classical equation, not bit-identical to the independent-auxiliary R047 solver. Reference initial analytic spatial jets vs reconstructed discrete jets differ, so initial harmonic truncation errors are not zero in R048. Tests are pre-collapse, axisymmetric, $T=.6$; phase angles remain well inside the principal interval on these runs.
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$h$ & final $\max|\mathscr C|$ & final $\max|\mathscr D|$ & final $\max|C|$ & jet difference & centroid diff.\\\midrule
+.4 & .02972 & .006687 & .03520 & .01768 & $8.40\times10^{-6}$\\
+.25 & .006901 & .001070 & .004608 & .002966 & $1.36\times10^{-6}$\\
+.1667 & .001530 & .0003161 & .0009256 & .0006874 & $2.73\times10^{-7}$\\\bottomrule
+\end{tabular}\end{center}
+The last two columns compare against the R047 independent-auxiliary evolution at matched mesh and time. At $h=1/6$ the spinor centroid moves toward its partner by .00039965, while the reference separation reduction is .00079983; the initial jet mismatch is .0007675. The definition constraint at final time is $1.63\times10^{-14}$ by construction, while the physical constraints remain finite and refine. Maximum finite-step projection correction decreases from $1.94\times10^{-8}$ to $6.86\times10^{-12}$, phase-image residual is $2.60\times10^{-18}$ at finest resolution. Exact reconstruction and tangent tests do not substitute for a general stability or continuum convergence theorem or a higher-accuracy binary validation. This resolves the local \emph{notation and Cauchy representation} problem, not independent quantum propagation or arbitrary raw-spinor polarization dynamics.
+
+\section{Status and research frontier}
+The local classical spinorial initial-value law on a regular fixed-reference algebraic branch is now explicit. It is a representation of GR normalization, not an independently derived replacement of Einstein physics. The normalized law can be supplied admissible gravitational and matter initial data; general finite-domain boundaries, long-time compact binary evolution, chart and phase continuation, and independent numerical accuracy remain tasks. The earlier exact conservative and radiating comparable-mass solution was not found; these numerical tests do not change that verdict. A spinor-coordinate formulation may reveal more integrable structures, but no such simplification or analytic closure has been demonstrated.
+
+Chapter 16's ledger remains applicable to the full quantum theory. R041 gives finite causal first-contact response on a matched inhomogeneous massless conformal branch and controlled weak metric backreaction; flat massive and nonvacuum subcases were evaluated. Its additional massive curved $\mathbb R\times S^2\times S^1$ spin-structure response shows that a geometry-only substitution of flat kernels is insufficient: global spin structure and state matter. The general causal stress response on arbitrary curved spacetimes and matrix channels, matching/initial legs, full quantum symplectic structure and controlled interacting evolution remain open. No quantum correction is silently inserted into this chapter's classical spinor phases. The matter state must be retained (including causal histories where needed); an instantaneous set of classical phases cannot encode arbitrary quantum correlations.
+
+\begin{center}\small
+\begin{tabular}{p{.14\linewidth}p{.78\linewidth}}\toprule
+Ledger & Classical disposition after R048\\\midrule
+U1,U2 & explicit local spinorial generator on a constrained gauge-fixed phase chart; no microscopic quantum selector\\
+U3,U4 & coupled scalar/dust classical matter tested; quantum stress matching/causal closure separate\\
+U5 & signed metric chart and actual spinors; arbitrary global chart selection open\\
+U6 & local conditional continuum constraints; finite-domain nonlinear constraint-preserving implementation incomplete\\
+U7 & ADM phases plus null gauge slots; not an off-shell quantum canonical algebra\\
+U8 & local unwrapped phase normalization; global phase/branch completion open\\\bottomrule
+\end{tabular}\end{center}
+Immediate next research gate: generalize the new spinor equation beyond fixed ray phases and the derivative-constrained chart, retaining covariance and physical symplectic structure, and examine the causal interacting quantum extension without losing the classical target. For the binary application, solve realistic compact matter or puncture initial data with orbital momentum and robust boundaries before claiming a general numerical binary result. No exact binary claim follows from displaying a shorter equation.
+
+\section*{Source and evidence register}
+QGD Chapters 1--16 consolidated v1.3 (565 original pages, preserved); Chapters 14--16 especially 14.2--3, 14.15, 15.17--19, Chapter 16 sections 5--8. R041 synthesis and independent curved supplement (separate, not canonically promoted to arbitrary-curvature closure); R042--R048 actual research reports, executable checks and result logs included or listed in the research archive. R048 uses $G=c=\kappa=\ell_\theta=1$, anchor 12 in numerical examples. All source equations and assumptions stated above; no physical parameter inferred from the numerical representation. The original spinorial force and both Chapter 14 equations are unchanged.
+\begin{thebibliography}{9}
+\bibitem{GH} L. Lindblom, M. Scheel, L. Kidder, R. Owen and O. Rinne, \emph{A New Generalized Harmonic Evolution System}, Class. Quantum Grav. 23 (2006), \href{https://arxiv.org/abs/gr-qc/0512093}{arXiv:gr-qc/0512093}, Eqs. 35--37, 43--44 and 54--68.
+\bibitem{MP} K. Martel and E. Poisson, \emph{Gravitational perturbations of the Schwarzschild spacetime: A practical covariant and gauge-invariant formalism}, Phys. Rev. D 71, 104003 (2005), \href{https://arxiv.org/abs/gr-qc/0502028}{arXiv:gr-qc/0502028}.
+\bibitem{Cartoon} M. Alcubierre et al., \emph{Symmetry without Symmetry: Numerical Simulation of Axisymmetric Systems using Cartesian Grids}, \href{https://arxiv.org/abs/gr-qc/9908012}{arXiv:gr-qc/9908012}.
+\end{thebibliography}
+\end{document}
